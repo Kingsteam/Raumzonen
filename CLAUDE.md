@@ -70,6 +70,10 @@ Nächstes: 4b (Herkunft, Einstufung, Sicherheit, `hinweis/1`); siehe
    Wirkung aufs Gesamtsystem zusätzlich vorher kurz als Prüfbitte an die
    Sitzung „Stabilität“ (`haus-privat/postfach/An-stabilitaet.md` oder send_message an „Stabilität“), zusammen
    mit der Ankündigung. Keine Antwort in der Wartezeit heißt ok.
+   **Steckbrief (Manifest 1.9, `haus-privat/postfach/agenten/rz.md`):** Rechte
+   dort gelten verbindlich. Seit RZ-033 (28.11.2026): Neustarts HA „mit
+   Freigabe“, angekündigt und gebündelt über die Haus-Sitzung; Automationen
+   nur lesen; Haus-Repo selbst.
 2. **Nichts im Haus schalten.** Diese Integration meldet Zustände; sie
    schaltet kein Licht und keine Geräte. Automationen macht der Besitzer.
    Ausnahme (Besitzer, 26.11.2026: „dass Raumzonen die Sensoren, die in
