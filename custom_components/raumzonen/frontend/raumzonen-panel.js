@@ -75,7 +75,7 @@ const { is: en, defineProperty: tn, getOwnPropertyDescriptor: nn, getOwnProperty
   return n;
 } }, Xe = (e, t) => !en(e, t), at = { attribute: !0, type: String, converter: Ee, reflect: !1, useDefault: !1, hasChanged: Xe };
 Symbol.metadata ??= Symbol("metadata"), De.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
-let te = class extends HTMLElement {
+let ne = class extends HTMLElement {
   static addInitializer(t) {
     this._$Ei(), (this.l ??= []).push(t);
   }
@@ -256,15 +256,15 @@ let te = class extends HTMLElement {
   firstUpdated(t) {
   }
 };
-te.elementStyles = [], te.shadowRootOptions = { mode: "open" }, te[me("elementProperties")] = /* @__PURE__ */ new Map(), te[me("finalized")] = /* @__PURE__ */ new Map(), ln?.({ ReactiveElement: te }), (De.reactiveElementVersions ??= []).push("2.1.2");
+ne.elementStyles = [], ne.shadowRootOptions = { mode: "open" }, ne[me("elementProperties")] = /* @__PURE__ */ new Map(), ne[me("finalized")] = /* @__PURE__ */ new Map(), ln?.({ ReactiveElement: ne }), (De.reactiveElementVersions ??= []).push("2.1.2");
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const Je = globalThis, ot = (e) => e, Pe = Je.trustedTypes, lt = Pe ? Pe.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, Bt = "$lit$", j = `lit$${Math.random().toFixed(9).slice(2)}$`, Wt = "?" + j, hn = `<${Wt}>`, J = document, be = () => J.createComment(""), $e = (e) => e === null || typeof e != "object" && typeof e != "function", Ye = Array.isArray, cn = (e) => Ye(e) || typeof e?.[Symbol.iterator] == "function", Oe = `[ 	
+const Je = globalThis, ot = (e) => e, Pe = Je.trustedTypes, lt = Pe ? Pe.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, Bt = "$lit$", C = `lit$${Math.random().toFixed(9).slice(2)}$`, Wt = "?" + C, hn = `<${Wt}>`, J = document, be = () => J.createComment(""), $e = (e) => e === null || typeof e != "object" && typeof e != "function", Ye = Array.isArray, cn = (e) => Ye(e) || typeof e?.[Symbol.iterator] == "function", Oe = `[ 	
 \f\r]`, le = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, ht = /-->/g, ct = />/g, q = RegExp(`>|${Oe}(?:([^\\s"'>=/]+)(${Oe}*=${Oe}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), ut = /'/g, dt = /"/g, Ft = /^(?:script|style|textarea|title)$/i, jt = (e) => (t, ...n) => ({ _$litType$: e, strings: t, values: n }), u = jt(1), w = jt(2), se = Symbol.for("lit-noChange"), m = Symbol.for("lit-nothing"), pt = /* @__PURE__ */ new WeakMap(), X = J.createTreeWalker(J, 129);
+\f\r"'\`<>=]|("|')|))|$)`, "g"), ut = /'/g, dt = /"/g, Ft = /^(?:script|style|textarea|title)$/i, jt = (e) => (t, ...n) => ({ _$litType$: e, strings: t, values: n }), u = jt(1), w = jt(2), ie = Symbol.for("lit-noChange"), m = Symbol.for("lit-nothing"), pt = /* @__PURE__ */ new WeakMap(), X = J.createTreeWalker(J, 129);
 function Ct(e, t) {
   if (!Ye(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
   return lt !== void 0 ? lt.createHTML(t) : t;
@@ -277,7 +277,7 @@ const un = (e, t) => {
     let l, c, d = -1, f = 0;
     for (; f < h.length && (a.lastIndex = f, c = a.exec(h), c !== null); ) f = a.lastIndex, a === le ? c[1] === "!--" ? a = ht : c[1] !== void 0 ? a = ct : c[2] !== void 0 ? (Ft.test(c[2]) && (i = RegExp("</" + c[2], "g")), a = q) : c[3] !== void 0 && (a = q) : a === q ? c[0] === ">" ? (a = i ?? le, d = -1) : c[1] === void 0 ? d = -2 : (d = a.lastIndex - c[2].length, l = c[1], a = c[3] === void 0 ? q : c[3] === '"' ? dt : ut) : a === dt || a === ut ? a = q : a === ht || a === ct ? a = le : (a = q, i = void 0);
     const p = a === q && e[o + 1].startsWith("/>") ? " " : "";
-    r += a === le ? h + hn : d >= 0 ? (s.push(l), h.slice(0, d) + Bt + h.slice(d) + j + p) : h + j + (d === -2 ? o : p);
+    r += a === le ? h + hn : d >= 0 ? (s.push(l), h.slice(0, d) + Bt + h.slice(d) + C + p) : h + C + (d === -2 ? o : p);
   }
   return [Ct(e, r + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), s];
 };
@@ -294,11 +294,11 @@ class ke {
     for (; (i = X.nextNode()) !== null && h.length < o; ) {
       if (i.nodeType === 1) {
         if (i.hasAttributes()) for (const d of i.getAttributeNames()) if (d.endsWith(Bt)) {
-          const f = c[a++], p = i.getAttribute(d).split(j), g = /([.?@])?(.*)/.exec(f);
+          const f = c[a++], p = i.getAttribute(d).split(C), g = /([.?@])?(.*)/.exec(f);
           h.push({ type: 1, index: r, name: g[2], strings: p, ctor: g[1] === "." ? pn : g[1] === "?" ? mn : g[1] === "@" ? fn : Ie }), i.removeAttribute(d);
-        } else d.startsWith(j) && (h.push({ type: 6, index: r }), i.removeAttribute(d));
+        } else d.startsWith(C) && (h.push({ type: 6, index: r }), i.removeAttribute(d));
         if (Ft.test(i.tagName)) {
-          const d = i.textContent.split(j), f = d.length - 1;
+          const d = i.textContent.split(C), f = d.length - 1;
           if (f > 0) {
             i.textContent = Pe ? Pe.emptyScript : "";
             for (let p = 0; p < f; p++) i.append(d[p], be()), X.nextNode(), h.push({ type: 2, index: ++r });
@@ -308,7 +308,7 @@ class ke {
       } else if (i.nodeType === 8) if (i.data === Wt) h.push({ type: 2, index: r });
       else {
         let d = -1;
-        for (; (d = i.data.indexOf(j, d + 1)) !== -1; ) h.push({ type: 7, index: r }), d += j.length - 1;
+        for (; (d = i.data.indexOf(C, d + 1)) !== -1; ) h.push({ type: 7, index: r }), d += C.length - 1;
       }
       r++;
     }
@@ -318,11 +318,11 @@ class ke {
     return s.innerHTML = t, s;
   }
 }
-function ie(e, t, n = e, s) {
-  if (t === se) return t;
+function re(e, t, n = e, s) {
+  if (t === ie) return t;
   let i = s !== void 0 ? n._$Co?.[s] : n._$Cl;
   const r = $e(t) ? void 0 : t._$litDirective$;
-  return i?.constructor !== r && (i?._$AO?.(!1), r === void 0 ? i = void 0 : (i = new r(e), i._$AT(e, n, s)), s !== void 0 ? (n._$Co ??= [])[s] = i : n._$Cl = i), i !== void 0 && (t = ie(e, i._$AS(e, t.values), i, s)), t;
+  return i?.constructor !== r && (i?._$AO?.(!1), r === void 0 ? i = void 0 : (i = new r(e), i._$AT(e, n, s)), s !== void 0 ? (n._$Co ??= [])[s] = i : n._$Cl = i), i !== void 0 && (t = re(e, i._$AS(e, t.values), i, s)), t;
 }
 class dn {
   constructor(t, n) {
@@ -371,7 +371,7 @@ class we {
     return this._$AB;
   }
   _$AI(t, n = this) {
-    t = ie(this, t, n), $e(t) ? t === m || t == null || t === "" ? (this._$AH !== m && this._$AR(), this._$AH = m) : t !== this._$AH && t !== se && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : cn(t) ? this.k(t) : this._(t);
+    t = re(this, t, n), $e(t) ? t === m || t == null || t === "" ? (this._$AH !== m && this._$AR(), this._$AH = m) : t !== this._$AH && t !== ie && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : cn(t) ? this.k(t) : this._(t);
   }
   O(t) {
     return this._$AA.parentNode.insertBefore(t, this._$AB);
@@ -424,11 +424,11 @@ class Ie {
   _$AI(t, n = this, s, i) {
     const r = this.strings;
     let a = !1;
-    if (r === void 0) t = ie(this, t, n, 0), a = !$e(t) || t !== this._$AH && t !== se, a && (this._$AH = t);
+    if (r === void 0) t = re(this, t, n, 0), a = !$e(t) || t !== this._$AH && t !== ie, a && (this._$AH = t);
     else {
       const o = t;
       let h, l;
-      for (t = r[0], h = 0; h < r.length - 1; h++) l = ie(this, o[s + h], n, h), l === se && (l = this._$AH[h]), a ||= !$e(l) || l !== this._$AH[h], l === m ? t = m : t !== m && (t += (l ?? "") + r[h + 1]), this._$AH[h] = l;
+      for (t = r[0], h = 0; h < r.length - 1; h++) l = re(this, o[s + h], n, h), l === ie && (l = this._$AH[h]), a ||= !$e(l) || l !== this._$AH[h], l === m ? t = m : t !== m && (t += (l ?? "") + r[h + 1]), this._$AH[h] = l;
     }
     a && !i && this.j(t);
   }
@@ -457,7 +457,7 @@ class fn extends Ie {
     super(t, n, s, i, r), this.type = 5;
   }
   _$AI(t, n = this) {
-    if ((t = ie(this, t, n, 0) ?? m) === se) return;
+    if ((t = re(this, t, n, 0) ?? m) === ie) return;
     const s = this._$AH, i = t === m && s !== m || t.capture !== s.capture || t.once !== s.once || t.passive !== s.passive, r = t !== m && (s === m || i);
     i && this.element.removeEventListener(this.name, this, s), r && this.element.addEventListener(this.name, this, t), this._$AH = t;
   }
@@ -473,7 +473,7 @@ class gn {
     return this._$AM._$AU;
   }
   _$AI(t) {
-    ie(this, t);
+    re(this, t);
   }
 }
 const bn = Je.litHtmlPolyfillSupport;
@@ -493,7 +493,7 @@ const $n = (e, t, n) => {
  * SPDX-License-Identifier: BSD-3-Clause
  */
 const Qe = globalThis;
-class fe extends te {
+class fe extends ne {
   constructor() {
     super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
   }
@@ -512,7 +512,7 @@ class fe extends te {
     super.disconnectedCallback(), this._$Do?.setConnected(!1);
   }
   render() {
-    return se;
+    return ie;
   }
 }
 fe._$litElement$ = !0, fe.finalized = !0, Qe.litElementHydrateSupport?.({ LitElement: fe });
@@ -583,7 +583,7 @@ function Le(e, t) {
 function zn(e, t) {
   return [Math.round(e[0] / t) * t, Math.round(e[1] / t) * t];
 }
-function re(e) {
+function Y(e) {
   return [Math.round(e[0] * 10) / 10, Math.round(e[1] * 10) / 10];
 }
 function Ae(e, t, n, s) {
@@ -602,7 +602,7 @@ function et(e) {
 function tt(e, t, n = 0, s = 0) {
   return [Math.floor((e[0] - n) / t), Math.floor((e[1] - s) / t)];
 }
-function C(e) {
+function j(e) {
   if (e.art === "vieleck") return e.punkte;
   if (e.art === "rechteck") return Ae(e.mitte, e.breite, e.tiefe, e.winkel);
   const t = et(e), n = t.flatMap((h) => [h.x, h.x + h.s]), s = t.flatMap((h) => [h.y, h.y + h.s]);
@@ -628,7 +628,7 @@ function Be(e, t) {
     const [n, s] = tt(e, t.groesse, t.x0 ?? 0, t.y0 ?? 0);
     return t.zellen.some(([i, r]) => i === n && r === s);
   }
-  return Kt(e, C(t));
+  return Kt(e, j(t));
 }
 function _n(e) {
   if (!e.length) return [0, 0];
@@ -670,8 +670,8 @@ function Ue(e) {
   return e.art === "zellen" ? e.zellen.length ? "" : "Keine Zelle gewählt" : e.art === "rechteck" ? e.breite > 0 && e.tiefe > 0 ? "" : "Rechteck ohne Fläche" : e.punkte.length < 3 ? "Mindestens drei Ecken" : Sn(e.punkte) ? "Kanten überschneiden sich" : Mn(e.punkte) < 1 ? "Vieleck ohne Fläche" : "";
 }
 function mt(e, t, n) {
-  if (e.art === "vieleck") return { ...e, punkte: e.punkte.map((r) => re([r[0] + t, r[1] + n])) };
-  if (e.art === "rechteck") return { ...e, mitte: re([e.mitte[0] + t, e.mitte[1] + n]) };
+  if (e.art === "vieleck") return { ...e, punkte: e.punkte.map((r) => Y([r[0] + t, r[1] + n])) };
+  if (e.art === "rechteck") return { ...e, mitte: Y([e.mitte[0] + t, e.mitte[1] + n]) };
   const s = Math.round(t / e.groesse), i = Math.round(n / e.groesse);
   return { ...e, zellen: e.zellen.map(([r, a]) => [r + s, a + i]) };
 }
@@ -712,7 +712,7 @@ function Rn(e, t) {
 function Tn(e, t, n) {
   if (e.length >= 3) return e;
   const s = [n];
-  for (const d of t) s.push(...C(d));
+  for (const d of t) s.push(...j(d));
   const i = s.map((d) => d[0]), r = s.map((d) => d[1]), a = 40, [o, h] = [Math.min(...i) - a, Math.max(...i) + a], [l, c] = [Math.min(...r) - a, Math.max(...r) + a];
   return [
     [o, l],
@@ -782,12 +782,12 @@ function ft(e, t, n, s = "normal") {
 function Ln(e, t, n) {
   if (e.art !== "vieleck") return e;
   const s = e.punkte.slice();
-  return s[t] = re(n), { ...e, punkte: s };
+  return s[t] = Y(n), { ...e, punkte: s };
 }
 function gt(e, t, n) {
   if (e.art !== "vieleck") return e;
   const s = e.punkte.slice();
-  return s.splice(t + 1, 0, re(n)), { ...e, punkte: s };
+  return s.splice(t + 1, 0, Y(n)), { ...e, punkte: s };
 }
 function Zn(e, t) {
   return e.art !== "vieleck" || e.punkte.length <= 3 ? e : { ...e, punkte: e.punkte.filter((n, s) => s !== t) };
@@ -799,7 +799,7 @@ function bt(e, t, n) {
 function $t(e, t) {
   return {
     art: "rechteck",
-    mitte: re([(e[0] + t[0]) / 2, (e[1] + t[1]) / 2]),
+    mitte: Y([(e[0] + t[0]) / 2, (e[1] + t[1]) / 2]),
     breite: Math.round(Math.abs(t[0] - e[0]) * 10) / 10,
     tiefe: Math.round(Math.abs(t[1] - e[1]) * 10) / 10,
     winkel: 0
@@ -927,7 +927,7 @@ function Dn(e, t, n, s = 10) {
     winkel: 0,
     breite: Math.round(o * 10) / 10,
     tiefe: Math.round(h * 10) / 10,
-    mitte: re([a[0] + l * o / 2, a[1] + c * h / 2])
+    mitte: Y([a[0] + l * o / 2, a[1] + c * h / 2])
   };
 }
 function In(e, t) {
@@ -942,7 +942,10 @@ const je = (e) => Math.round(e * 10) / 10 + 0;
 function _t(e, t, n) {
   return e.art === "vieleck" ? { ...e, punkte: e.punkte.map((s) => Z(s, n, t).map((i) => je(i))) } : e.art === "rechteck" ? { ...e, mitte: Z(e.mitte, n, t).map((s) => je(s)), winkel: je(Nn(e.winkel + n)) } : e;
 }
-function ee(e) {
+function On(e) {
+  return e.art === "rechteck" ? { art: "vieleck", punkte: j(e).map(Y) } : e;
+}
+function te(e) {
   return e.map((t, n) => {
     const s = e[(n + 1) % e.length];
     return [(t[0] + s[0]) / 2, (t[1] + s[1]) / 2];
@@ -957,7 +960,7 @@ function ge(e, t, n) {
   const h = ((n[0] - s[0]) * r + (n[1] - s[1]) * a) / o;
   return Math.max(0, Math.min(o, h));
 }
-function On(e, t, n, s, i = 20) {
+function Bn(e, t, n, s, i = 20) {
   const [r, a] = Ne(e, t), o = Math.hypot(a[0] - r[0], a[1] - r[1]);
   let h = Math.round(ge(e, t, n) / 5) * 5, l = Math.round(ge(e, t, s) / 5) * 5;
   return l < h && ([h, l] = [l, h]), l - h < i ? null : { kante: t, von: h, bis: Math.min(l, Math.floor(o)), art: "tuer" };
@@ -979,7 +982,7 @@ function Mt(e, t, n) {
     }
   return s;
 }
-function Bn(e, t, n = 20) {
+function Wn(e, t, n = 20) {
   const s = [];
   for (const i of t) {
     if (i.kante >= e.length) continue;
@@ -988,7 +991,7 @@ function Bn(e, t, n = 20) {
   }
   return s;
 }
-const Wn = Yt`
+const Fn = Yt`
   :host {
     display: flex;
     flex-direction: column;
@@ -2360,7 +2363,7 @@ const Wn = Yt`
     }
   }
 `, St = 600;
-function Fn(e) {
+function jn(e) {
   const t = Math.max(1, Math.ceil(e * 3)), n = new Float32Array(2 * t + 1);
   let s = 0;
   for (let i = -t; i <= t; i++) {
@@ -2375,7 +2378,7 @@ function At(e, t, n = 8) {
   let s = 1 / 0, i = -1 / 0, r = 1 / 0, a = -1 / 0;
   for (const [$, k] of e)
     s = Math.min(s, $), i = Math.max(i, $), r = Math.min(r, k), a = Math.max(a, k);
-  const o = Math.max(0.6, n / t), h = Fn(o), l = (h.length - 1) / 2;
+  const o = Math.max(0.6, n / t), h = jn(o), l = (h.length - 1) / 2;
   s -= l, r -= l;
   const c = Math.min(St, i - s + 1 + l), d = Math.min(St, a - r + 1 + l), f = new Float32Array(c * d);
   for (const [$, k, _] of e) {
@@ -2406,15 +2409,15 @@ function At(e, t, n = 8) {
   for (let $ = 0; $ < g.length; $++) b = Math.max(b, g[$]);
   return { x0: s * t, y0: r * t, zelle: t, nx: c, ny: d, werte: g, max: b };
 }
-function jn(e, t, n = 0.2) {
+function Cn(e, t, n = 0.2) {
   return !(e > n) || !(t > 0) ? 0 : Math.min(1, Math.log1p(e) / Math.log1p(t));
 }
-function Cn(e, t, n = 0.85) {
+function Un(e, t, n = 0.85) {
   const s = new Uint8ClampedArray(e.nx * e.ny * 4);
   for (let i = 0; i < e.ny; i++) {
     const r = e.ny - 1 - i;
     for (let a = 0; a < e.nx; a++) {
-      const o = jn(e.werte[i * e.nx + a], e.max);
+      const o = Cn(e.werte[i * e.nx + a], e.max);
       if (!o) continue;
       const h = (r * e.nx + a) * 4;
       s[h] = t[0], s[h + 1] = t[1], s[h + 2] = t[2], s[h + 3] = Math.round(255 * n * (0.06 + 0.94 * o ** 1.4));
@@ -2438,10 +2441,10 @@ function ue(e) {
   const n = Math.floor(t / 60), s = t % 60;
   return s ? `${n} h ${s} min` : `${n} h`;
 }
-function Un(e, t, n) {
+function Vn(e, t, n) {
   return `rotate(${-n} ${e} ${t})`;
 }
-function Vn(e, t = 300, n = 0.2, s = 15) {
+function Kn(e, t = 300, n = 0.2, s = 15) {
   const { nx: i, ny: r, werte: a } = e, o = e.max * n, h = new Uint8Array(i * r), l = [];
   for (let c = 0; c < i * r; c++) {
     if (h[c] || a[c] < o) continue;
@@ -2467,10 +2470,10 @@ function Vn(e, t = 300, n = 0.2, s = 15) {
 }
 function T(e) {
   const t = e;
-  return t?.code === "unknown_command" ? Kn : t?.message ?? String(e);
+  return t?.code === "unknown_command" ? Gn : t?.message ?? String(e);
 }
-const Kn = "Raumzonen wurde aktualisiert und wartet auf einen Neustart von Home Assistant (Einstellungen → System → Neu starten).";
-function Gn(e, t, n) {
+const Gn = "Raumzonen wurde aktualisiert und wartet auf einen Neustart von Home Assistant (Einstellungen → System → Neu starten).";
+function qn(e, t, n) {
   return `${e}/#${t.id || n}`;
 }
 function pe(e, t) {
@@ -2503,10 +2506,10 @@ function N(e) {
     n.art !== "ausgang" || !n.id || t.push({ key: `${e.id}/${n.id}`, raumId: e.id, name: n.name, punkt: E(n.form), ziel: n.fuehrt_zu ?? "", gegenstueck: n.gegenstueck ?? "", zoneId: n.id });
   return (e.oeffnungen ?? []).forEach((n, s) => {
     const i = Ze(e.umriss, n);
-    i && t.push({ key: Gn(e.id, n, s), raumId: e.id, name: pe(n, s), punkt: i, ziel: n.fuehrt_zu ?? "", gegenstueck: n.gegenstueck ?? "", oeffnung: s });
+    i && t.push({ key: qn(e.id, n, s), raumId: e.id, name: pe(n, s), punkt: i, ziel: n.fuehrt_zu ?? "", gegenstueck: n.gegenstueck ?? "", oeffnung: s });
   }), t;
 }
-function qn(e, t = 60) {
+function Xn(e, t = 60) {
   const n = e.flat().filter(([i, r]) => r > i).sort((i, r) => i[0] - r[0]), s = [];
   for (const [i, r] of n) {
     const a = s[s.length - 1];
@@ -2514,10 +2517,10 @@ function qn(e, t = 60) {
   }
   return s;
 }
-function Xn(e) {
+function Jn(e) {
   return e.reduce((t, [n, s]) => t + (s - n), 0);
 }
-function Jn(e, t = 30) {
+function Yn(e, t = 30) {
   const n = [], s = [];
   for (const [r, a] of Object.entries(e))
     for (const [o, h] of a)
@@ -2532,7 +2535,7 @@ function Jn(e, t = 30) {
   }
   return i;
 }
-function Yn(e, t, n = 60) {
+function Qn(e, t, n = 60) {
   const s = e.length;
   if (s < 3 || t.kante < 0 || t.kante >= s) return null;
   const [i, r] = e[t.kante], [a, o] = e[(t.kante + 1) % s], h = Math.hypot(a - i, o - r);
@@ -2547,9 +2550,9 @@ function Yn(e, t, n = 60) {
     winkel: Math.round(Math.atan2(c, l) * 180 / Math.PI)
   };
 }
-function Qn(e, t, n = 80) {
+function es(e, t, n = 80) {
   const s = Ze(e.umriss, t);
-  return s ? e.zonen.some((i) => i.art === "ausgang" && C(i.form).length && Math.hypot(E(i.form)[0] - s[0], E(i.form)[1] - s[1]) <= n) : !0;
+  return s ? e.zonen.some((i) => i.art === "ausgang" && j(i.form).length && Math.hypot(E(i.form)[0] - s[0], E(i.form)[1] - s[1]) <= n) : !0;
 }
 function Ke(e) {
   if (e.length < 3) return "Es braucht drei Stellen.";
@@ -2559,14 +2562,14 @@ function Ke(e) {
   const [n, s, i] = e, r = Math.abs((s[0] - n[0]) * (i[1] - n[1]) - (i[0] - n[0]) * (s[1] - n[1])) / 2;
   return t < 100 ? "Zwei Stellen liegen zu nah beieinander (weniger als 1 m). Weiter auseinander gehen." : r < 5e3 ? "Die drei Stellen liegen fast auf einer Linie. Eine Stelle seitlich wählen." : "";
 }
-function es(e) {
+function ts(e) {
   for (let t = 0; t < e.length; t++)
     for (let n = t + 1; n < e.length; n++)
       if (Math.hypot(e[t][0] - e[n][0], e[t][1] - e[n][1]) < 30)
         return "Der Sensor hat an zwei Stellen fast dieselbe Position gemeldet. Wahrscheinlich schickt er gerade keine neuen Positionen: Im Plan muss dein Punkt mitgehen, wenn du gehst. Erst wenn das klappt, noch einmal einmessen.";
   return "";
 }
-function ts(e, t) {
+function ns(e, t) {
   const n = Math.min(e.length, t.length);
   if (n < 2) return null;
   const s = (b) => [b.reduce(($, k) => $ + k[0], 0) / n, b.reduce(($, k) => $ + k[1], 0) / n], i = s(e.slice(0, n)), r = s(t.slice(0, n));
@@ -2585,7 +2588,7 @@ function ts(e, t) {
   let g = h * 180 / Math.PI;
   return g = Math.round(g * 10) / 10, g <= -180 && (g += 360), { x: Math.round(d), y: Math.round(f), winkel: g, rest_cm: Math.round(p / n * 10) / 10 };
 }
-function ns(e) {
+function ss(e) {
   if (!e.length) return null;
   const t = (i) => {
     const r = [...i].sort((o, h) => o - h), a = r.length >> 1;
@@ -2601,7 +2604,7 @@ function ze([e, t], n) {
   }
   return s;
 }
-function ss(e, t = [], n = 50) {
+function is(e, t = [], n = 50) {
   const s = e.length;
   if (s < 3) return [];
   const i = [], r = ([a, o]) => {
@@ -2642,7 +2645,7 @@ function Tt(e) {
       }
   return t;
 }
-function is(e) {
+function rs(e) {
   const t = new TextEncoder().encode("endstream"), n = [];
   for (let s = 0; s < e.length - 3; s++) {
     if (e[s] !== 255 || e[s + 1] !== 216 || e[s + 2] !== 255) continue;
@@ -2657,7 +2660,7 @@ function is(e) {
   }
   return n;
 }
-function rs(e, t) {
+function as(e, t) {
   const n = Math.floor(e.width / t), s = Math.floor(e.height / t), i = new Uint8Array(n * s), r = new Uint8Array(n * s), a = e.data;
   for (let h = 0; h < s; h++)
     for (let l = 0; l < n; l++) {
@@ -2675,7 +2678,7 @@ function rs(e, t) {
       if (i[h * n + l]) for (let c = -1; c <= 1; c++) for (let d = -1; d <= 1; d++) o[(h + c) * n + l + d] = 1;
   return { w: n, h: s, blau: o, dunkel: r };
 }
-function as(e) {
+function os(e) {
   const { w: t, h: n, blau: s } = e, i = new Int32Array(t * n).fill(-1), r = new Int32Array(t * n);
   let a = 0;
   for (let o = 0; o < t * n; o++) {
@@ -2690,7 +2693,7 @@ function as(e) {
   }
   return { label: i, anzahl: a };
 }
-function os(e, t, n, s) {
+function ls(e, t, n, s) {
   const i = (f, p) => f >= 0 && p >= 0 && f < t && p < n && e[p * t + f] === s;
   let r = -1, a = -1;
   for (let f = 0; f < t * n; f++)
@@ -2739,7 +2742,7 @@ function He(e, t) {
   const i = He(e.slice(0, s + 1), t), r = He(e.slice(s), t);
   return [...i.slice(0, -1), ...r];
 }
-function ls(e, t) {
+function hs(e, t) {
   if (e.length < 4) return e;
   let n = 0, s = 0;
   for (let o = 1; o < e.length; o++) {
@@ -2760,7 +2763,7 @@ function ls(e, t) {
   }
   return a;
 }
-function hs(e) {
+function cs(e) {
   let t = 0;
   for (let n = 0; n < e.length; n++) {
     const [s, i] = e[n], [r, a] = e[(n + 1) % e.length];
@@ -2768,8 +2771,8 @@ function hs(e) {
   }
   return Math.abs(t) / 2;
 }
-function cs(e, t = 2) {
-  const n = rs(e, t), { w: s, h: i } = n, { label: r, anzahl: a } = as(n), o = new Int32Array(a), h = new Uint8Array(a), l = new Int32Array(a);
+function us(e, t = 2) {
+  const n = as(e, t), { w: s, h: i } = n, { label: r, anzahl: a } = os(n), o = new Int32Array(a), h = new Uint8Array(a), l = new Int32Array(a);
   for (let z = 0; z < s * i; z++) {
     const M = r[z];
     if (M < 0) continue;
@@ -2782,8 +2785,8 @@ function cs(e, t = 2) {
     h[z] || o[z] < c || l[z] > o[z] * 0.3 || d.push(z);
   const f = Math.max(2, Math.hypot(s, i) * 6e-3), p = [], g = /* @__PURE__ */ new Map();
   for (const z of d) {
-    const M = ls(os(r, s, i, z), f);
-    M.length < 3 || (g.set(z, p.length), p.push({ punkte: M.map(([A, S]) => [(A + 0.5) * t, (S + 0.5) * t]), flaeche_px: hs(M) * t * t }));
+    const M = hs(ls(r, s, i, z), f);
+    M.length < 3 || (g.set(z, p.length), p.push({ punkte: M.map(([A, S]) => [(A + 0.5) * t, (S + 0.5) * t]), flaeche_px: cs(M) * t * t }));
   }
   const b = Math.max(4, Math.round(16 / t)), $ = Math.max(6, Math.round(40 / t)), k = Math.max(2, Math.round(6 / t)), _ = [];
   return p.forEach((z, M) => {
@@ -2791,27 +2794,27 @@ function cs(e, t = 2) {
     A.forEach((S, P) => {
       const D = A[(P + 1) % A.length], O = Math.hypot(D[0] - S[0], D[1] - S[1]);
       if (O < $) return;
-      const [ae, Y] = [(D[0] - S[0]) / O, (D[1] - S[1]) / O], [oe, B] = [-Y, ae];
+      const [ae, Q] = [(D[0] - S[0]) / O, (D[1] - S[1]) / O], [oe, B] = [-Q, ae];
       let W = -1;
       const nt = (I) => {
         if (W >= 0 && I - W >= $ && W > 2 && I < O - 2) {
           const U = (W + I) / 2;
-          let Q = null;
+          let ee = null;
           for (const V of [1, -1]) {
-            const K = Math.round(S[0] + ae * U + oe * V * b * 2.5), G = Math.round(S[1] + Y * U + B * V * b * 2.5);
+            const K = Math.round(S[0] + ae * U + oe * V * b * 2.5), G = Math.round(S[1] + Q * U + B * V * b * 2.5);
             if (K < 0 || G < 0 || K >= s || G >= i) continue;
             const ve = g.get(r[G * s + K]);
-            ve !== void 0 && ve !== M && (Q = ve);
+            ve !== void 0 && ve !== M && (ee = ve);
           }
-          _.push({ raum: M, kante: P, von_px: W * t, bis_px: I * t, partner: Q });
+          _.push({ raum: M, kante: P, von_px: W * t, bis_px: I * t, partner: ee });
         }
         W = -1;
       };
       for (let I = 0; I <= O; I++) {
-        let U = !1, Q = 0;
+        let U = !1, ee = 0;
         for (let V = -b; V <= b && !U; V++) {
-          const K = Math.round(S[0] + ae * I + oe * V), G = Math.round(S[1] + Y * I + B * V);
-          Q = K >= 0 && G >= 0 && K < s && G < i && n.dunkel[G * s + K] ? Q + 1 : 0, Q >= k && (U = !0);
+          const K = Math.round(S[0] + ae * I + oe * V), G = Math.round(S[1] + Q * I + B * V);
+          ee = K >= 0 && G >= 0 && K < s && G < i && n.dunkel[G * s + K] ? ee + 1 : 0, ee >= k && (U = !0);
         }
         !U && W < 0 && (W = I), U && W >= 0 && nt(I);
       }
@@ -2819,12 +2822,12 @@ function cs(e, t = 2) {
     });
   }), { breite: e.width, hoehe: e.height, raeume: p, luecken: _ };
 }
-function ne(e) {
+function se(e) {
   const t = e.map((s) => s[0]), n = e.map((s) => s[1]);
   return { x0: Math.min(...t), y0: Math.min(...n), x1: Math.max(...t), y1: Math.max(...n) };
 }
 function Et(e, t, n, s = [0, 0]) {
-  const i = e.raeume[t], r = ne(i.punkte), a = ([g, b]) => [Math.round((g - r.x0) * n + s[0]), Math.round((r.y1 - b) * n + s[1])];
+  const i = e.raeume[t], r = se(i.punkte), a = ([g, b]) => [Math.round((g - r.x0) * n + s[0]), Math.round((r.y1 - b) * n + s[1])];
   let o = i.punkte.map(a);
   const h = i.punkte.map((g, b) => b);
   let l = 0;
@@ -2842,19 +2845,19 @@ function Et(e, t, n, s = [0, 0]) {
   const p = { x: Math.round(r.x0 * n - s[0]), y: Math.round((e.hoehe - r.y1) * n - s[1]), winkel: 0 };
   return { umriss: o, haus: p, luecken: f };
 }
-var us = Object.defineProperty, ds = Object.getOwnPropertyDescriptor, x = (e, t, n, s) => {
-  for (var i = s > 1 ? void 0 : s ? ds(t, n) : t, r = e.length - 1, a; r >= 0; r--)
+var ds = Object.defineProperty, ps = Object.getOwnPropertyDescriptor, x = (e, t, n, s) => {
+  for (var i = s > 1 ? void 0 : s ? ps(t, n) : t, r = e.length - 1, a; r >= 0; r--)
     (a = e[r]) && (i = (s ? a(t, n, i) : a(i)) || i);
-  return s && i && us(t, n, i), i;
+  return s && i && ds(t, n, i), i;
 };
-const R = "raumzonen", ps = 5, H = 12, Pt = 8, ms = 30, Lt = [1, 3, 8, 12, 24], fs = ["auswahl", "rechteck", "vieleck", "zellen", "umriss", "oeffnung"], F = "anwesenheit", Zt = 2, Ht = [
+const R = "raumzonen", ms = 5, H = 12, Pt = 8, fs = 30, Lt = [1, 3, 8, 12, 24], gs = ["auswahl", "rechteck", "vieleck", "zellen", "umriss", "oeffnung"], F = "anwesenheit", Zt = 2, Ht = [
   { tool: "auswahl", icon: "mdi:cursor-default-outline", label: "Auswählen und verschieben" },
   { tool: "rechteck", icon: "mdi:rectangle-outline", label: "Rechteck zeichnen" },
   { tool: "vieleck", icon: "mdi:vector-polygon", label: "Vieleck zeichnen" },
   { tool: "zellen", icon: "mdi:grid", label: "Zellen malen" },
   { tool: "umriss", icon: "mdi:wall", label: "Wände zeichnen" },
   { tool: "oeffnung", icon: "mdi:door", label: "Tür oder Öffnung in eine Wand" }
-], gs = {
+], bs = {
   rechteck: "Von Ecke zu Ecke ziehen.",
   vieleck: "Ecken nacheinander anklicken. Ein Klick auf die erste Ecke schließt die Zone.",
   zellen: "Zellen malen. Wer auf einer bemalten Zelle beginnt, radiert.",
@@ -2888,7 +2891,7 @@ function de(e) {
 function Nt(e) {
   return e.map((t) => `${t[0].toFixed(1)},${t[1].toFixed(1)}`).join(" ");
 }
-function bs(e) {
+function $s(e) {
   for (const t of [10, 20, 50, 100, 200, 500, 1e3, 2e3]) if (t >= e) return t;
   return 5e3;
 }
@@ -2903,7 +2906,7 @@ let v = class extends fe {
           b && t.push(...this.outlineOf(g).map(($) => L($, b)));
         }
       }
-      for (const g of this.zones) t.push(...C(g.form));
+      for (const g of this.zones) t.push(...j(g.form));
       t.push(...this.umriss), t.length < 4 && this.page === "raum" && t.push(...We([e.x, e.y], e.winkel, Math.min(e.reichweite_cm, 500), e.oeffnung_grad, 8));
       const n = this.ansichtWinkel, s = t.map((g) => Z(g, n)), i = s.map((g) => g[0]), r = s.map((g) => g[1]), [a, o, h, l] = [Math.min(...i), Math.max(...i), Math.min(...r), Math.max(...r)], c = Math.max(200, o - a), d = Math.max(200, l - h), f = Math.min(this.size.w / (c * 1.2), this.size.h / (d * 1.2)), p = Z([(a + o) / 2, (h + l) / 2], -n);
       this.view = { cx: p[0], cy: p[1], scale: Math.max(0.05, Math.min(5, f)) };
@@ -3106,7 +3109,7 @@ let v = class extends fe {
             melder_lagen: Object.fromEntries(Object.entries(this.melderLagen).filter(([s]) => this.melder.includes(s)))
           } : { sensor: this.sensor },
           umriss: this.umriss,
-          oeffnungen: Bn(this.umriss, this.oeffnungen),
+          oeffnungen: Wn(this.umriss, this.oeffnungen),
           aufnahme: this.aufnahme,
           aufnahme_tage: this.aufnahmeTage
         }), this.dirty = !1, this.showToast("Gespeichert."), await this.unsubscribeLive(), await new Promise((s) => window.setTimeout(s, 1500)), await this.load();
@@ -3307,12 +3310,12 @@ let v = class extends fe {
         return;
       }
       window.clearInterval(this.wizTimer);
-      const r = ns(i);
+      const r = ss(i);
       if (!r || i.length < 8) {
         this.wiz = { ...t, messung: void 0, fehler: s || "Zu wenig gesehen. Noch einmal versuchen." };
         return;
       }
-      if (r.streuung_cm > ms) {
+      if (r.streuung_cm > fs) {
         this.wiz = { ...t, messung: void 0, fehler: `Zu unruhig (Punkte streuen ${Math.round(r.streuung_cm)} cm). Bitte ruhig stehen und noch einmal.` };
         return;
       }
@@ -3359,7 +3362,7 @@ let v = class extends fe {
   /** Feste Stellen zum Hinstellen: Ecken und vor den Türen. */
   wizAnker() {
     const e = this.oeffnungen.map((t, n) => ({ punkt: Ze(this.umriss, t), name: pe(t, n) })).filter((t) => !!t.punkt);
-    return ss(this.umriss, e);
+    return is(this.umriss, e);
   }
   /** Einmessen: wählt gerade jemand die nächste Stelle (vor dem Messen)? */
   get wizWaehlt() {
@@ -3390,7 +3393,7 @@ let v = class extends fe {
       this.wiz = { ...e, aktiv: t + 1 };
       return;
     }
-    const n = e.raum, s = es(e.sensor) || Ke(n), i = ts(e.sensor, n);
+    const n = e.raum, s = ts(e.sensor) || Ke(n), i = ns(e.sensor, n);
     if (!i || s) {
       this.wiz = { ...e, schritt: "nachher", aktiv: 0, sensor: [null, null, null], raum: e.modus === "einmessen" ? [null, null, null] : e.raum, fehler: s || "Konnte nicht rechnen. Noch einmal." };
       return;
@@ -3409,7 +3412,7 @@ let v = class extends fe {
     try {
       if (e.type === "application/pdf" || e.name.toLowerCase().endsWith(".pdf")) {
         const n = [];
-        for (const s of is(new Uint8Array(await e.arrayBuffer()))) {
+        for (const s of rs(new Uint8Array(await e.arrayBuffer()))) {
           const i = new Blob([s.slice()], { type: "image/jpeg" });
           await this.istGrundriss(i) && n.push(i);
         }
@@ -3468,7 +3471,7 @@ let v = class extends fe {
       i.width = Math.round(n.width * s), i.height = Math.round(n.height * s);
       const r = i.getContext("2d");
       r.drawImage(n, 0, 0, i.width, i.height);
-      const a = r.getImageData(0, 0, i.width, i.height), o = cs({ width: a.width, height: a.height, data: a.data }), h = {};
+      const a = r.getImageData(0, 0, i.width, i.height), o = us({ width: a.width, height: a.height, data: a.data }), h = {};
       o.luecken.forEach((c, d) => h[d] = c.partner !== null ? "tuer" : "fenster");
       const l = i.toDataURL("image/jpeg", 0.85).split(",")[1];
       this.plan = { bild: URL.createObjectURL(e), g: o, zuordnung: o.raeume.map(() => ""), art: h, massRaum: 0, massSeite: "breite", massM: 0, jpeg: l, name: t, strecke: [], streckeM: 0 };
@@ -3485,21 +3488,21 @@ let v = class extends fe {
       return s > 0 ? e.streckeM * 100 / s : 0;
     }
     if (!e || !(e.massM > 0) || !e.g.raeume[e.massRaum]) return 0;
-    const t = ne(e.g.raeume[e.massRaum].punkte), n = e.massSeite === "breite" ? t.x1 - t.x0 : t.y1 - t.y0;
+    const t = se(e.g.raeume[e.massRaum].punkte), n = e.massSeite === "breite" ? t.x1 - t.x0 : t.y1 - t.y0;
     return n > 0 ? e.massM * 100 / n : 0;
   }
   async planUebernehmen() {
     const e = this.plan, t = this.planCmProPx();
     if (!e || !t || !this._hass || !this.data) return;
     const n = this.data.raeume, s = e.g.raeume.map((h, l) => l).filter((h) => e.zuordnung[h]).map((h) => {
-      const l = n.find((p) => p.id === e.zuordnung[h]), c = l.umriss.length >= 3 ? l.umriss : l.zonen.length ? [...l.zonen.flatMap((p) => C(p.form)), [l.sensor.x, l.sensor.y]] : [], d = Et(e.g, h, t);
+      const l = n.find((p) => p.id === e.zuordnung[h]), c = l.umriss.length >= 3 ? l.umriss : l.zonen.length ? [...l.zonen.flatMap((p) => j(p.form)), [l.sensor.x, l.sensor.y]] : [], d = Et(e.g, h, t);
       let f = [0, 0];
       if (c.length) {
-        const p = ne(c), g = ne(d.umriss);
+        const p = se(c), g = se(d.umriss);
         f = [Math.round((p.x0 + p.x1 - g.x0 - g.x1) / 2), Math.round((p.y0 + p.y1 - g.y0 - g.y1) / 2)];
       }
       return { i: h, raum: l, u: Et(e.g, h, t, f) };
-    }), i = n.filter((h) => h.haus_gesetzt && this.aufStockwerk(h) && !s.some((l) => l.raum.id === h.id)), r = (h) => ne(h);
+    }), i = n.filter((h) => h.haus_gesetzt && this.aufStockwerk(h) && !s.some((l) => l.raum.id === h.id)), r = (h) => se(h);
     let a = 0;
     if (i.length) {
       const h = r(i.flatMap((d) => this.outlineOf(d).map((f) => L(f, { x: d.haus_x, y: d.haus_y, winkel: d.haus_winkel })))), l = s.length ? r(s.flatMap((d) => d.u.umriss.map((f) => L(f, d.u.haus)))) : { x0: 0, y0: 0, x1: e.g.breite * t, y1: e.g.hoehe * t };
@@ -3665,7 +3668,7 @@ let v = class extends fe {
       this.data.raeume.map(async (i) => {
         try {
           const r = await this._hass.callWS({ type: `${R}/auswertung/get`, raum_id: i.id, stunden: e });
-          t[i.id] = qn(r.figuren.filter((a) => !a.hund).map((a) => a.abschnitte)), n = r.von, s = r.bis;
+          t[i.id] = Xn(r.figuren.filter((a) => !a.hund).map((a) => a.abschnitte)), n = r.von, s = r.bis;
         } catch {
         }
       })
@@ -3730,7 +3733,7 @@ let v = class extends fe {
     return [s + a, i + o];
   }
   snapped(e) {
-    return zn(e, ps);
+    return zn(e, ms);
   }
   px(e) {
     return e * this.view.scale;
@@ -3910,9 +3913,9 @@ let v = class extends fe {
         this.selVertex = l, this.drag = { kind: "vertex", index: l };
         return;
       }
-      const c = ee(a.form.punkte).findIndex((d) => this.near(n, d));
+      const c = te(a.form.punkte).findIndex((d) => this.near(n, d));
       if (c >= 0) {
-        this.remember(), this.updateZone(this.selected, { form: gt(a.form, c, this.snapped(ee(a.form.punkte)[c])) }), this.selVertex = c + 1, this.drag = { kind: "vertex", index: c + 1 };
+        this.remember(), this.updateZone(this.selected, { form: gt(a.form, c, this.snapped(te(a.form.punkte)[c])) }), this.selVertex = c + 1, this.drag = { kind: "vertex", index: c + 1 };
         return;
       }
     } else if (a?.form.art === "rechteck") {
@@ -3941,11 +3944,11 @@ let v = class extends fe {
       return;
     }
     if (this.umriss.length >= 3) {
-      const l = ee(this.umriss).findIndex((d) => this.near(n, d));
+      const l = te(this.umriss).findIndex((d) => this.near(n, d));
       if (l >= 0) {
         this.remember();
         const d = this.umriss.slice();
-        d.splice(l + 1, 0, this.snapped(ee(this.umriss)[l])), this.oeffnungen = Mt(this.oeffnungen, { inserted: l }, this.umriss.length), this.umriss = d, this.dirty = !0, this.drag = { kind: "umriss-vertex", index: l + 1 };
+        d.splice(l + 1, 0, this.snapped(te(this.umriss)[l])), this.oeffnungen = Mt(this.oeffnungen, { inserted: l }, this.umriss.length), this.umriss = d, this.dirty = !0, this.drag = { kind: "umriss-vertex", index: l + 1 };
         return;
       }
       const c = this.openingAt(n);
@@ -3983,6 +3986,11 @@ let v = class extends fe {
     const n = this.zones[e];
     !n || n.form.art === "zellen" || (this.remember(), this.updateZone(e, { form: _t(n.form, E(n.form), t) }));
   }
+  /** Rechteck zum Vieleck machen; Name, Rolle und Regeln bleiben. „Rückgängig“ macht es ungeschehen. */
+  inVieleck(e) {
+    const t = this.zones[e];
+    t?.form.art === "rechteck" && (this.remember(), this.updateZone(e, { form: On(t.form) }), this.selected = e, this.selVertex = -1, this.tool = "auswahl", this.showToast("Jetzt ein Vieleck: Ecken ziehen, „+“ fügt eine Ecke ein. Zum Behalten speichern."));
+  }
   /** Wand unter dem Punkt (Abstand in Pixeln), sonst -1. */
   wallAt(e, t = H) {
     const n = this.umriss.length;
@@ -4002,7 +4010,7 @@ let v = class extends fe {
   }
   /** Dreh-Griff einer Zone: über ihrer Mitte, oberhalb der Form. */
   zoneRotateHandle(e) {
-    const t = E(e), n = Math.max(...C(e).map((s) => s[1]));
+    const t = E(e), n = Math.max(...j(e).map((s) => s[1]));
     return [t[0], n + 36 / this.view.scale];
   }
   openSensor() {
@@ -4057,7 +4065,7 @@ let v = class extends fe {
         this.rectDraft = [s.start, n];
         break;
       case "opening": {
-        this.openingDraft = On(this.umriss, s.kante, s.start, t);
+        this.openingDraft = Bn(this.umriss, s.kante, s.start, t);
         break;
       }
       case "plan-move": {
@@ -4215,7 +4223,7 @@ let v = class extends fe {
       const [a, o] = this.toScreen(r);
       return w`<circle class="handle" cx=${a} cy=${o} r="5" />`;
     })}
-          ${ee(this.umriss).map((r) => this.renderPlus(r))}` : m}`;
+          ${te(this.umriss).map((r) => this.renderPlus(r))}` : m}`;
   }
   /** Lücke in der Wand; bei einer Tür dazu Türblatt und Bogen. */
   renderOpening(e, t, n) {
@@ -4265,10 +4273,10 @@ let v = class extends fe {
       r.width = i.nx, r.height = i.ny;
       const a = r.getContext("2d");
       if (!a) return m;
-      a.putImageData(new ImageData(Cn(i, this.heatRgb()), i.nx, i.ny), 0, 0), t = { key: e.key, href: r.toDataURL(), x0: i.x0, y0: i.y0, w: i.nx * i.zelle, h: i.ny * i.zelle }, this.heatBildCache = t;
+      a.putImageData(new ImageData(Un(i, this.heatRgb()), i.nx, i.ny), 0, 0), t = { key: e.key, href: r.toDataURL(), x0: i.x0, y0: i.y0, w: i.nx * i.zelle, h: i.ny * i.zelle }, this.heatBildCache = t;
     }
     const [n, s] = this.toScreen([t.x0, t.y0 + t.h]);
-    return w`<image class="heat" href=${t.href} x=${n} y=${s} width=${this.px(t.w)} height=${this.px(t.h)} transform=${Un(n, s, this.ansichtWinkel)} preserveAspectRatio="none" />`;
+    return w`<image class="heat" href=${t.href} x=${n} y=${s} width=${this.px(t.w)} height=${this.px(t.h)} transform=${Vn(n, s, this.ansichtWinkel)} preserveAspectRatio="none" />`;
   }
   /** Wege der Auswertung als Linien, je Figur eine Farbe. */
   renderAuswWege() {
@@ -4499,7 +4507,7 @@ let v = class extends fe {
         return w`<polygon class="zone-shape ${r ? "selected" : ""}" points=${this.screenPoints(d)} fill=${i} fill-opacity=${o} stroke=${i} style="stroke-width:1" />`;
       })}`;
     else {
-      const c = this.screenPoints(C(e.form)), d = r && e.regel.rand_cm > 0 ? this.px(e.regel.rand_cm * 2) : 0;
+      const c = this.screenPoints(j(e.form)), d = r && e.regel.rand_cm > 0 ? this.px(e.regel.rand_cm * 2) : 0;
       l = w`
         ${d ? w`<mask id="rz-band-${t}">
                 <rect x="0" y="0" width=${this.size.w} height=${this.size.h} fill="white" />
@@ -4531,7 +4539,7 @@ let v = class extends fe {
       n = w`<line class="sensor-line" x1=${s} y1=${i} x2=${r} y2=${a} /><circle class="handle angle" cx=${r} cy=${a} r="8"><title>Drehen</title></circle>`;
     }
     return w`${n}
-      ${e.form.art === "vieleck" ? ee(e.form.punkte).map((s) => this.renderPlus(s)) : m}
+      ${e.form.art === "vieleck" ? te(e.form.punkte).map((s) => this.renderPlus(s)) : m}
       ${t.map((s, i) => {
       const [r, a] = this.toScreen(s), o = e.form.art === "vieleck" && i === this.selVertex;
       return w`<rect class="handle ${o ? "on" : ""}" x=${r - 5} y=${a - 5} width="10" height="10" rx="2" />`;
@@ -4620,7 +4628,7 @@ let v = class extends fe {
       for (const k of o.zonen) {
         const _ = he(k);
         if (_ === "ignorieren") continue;
-        const z = (k.id ? d?.zonen[k.id]?.belegt : !1) ?? !1, M = C(k.form).map((S) => L(S, h)), A = k.art === "ausgang" ? wt(d, k.id) : null;
+        const z = (k.id ? d?.zonen[k.id]?.belegt : !1) ?? !1, M = j(k.form).map((S) => L(S, h)), A = k.art === "ausgang" ? wt(d, k.id) : null;
         if (t.push(w`<polygon class="zone-shape" points=${this.screenPoints(M)} fill=${de(_)} fill-opacity=${A ? 0.75 : z ? 0.5 : 0.18} stroke=${de(_)} style=${k.art === "ausgang" ? "stroke-dasharray:6 4" : ""} />`), A) {
           const [S, P] = this.toScreen(L(E(k.form), h));
           s.push(w`<text class="label kg" x=${S} y=${P - 12}>${vt(A, !!k.treppe)}</text>`);
@@ -4637,9 +4645,9 @@ let v = class extends fe {
           if (D && o.id > P.id) continue;
           const O = this.lagen[P.id];
           if (!O) continue;
-          const ae = L(D ? D.punkt : E({ art: "vieleck", punkte: this.outlineOf(P) }), O), [Y, oe] = this.toScreen(ae);
-          n.push(w`<line class="link" x1=${A} y1=${S} x2=${Y} y2=${oe} />
-            <circle class="link-dot" cx=${A} cy=${S} r="5" /><circle class="link-dot" cx=${Y} cy=${oe} r="5" />`);
+          const ae = L(D ? D.punkt : E({ art: "vieleck", punkte: this.outlineOf(P) }), O), [Q, oe] = this.toScreen(ae);
+          n.push(w`<line class="link" x1=${A} y1=${S} x2=${Q} y2=${oe} />
+            <circle class="link-dot" cx=${A} cy=${S} r="5" /><circle class="link-dot" cx=${Q} cy=${oe} r="5" />`);
         }
       }
       const [p, g] = this.toScreen(E({ art: "vieleck", punkte: l })), b = d ? d.figuren.filter((k) => !k.tags.includes("wiederhergestellt") && !k.tags.includes("stoerung")).length : 0, $ = !d || d.problem || !d.verfuegbar ? "nicht erreichbar" : o.art === "melder" ? f ? "jemand da" : "niemand" : b ? `${b} ${b === 1 ? "Person" : "Personen"}` : "niemand";
@@ -4658,11 +4666,11 @@ let v = class extends fe {
     return w`${this.renderPlanBilder()}${t}${n}${i}${s}${a}`;
   }
   renderScalebar() {
-    const e = bs(90 / this.view.scale), t = e >= 100 ? `${e / 100} m` : `${e} cm`;
+    const e = $s(90 / this.view.scale), t = e >= 100 ? `${e / 100} m` : `${e} cm`;
     return u`<div class="scalebar"><div style="width:${this.px(e)}px"></div>${t}</div>`;
   }
   renderBubble() {
-    const e = gs[this.tool];
+    const e = bs[this.tool];
     if (e) {
       const t = (this.tool === "vieleck" || this.tool === "umriss") && this.draft.length >= 3;
       return u`<div class="bubble">
@@ -4727,7 +4735,7 @@ let v = class extends fe {
               ${this.renderHandles()} ${this.renderDraft()} ${this.renderWizMarken()}`}
       </svg>
       <div class="tools" role="toolbar" aria-label="Werkzeuge" @pointerdown=${(t) => t.stopPropagation()}>
-        ${this.kannAendern && this.page === "raum" ? u`${Ht.filter((t) => !this.istMelder || fs.includes(t.tool)).map(
+        ${this.kannAendern && this.page === "raum" ? u`${Ht.filter((t) => !this.istMelder || gs.includes(t.tool)).map(
       (t) => u`<button class="icon ${this.tool === t.tool ? "on" : ""}" title=${t.label} aria-label=${t.label} @click=${() => this.setTool(t.tool)}>
                   <ha-icon icon=${t.icon}></ha-icon>
                 </button>`
@@ -4892,7 +4900,7 @@ let v = class extends fe {
               <button class="text small" title="Im Uhrzeigersinn" @click=${() => this.turnZone(t, -15)}><ha-icon icon="mdi:rotate-right"></ha-icon>15°</button>
               ${e.form.art === "vieleck" ? u`<button class="text small" ?disabled=${this.selVertex < 0 || e.form.punkte.length <= 3} @click=${() => this.deleteVertex(t, this.selVertex)}>
                     <ha-icon icon="mdi:vector-point-minus"></ha-icon>Punkt löschen
-                  </button>` : m}
+                  </button>` : u`<button class="text small" @click=${() => this.inVieleck(t)}><ha-icon icon="mdi:vector-polygon"></ha-icon>In Vieleck umwandeln</button>`}
             </div>
             <p class="hint small">
               Am gelben Griff drehen. ${e.form.art === "vieleck" ? "Das „+“ auf einer Kante fügt einen Punkt ein; Rechtsklick auf einen Punkt löscht ihn." : ""}
@@ -4970,7 +4978,7 @@ let v = class extends fe {
   offeneTueren() {
     if (!this.raum || this.istMelder || this.umriss.length < 3) return [];
     const e = { ...this.raum, umriss: this.umriss, zonen: this.zones };
-    return this.oeffnungen.map((t, n) => Qn(e, t) ? -1 : n).filter((t) => t >= 0);
+    return this.oeffnungen.map((t, n) => es(e, t) ? -1 : n).filter((t) => t >= 0);
   }
   /**
    * Vor jede Tür eine Zone mit der Rolle „Tür“: damit erkennt Raumzonen
@@ -4981,7 +4989,7 @@ let v = class extends fe {
     this.remember();
     let e = [...this.zones], t = 0;
     for (const n of this.offeneTueren()) {
-      const s = this.oeffnungen[n], i = Yn(this.umriss, s);
+      const s = this.oeffnungen[n], i = Qn(this.umriss, s);
       if (!i) continue;
       let r = xt(ft(i, e, this.data.vorlagen), "tuer", this.data.vorlagen);
       r = { ...r, name: pe(s, n), fuehrt_zu: s.fuehrt_zu ?? "" }, e = [...e, r], t++;
@@ -5610,7 +5618,7 @@ let v = class extends fe {
       </div>`;
     const n = this.planCmProPx(), s = this.data?.raeume ?? [], i = (p) => {
       if (!n) return "Größe: erst ein Maß eingeben";
-      const g = ne(e.g.raeume[p].punkte), b = ($) => ($ / 100).toFixed(1).replace(".", ",");
+      const g = se(e.g.raeume[p].punkte), b = ($) => ($ / 100).toFixed(1).replace(".", ",");
       return `ca. ${b((g.x1 - g.x0) * n)} × ${b((g.y1 - g.y0) * n)} m`;
     }, r = (p) => this.plan = { ...e, ...p }, a = (p) => E({ art: "vieleck", punkte: p }), o = (p) => {
       const g = p.currentTarget.getBoundingClientRect(), b = [(p.clientX - g.left) / g.width * e.g.breite, (p.clientY - g.top) / g.height * e.g.hoehe];
@@ -5872,7 +5880,7 @@ let v = class extends fe {
         <rect class="leiste-grund" x="0" y="0" width="1000" height="10" rx="2" />
         ${r.map(([o, h]) => w`<rect x=${((o - e.von) / a * 1e3).toFixed(1)} y="0" width=${Math.max(3, (h - o) / a * 1e3).toFixed(1)} height="10" fill="var(--rz-bereich)" />`)}
       </svg>`;
-    }, i = e ? Jn(e.raeume).slice(-12).reverse() : [];
+    }, i = e ? Yn(e.raeume).slice(-12).reverse() : [];
     return u`<h3>Bewegungsprofil</h3>
       <div class="label-text">Wann war wo jemand? Die letzten</div>
       <div class="levels" role="group" aria-label="Zeitraum">
@@ -5885,7 +5893,7 @@ let v = class extends fe {
       return u`<li class="item" style="--zone:var(--rz-bereich)">
                     <div class="row static">
                       <span class="name">${r.name}<small>${a ? a.length ? `${a.length}-mal` : "niemand" : "keine Aufnahme"}</small></span>
-                      <span class="dauer">${a?.length ? ue(Xn(a)) : ""}</span>
+                      <span class="dauer">${a?.length ? ue(Jn(a)) : ""}</span>
                     </div>
                     ${a ? s(a) : m}
                   </li>`;
@@ -5973,7 +5981,7 @@ let v = class extends fe {
     if (!this.kannAendern) return m;
     const t = At(Rt(e.figuren.filter((i) => !i.hund).map((i) => i.zellen)), e.zelle_cm, 8);
     if (!t) return m;
-    const n = Vn(t, 600).filter((i) => !this.zones.some((r) => Be(i.mitte, r.form))).slice(0, 4);
+    const n = Kn(t, 600).filter((i) => !this.zones.some((r) => Be(i.mitte, r.form))).slice(0, 4);
     if (!n.length) return m;
     const s = (i) => (i / 100).toFixed(1).replace(".", ",");
     return u`<h3>Vorschläge für Zonen</h3>
@@ -6097,7 +6105,7 @@ let v = class extends fe {
         </div>` : u`${this.renderHeader()}<div class="empty">${this.error ? u`<ha-icon icon="mdi:alert-circle-outline"></ha-icon><p>${this.error}</p>` : u`<p>Lädt …</p>`}</div>`;
   }
 };
-v.styles = Wn;
+v.styles = Fn;
 x([
   Ut({ type: Boolean, reflect: !0 })
 ], v.prototype, "narrow", 2);

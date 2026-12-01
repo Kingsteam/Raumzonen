@@ -17,7 +17,7 @@
 
 import { LitElement, html, nothing, svg, type PropertyValues, type TemplateResult } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
-import { History, ROLLEN, applyRolle, clampOpenings, dragRectCorner, edgeMidpoints, fuehrtZuText, openingFromDrag, openingPoints, alongEdge, rotateForm, shiftOpenings, insertVertex, newZone, paintCell, rectFromDrag, regelSatz, removeVertex, rolleInfo, rolleOf, setVertex, zoneFromConverter, zonesProblem, type Rolle, kommenGehen, kommenGehenText } from "./editor";
+import { History, ROLLEN, alsVieleck, applyRolle, clampOpenings, dragRectCorner, edgeMidpoints, fuehrtZuText, openingFromDrag, openingPoints, alongEdge, rotateForm, shiftOpenings, insertVertex, newZone, paintCell, rectFromDrag, regelSatz, removeVertex, rolleInfo, rolleOf, setVertex, zoneFromConverter, zonesProblem, type Rolle, kommenGehen, kommenGehenText } from "./editor";
 import {
   CELL_DEFAULT,
   cellOf,
@@ -2009,6 +2009,18 @@ export class RaumzonenPanel extends LitElement {
     this.updateZone(index, { form: rotateForm(zone.form, formCenter(zone.form), deg) });
   }
 
+  /** Rechteck zum Vieleck machen; Name, Rolle und Regeln bleiben. „Rückgängig“ macht es ungeschehen. */
+  private inVieleck(index: number): void {
+    const zone = this.zones[index];
+    if (zone?.form.art !== "rechteck") return;
+    this.remember();
+    this.updateZone(index, { form: alsVieleck(zone.form) });
+    this.selected = index;
+    this.selVertex = -1;
+    this.tool = "auswahl";
+    this.showToast("Jetzt ein Vieleck: Ecken ziehen, „+“ fügt eine Ecke ein. Zum Behalten speichern.");
+  }
+
   /** Wand unter dem Punkt (Abstand in Pixeln), sonst -1. */
   private wallAt(p: Point, px = HIT_PX): number {
     const n = this.umriss.length;
@@ -3289,7 +3301,7 @@ export class RaumzonenPanel extends LitElement {
                 ? html`<button class="text small" ?disabled=${this.selVertex < 0 || zone.form.punkte.length <= 3} @click=${() => this.deleteVertex(index, this.selVertex)}>
                     <ha-icon icon="mdi:vector-point-minus"></ha-icon>Punkt löschen
                   </button>`
-                : nothing}
+                : html`<button class="text small" @click=${() => this.inVieleck(index)}><ha-icon icon="mdi:vector-polygon"></ha-icon>In Vieleck umwandeln</button>`}
             </div>
             <p class="hint small">
               Am gelben Griff drehen. ${zone.form.art === "vieleck" ? "Das „+“ auf einer Kante fügt einen Punkt ein; Rechtsklick auf einen Punkt löscht ihn." : ""}

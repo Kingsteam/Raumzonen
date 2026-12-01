@@ -1,6 +1,6 @@
 // Bearbeitungsschritte für Zonen, ohne Oberfläche (testbar mit vitest).
 
-import { cellOf, formProblem, headingTo, rotate, round1 } from "./geometry";
+import { cellOf, formPoints, formProblem, headingTo, rotate, round1 } from "./geometry";
 import type { Form, Live, Oeffnung, Point, Regel, Zone, ZonenArt } from "./types";
 
 /** Welche Regel-Vorlage zu welcher Zonenart passt. */
@@ -328,6 +328,11 @@ export function rotateForm(form: Form, center: Point, deg: number): Form {
     return { ...form, mitte: rotate(form.mitte, deg, center).map((v) => r1(v)) as Point, winkel: r1(norm180(form.winkel + deg)) };
   }
   return form;
+}
+
+/** Rechteck als Vieleck mit denselben vier Ecken; andere Formen bleiben, wie sie sind. */
+export function alsVieleck(form: Form): Form {
+  return form.art === "rechteck" ? { art: "vieleck", punkte: formPoints(form).map(round1) } : form;
 }
 
 /** Mitte jeder Kante eines geschlossenen Vielecks (Kante i: Ecke i → i+1). */

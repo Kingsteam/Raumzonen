@@ -141,6 +141,31 @@ describe("Rollen", () => {
   });
 });
 
+describe("Rechteck in Vieleck", () => {
+  it("behält die vier Ecken, auch gedreht", async () => {
+    const { alsVieleck } = await import("./editor");
+    const { formProblem, rectCorners } = await import("./geometry");
+    for (const winkel of [0, 90, -60, 33.3]) {
+      const v = alsVieleck({ art: "rechteck", mitte: [122.5, 247.5], breite: 235, tiefe: 95, winkel });
+      if (v.art !== "vieleck") throw new Error("kein Vieleck");
+      expect(v.punkte).toHaveLength(4);
+      rectCorners([122.5, 247.5], 235, 95, winkel).forEach((p, i) => {
+        expect(Math.abs(v.punkte[i][0] - p[0])).toBeLessThanOrEqual(0.051);
+        expect(Math.abs(v.punkte[i][1] - p[1])).toBeLessThanOrEqual(0.051);
+      });
+      expect(formProblem(v)).toBe("");
+    }
+  });
+
+  it("Vieleck und Zellen bleiben unverändert", async () => {
+    const { alsVieleck } = await import("./editor");
+    const v: Form = { art: "vieleck", punkte: [[0, 0], [100, 0], [0, 100]] };
+    const z: Form = { art: "zellen", groesse: 25, zellen: [[0, 0]] };
+    expect(alsVieleck(v)).toBe(v);
+    expect(alsVieleck(z)).toBe(z);
+  });
+});
+
 describe("Bearbeiten 2", () => {
   it("Formen drehen", async () => {
     const { rotateForm } = await import("./editor");

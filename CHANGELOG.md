@@ -4,6 +4,13 @@ Alle wichtigen Änderungen an Raumzonen. Format nach
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.28.0] - 2026-12-01
+
+### Hinzugefügt
+
+- Zonen: „In Vieleck umwandeln“ macht aus einem Rechteck ein Vieleck mit
+  denselben Ecken. Name, Rolle und Regeln bleiben.
+
 ## [0.27.0] - 2026-12-01
 
 ### Hinzugefügt

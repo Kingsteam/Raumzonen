@@ -328,7 +328,7 @@ wiederkommt, kann eine neue Nummer bekommen.
 |---|---|
 | Auswählen | Zone anklicken und ziehen; Ecken ziehen; Doppelklick auf eine Kante fügt eine Ecke ein, Alt+Klick löscht sie; leere Fläche ziehen verschiebt die Ansicht |
 | Rechteck | von Ecke zu Ecke ziehen |
-| Vieleck | Ecken anklicken; Klick auf die erste Ecke oder „Fertig“ schließt |
+| Vieleck | Ecken anklicken; Klick auf die erste Ecke oder „Fertig“ schließt. Ein Rechteck wird mit „**In Vieleck umwandeln**“ (bei der Zone unter „Form“) zum Vieleck; „Rückgängig“ macht es ungeschehen |
 | Zellen | 25-cm-Zellen malen; auf einer bemalten Zelle beginnen radiert |
 | Wände | Umriss des Raums, nur zur Orientierung |
 | Ebenen | Figuren, Spuren, Abdeckung, Rohpunkte, Bewegungskarte |
