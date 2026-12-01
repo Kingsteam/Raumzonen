@@ -106,7 +106,7 @@ export function pixel(d: Dichte, rgb: [number, number, number], maxAlpha = 0.85)
       out[o] = rgb[0];
       out[o + 1] = rgb[1];
       out[o + 2] = rgb[2];
-      out[o + 3] = Math.round(255 * maxAlpha * (0.15 + 0.85 * a));
+      out[o + 3] = Math.round(255 * maxAlpha * (0.06 + 0.94 * a ** 1.4));
     }
   }
   return out;
@@ -134,6 +134,15 @@ export function dauer(s: number): string {
   const h = Math.floor(min / 60);
   const m = min % 60;
   return m ? `${h} h ${m} min` : `${h} h`;
+}
+
+/**
+ * Drehung des Bilds im Plan: Die Ansicht dreht um `ansichtWinkel` gegen den
+ * Uhrzeigersinn, SVG rechnet im Uhrzeigersinn. Drehpunkt ist die schon
+ * gedrehte linke obere Ecke.
+ */
+export function bildDrehung(sx: number, sy: number, ansichtWinkel: number): string {
+  return `rotate(${-ansichtWinkel} ${sx} ${sy})`;
 }
 
 export interface Fleck {

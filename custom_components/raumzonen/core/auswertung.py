@@ -41,6 +41,10 @@ ABSCHNITT_LUECKE_S = 120.0
 MIN_FIGUR_S = 10.0
 MAX_FIGUREN = 30
 KURZ = "kurz"
+# Wege: ein neuer Punkt erst nach so viel Bewegung (Zittern im Liegen fällt weg).
+WEG_SCHRITT_CM = 12.0
+# Höchstens so viele Punkte je Figur; längere Wege werden ausgedünnt.
+MAX_WEG_PUNKTE = 1500
 # Diese Spuren sind keine echten Figuren (Störquelle, Echo, Platzhalter).
 NICHT_ZAEHLEN = frozenset({"stoerung", "echo", "wiederhergestellt"})
 
@@ -58,6 +62,19 @@ class _Figur:
     zellen: dict[Cell, float] = field(default_factory=dict)
     zonen: dict[str, float] = field(default_factory=dict)
     abschnitte: list[list[float]] = field(default_factory=list)
+    weg: list[list[float]] = field(default_factory=list)
+
+    def weg_punkt(self, x: float, y: float) -> None:
+        """Punkt anhängen, wenn sich die Figur weit genug bewegt hat."""
+        if (
+            self.weg
+            and math.hypot(x - self.weg[-1][0], y - self.weg[-1][1]) < WEG_SCHRITT_CM
+        ):
+            return
+        self.weg.append([round(x, 1), round(y, 1)])
+        if len(self.weg) > MAX_WEG_PUNKTE:
+            # Jeden zweiten Punkt behalten, den neuesten immer.
+            self.weg = self.weg[-1::-2][::-1]
 
 
 def _add_abschnitt(abschnitte: list[list[float]], t0: float, t1: float) -> None:
@@ -166,6 +183,10 @@ class Auswertung:
                 self._figuren[fig.key] = fig
             aktiv[sid] = fig
         self._buchen(t, {aktiv[sid].key for sid, *_ in jetzt})
+        if t >= self.von:
+            for sid, x, y, gehalten, _hund in jetzt:
+                if not gehalten:
+                    aktiv[sid].weg_punkt(x, y)
         self._aktiv = aktiv
         self._prev = [(aktiv[sid], x, y, g, h) for sid, x, y, g, h in jetzt]
         self._prev_t = t
@@ -254,6 +275,12 @@ class Auswertung:
                         [i, j, round(s, 1)]
                         for (i, j), s in f.zellen.items()
                         if s >= 0.05
+                    ],
+                    # Linien in Raumkoordinaten; „kurze Spuren“ sind mehrere.
+                    "wege": [
+                        w
+                        for w in ([k.weg for k in kurz] if f.key == KURZ else [f.weg])
+                        if len(w) > 1
                     ],
                 }
                 for f in lang

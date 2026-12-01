@@ -44,14 +44,15 @@ den Werkzeugen, rechts die Tabs **Zonen** und **Sensor und Raum**.
 
 ### Erst den Sensor ausrichten
 
-Der Raum ist im Plan immer **gerade**. Den Sensor (dunkler Punkt) zieht man
+Der Raum ist im Plan immer **gerade**. Der Sensor ist gegen versehentliches
+Verschieben **gesperrt**. Im Tab „Sensor und Raum“ beim Sensor auf „**Sensor
+verschieben**“ tippen und bestätigen. Dann zieht man ihn (dunkler Punkt)
 an die Stelle, an der er hängt, und dreht ihn am **gelben Griff**, bis seine
 Abdeckung (gestrichelte Fläche) in den Raum zeigt und das Bett gerade liegt.
 Der Griff rastet in 5°-Schritten ein (mit Umschalttaste frei).
 
-Solange „**Zonen bewegen sich mit dem Sensor**“ an ist (Tab „Sensor und
-Raum“), wandern die Zonen beim Ausrichten mit. Das ist richtig für Zonen,
-die aus dem Konverter kommen, denn die hängen am Sensor.
+Zum Schluss „**Lage übernehmen**“ (danach ist er wieder gesperrt) oder
+„Abbrechen“. Die Zonen bleiben dabei immer stehen.
 
 Hilfe dabei: die **Bewegungskarte** (Ebenen-Knopf links). Einmal durch den
 Raum gehen; rot wird, wo der Sensor jemanden gesehen hat.
@@ -308,8 +309,10 @@ letzten 1, 3, 8, 12 oder 24 Stunden. Gerechnet wird aus der eigenen
 Aufnahme des Raums (Tab „Sensor und Raum“ → Aufnahme), darum fehlt auch nach
 einem Neustart nichts.
 
-* **Karte:** weiche Flecken in 5-cm-Auflösung, je dunkler, desto länger war
-  dort jemand. So sieht man z. B., wo genau im Bett jemand lag.
+* **Karte, Aufenthalt:** Flecken in 5-cm-Auflösung, je dunkler, desto länger
+  war dort jemand. So sieht man z. B., wo genau im Bett jemand lag.
+* **Karte, Wege:** je Figur eine Linie. Kleine Bewegungen unter 12 cm
+  (Zittern im Liegen) werden weggelassen.
 * **Zonen:** wie lange dort jemand war, welche Figuren, und eine Zeitleiste.
 * **Figuren:** jede Spur vom Auftauchen bis zum Verschwinden, mit Dauer, von
   bis, Zonen und Zeitleiste. „Hund?“ heißt: als Hund erkannt. Eine Figur

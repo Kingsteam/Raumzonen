@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { dauer, deckkraft, dichte, pixel, summe } from "./heat";
+import { bildDrehung, dauer, deckkraft, dichte, pixel, summe } from "./heat";
+import { rotate } from "./geometry";
 
 describe("dichte", () => {
   it("leer gibt nichts", () => {
@@ -77,4 +78,27 @@ describe("flecken", () => {
     const xs = f.map((x) => x.mitte[0]).sort((a, b) => a - b);
     expect(xs[1] - xs[0]).toBeGreaterThan(80);
   });
+});
+
+describe("Punktwolke im gedrehten Raum", () => {
+  // Wie toScreen im Panel: Raum → Bildschirm, gedreht, y nach unten.
+  const schirm = ([x, y]: [number, number], w: number): [number, number] => {
+    const [dx, dy] = rotate([x - 30, y - 70], w);
+    return [400 + dx * 2, 300 - dy * 2];
+  };
+  for (const w of [0, 35, -60, 90, 180]) {
+    it(`liegt bei ${w}° auf denselben Punkten wie die Zonen`, () => {
+      const [x0, y0, b, h] = [-120, 40, 300, 180];
+      const [sx, sy] = schirm([x0, y0 + h], w);
+      const m = /^rotate\((\S+) (\S+) (\S+)\)$/.exec(bildDrehung(sx, sy, w))!;
+      const [grad, cx, cy] = m.slice(1).map(Number);
+      for (const [u, v] of [[0, 0], [b, 0], [b, h], [0, h]]) {
+        // Ungedrehte Stelle im Bild, dann die SVG-Drehung (y nach unten).
+        const [px, py] = rotate([sx + u * 2, sy + v * 2], grad, [cx, cy]);
+        const [ex, ey] = schirm([x0 + u, y0 + h - v], w);
+        expect(px).toBeCloseTo(ex, 6);
+        expect(py).toBeCloseTo(ey, 6);
+      }
+    });
+  }
 });

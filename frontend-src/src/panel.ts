@@ -30,7 +30,6 @@ import {
   headingTo,
   inForm,
   moveForm,
-  moveWithSensor,
   rectCorners,
   defaultLagen,
   roomOutline,
@@ -44,7 +43,7 @@ import {
   type HausLage,
 } from "./geometry";
 import { styles } from "./styles";
-import { dauer, dichte, flecken, pixel, summe, type HeatCell } from "./heat";
+import { bildDrehung, dauer, dichte, flecken, pixel, summe, type HeatCell } from "./heat";
 import { fehlerText } from "./fehler";
 import { hatTuerZone, naechsteTuer, oeffnungMitte, oeffnungName, summeDauer, tuerenVon, tuerZone, vereinigen, wechsel, type Tuer } from "./haus";
 import { ankerStellen, besteDrei, einmessen, sensorStellenProblem, stelle, stellenProblem, type Anker, type Einmessung } from "./einmessen";
@@ -287,7 +286,10 @@ export class RaumzonenPanel extends LitElement {
   @state() private dirty = false;
   // Zonen wandern beim Verschieben/Drehen des Sensors mit (praktisch, solange
   // man den Sensor noch ausrichtet und die Zonen aus dem Konverter kommen).
-  @state() private zonesFollow = true;
+  /** Lage vor dem Entsperren; gesetzt = der Sensor lässt sich gerade verschieben. */
+  @state() private sensorVorher: SensorLage | null = null;
+  /** Auswertung auf der Karte: Aufenthalt (Punktwolke) oder Wege (Linien). */
+  @state() private auswKarte: "aufenthalt" | "wege" = "aufenthalt";
   @state() private saving = false;
   @state() private error = "";
   @state() private toast = "";
@@ -325,7 +327,6 @@ export class RaumzonenPanel extends LitElement {
   private resize?: ResizeObserver;
   private beobachtet?: Element;
   private viewTouched = false;
-  private sensorAnchor: { sensor: SensorLage; zones: Zone[] } | null = null;
   private hausUnsubs: (() => Promise<void>)[] = [];
 
   set hass(hass: Hass) {
@@ -410,6 +411,7 @@ export class RaumzonenPanel extends LitElement {
     }
     this.selected = -1;
     this.sensorOpen = false;
+    this.sensorVorher = null;
     this.draft = [];
     this.tool = "auswahl";
     this.dirty = false;
@@ -591,6 +593,7 @@ export class RaumzonenPanel extends LitElement {
       this.showToast(problem);
       return;
     }
+    if (!this.sensorBestaetigen()) return;
     this.saving = true;
     this.error = "";
     try {
@@ -1019,6 +1022,7 @@ export class RaumzonenPanel extends LitElement {
     const e = this.wiz?.ergebnis;
     if (!e) return;
     this.remember();
+    this.sensorVorher = null;
     this.sensor = { ...this.sensor, x: e.x, y: e.y, winkel: e.winkel };
     this.dirty = true;
     this.wizEnde();
@@ -1887,17 +1891,18 @@ export class RaumzonenPanel extends LitElement {
         return;
       }
     }
-    if (!this.istMelder && this.near(raw, this.sensorHandle(), HIT_PX + 2)) {
+    if (!this.istMelder && this.sensorVorher && this.near(raw, this.sensorHandle(), HIT_PX + 2)) {
       this.remember();
-      this.sensorAnchor = { sensor: { ...this.sensor }, zones: this.zones };
       this.drag = { kind: "sensor-rotate" };
       this.openSensor();
       return;
     }
     if (!this.istMelder && this.near(raw, [this.sensor.x, this.sensor.y], HIT_PX + 4)) {
-      this.remember();
-      this.sensorAnchor = { sensor: { ...this.sensor }, zones: this.zones };
-      this.drag = { kind: "sensor" };
+      // Gesperrt: nur auswählen. Verschieben erst nach „Sensor verschieben“.
+      if (this.sensorVorher) {
+        this.remember();
+        this.drag = { kind: "sensor" };
+      }
       this.openSensor();
       return;
     }
@@ -2194,18 +2199,41 @@ export class RaumzonenPanel extends LitElement {
   }
 
   private moveSensor(next: SensorLage): void {
+    if (!this.sensorVorher) return;
     this.sensor = next;
-    const anchor = this.sensorAnchor;
-    if (this.zonesFollow && anchor) {
-      this.zones = anchor.zones.map((z) => ({ ...z, form: moveWithSensor(z.form, anchor.sensor, next) }));
-    }
     this.dirty = true;
+  }
+
+  private sensorEntsperren(): void {
+    if (!confirm("Sensor wirklich verschieben? Nur nötig, wenn er im Plan falsch sitzt oder umgehängt wurde. Die Zonen bleiben, wo sie sind.")) return;
+    this.sensorVorher = { ...this.sensor };
+    this.openSensor();
+  }
+
+  /** Neue Lage bestätigen und wieder sperren; `false` = doch nicht. */
+  private sensorBestaetigen(): boolean {
+    const alt = this.sensorVorher;
+    if (!alt) return true;
+    const s = this.sensor;
+    if (alt.x !== s.x || alt.y !== s.y || alt.winkel !== s.winkel) {
+      const weg = Math.round(distance([alt.x, alt.y], [s.x, s.y]));
+      const dreh = Math.round(Math.abs(((((s.winkel - alt.winkel) % 360) + 540) % 360) - 180));
+      if (!confirm(`Sensor um ${weg} cm verschoben und um ${dreh}° gedreht. Neue Lage übernehmen?`)) return false;
+    }
+    this.sensorVorher = null;
+    return true;
+  }
+
+  private sensorZurueck(): void {
+    const alt = this.sensorVorher;
+    if (!alt) return;
+    this.sensor = { ...this.sensor, x: alt.x, y: alt.y, winkel: alt.winkel };
+    this.sensorVorher = null;
   }
 
   private onPointerUp(): void {
     const drag = this.drag;
     this.drag = null;
-    this.sensorAnchor = null;
     if (drag?.kind === "opening") {
       const o = this.openingDraft;
       this.openingDraft = null;
@@ -2368,10 +2396,11 @@ export class RaumzonenPanel extends LitElement {
   private heatQuelle(): { key: string; zellen: HeatCell[]; zelle: number; sigma: number } | null {
     if (this.istMelder) return null;
     if (this.tab === "auswertung" && this.ausw) {
+      if (this.auswKarte === "wege") return null;
       const a = this.ausw;
       const figs = this.auswFigur ? a.figuren.filter((f) => f.figur === this.auswFigur) : a.figuren;
-      // Feine Zellen (5 cm), weich wie die Ungenauigkeit des Sensors.
-      return { key: `a|${a.bis}|${a.stunden}|${this.auswFigur}`, zellen: summe(figs.map((f) => f.zellen)), zelle: a.zelle_cm, sigma: 8 };
+      // Feine Zellen (5 cm), nur leicht weichgezeichnet, damit man Plätze und Wege erkennt.
+      return { key: `a|${a.bis}|${a.stunden}|${this.auswFigur}`, zellen: summe(figs.map((f) => f.zellen)), zelle: a.zelle_cm, sigma: 3 };
     }
     if (this.heat?.zellen.length) {
       const h = this.heat;
@@ -2402,7 +2431,20 @@ export class RaumzonenPanel extends LitElement {
       this.heatBildCache = bild;
     }
     const [sx, sy] = this.toScreen([bild.x0, bild.y0 + bild.h]);
-    return svg`<image class="heat" href=${bild.href} x=${sx} y=${sy} width=${this.px(bild.w)} height=${this.px(bild.h)} preserveAspectRatio="none" />`;
+    return svg`<image class="heat" href=${bild.href} x=${sx} y=${sy} width=${this.px(bild.w)} height=${this.px(bild.h)} transform=${bildDrehung(sx, sy, this.ansichtWinkel)} preserveAspectRatio="none" />`;
+  }
+
+  /** Wege der Auswertung als Linien, je Figur eine Farbe. */
+  private renderAuswWege(): TemplateResult | typeof nothing {
+    if (this.istMelder || this.tab !== "auswertung" || this.auswKarte !== "wege" || !this.ausw) return nothing;
+    const figs = this.ausw.figuren.filter((f) => !this.auswFigur || f.figur === this.auswFigur);
+    return svg`<g class="wege">${figs.map((f) =>
+      (f.wege ?? []).map((w) => svg`<polyline points=${this.screenPoints(w)} style="stroke:${this.wegFarbe(f)}" />`),
+    )}</g>`;
+  }
+
+  private wegFarbe(f: AuswertungFigur): string {
+    return f.figur === "kurz" ? "var(--muted)" : `hsl(${(f.nummer * 137.5) % 360} 75% 42%)`;
   }
 
   /** Stellen des Assistenten als 1, 2, 3 im Plan; dazu die neue Lage des Sensors. */
@@ -2766,14 +2808,14 @@ export class RaumzonenPanel extends LitElement {
     const [x, y] = this.toScreen([s.x, s.y]);
     const [hx, hy] = this.toScreen(this.sensorHandle());
     // Wellen in Blickrichtung (Bildschirm: y nach unten).
-    const a = (-s.winkel * Math.PI) / 180;
+    const a = (-(s.winkel + this.ansichtWinkel) * Math.PI) / 180;
     const waves = [4.5, 7.5].map((r) => {
       const a1 = a - Math.PI / 2 - 0.7;
       const a2 = a - Math.PI / 2 + 0.7;
       return svg`<path class="sensor-wave" d="M ${x + r * Math.cos(a1)} ${y + r * Math.sin(a1)} A ${r} ${r} 0 0 1 ${x + r * Math.cos(a2)} ${y + r * Math.sin(a2)}" />`;
     });
     return svg`<g>
-      ${this.kannAendern
+      ${this.sensorVorher
         ? svg`<line class="sensor-line" x1=${x} y1=${y} x2=${hx} y2=${hy} />
             <circle class="handle angle" cx=${hx} cy=${hy} r="8" />`
         : nothing}
@@ -3025,7 +3067,7 @@ export class RaumzonenPanel extends LitElement {
             ? svg`${this.renderPlanBilder()} ${this.renderRoom()} ${this.renderMasse()} ${this.renderMelderLagen()}
               ${this.zones.map((z, i) => this.renderZone(z, i))} ${this.zones.map((z) => this.renderZoneLabel(z))}
               ${this.renderMelderLabel()} ${this.renderHandles()} ${this.renderDraft()}`
-            : svg`${this.renderPlanBilder()} ${this.renderRoom()} ${this.renderMasse()} ${this.renderHeat()} ${this.renderCoverage()}
+            : svg`${this.renderPlanBilder()} ${this.renderRoom()} ${this.renderMasse()} ${this.renderHeat()} ${this.renderAuswWege()} ${this.renderCoverage()}
               ${this.zones.map((z, i) => this.renderZone(z, i))} ${this.renderLive()}
               ${this.zones.map((z) => this.renderZoneLabel(z))} ${this.renderSensor()}
               ${this.renderHandles()} ${this.renderDraft()} ${this.renderWizMarken()}`}
@@ -3676,14 +3718,16 @@ export class RaumzonenPanel extends LitElement {
   }
 
   private renderSensorEdit(field: (key: "reichweite_cm" | "oeffnung_grad", label: string, unit: string, min: number, max: number) => TemplateResult): TemplateResult {
-    return html`<label class="check"
-                  ><input type="checkbox" .checked=${this.zonesFollow} @change=${(e: Event) => (this.zonesFollow = (e.target as HTMLInputElement).checked)} /><span
-                    >Zonen bewegen sich mit dem Sensor<small
-                      >Praktisch beim Ausrichten: Zonen aus dem Konverter hängen am Sensor. Ausschalten, wenn die Zonen schon zum Raum passen und
-                      nur der Sensor versetzt wird.</small
-                    ></span
-                  ></label
-                >
+    return html`${this.sensorVorher
+        ? html`<p class="note">Der Sensor lässt sich jetzt im Plan ziehen und am gelben Griff drehen. Die Zonen bleiben stehen.</p>
+            <div class="actions">
+              <button class="text small" @click=${this.sensorZurueck}>Abbrechen</button>
+              <span class="spacer"></span>
+              <button class="primary" @click=${this.sensorBestaetigen}><ha-icon icon="mdi:check"></ha-icon>Lage übernehmen</button>
+            </div>`
+        : html`<div class="actions">
+            <button class="text small" @click=${this.sensorEntsperren}><ha-icon icon="mdi:lock-outline"></ha-icon>Sensor verschieben</button>
+          </div>`}
                 <details class="fine">
                   <summary>Abdeckung</summary>
                   <div class="fields">${field("reichweite_cm", "Reichweite", "cm", 50, 1500)} ${field("oeffnung_grad", "Öffnung", "°", 10, 360)}</div>
@@ -3695,8 +3739,8 @@ export class RaumzonenPanel extends LitElement {
     return html`${this.istMelder
         ? nothing
         : html`<p class="hint small">
-            So richtest du den Sensor ein: Den dunklen Punkt im Plan an die Stelle ziehen, an der er hängt, und am gelben Griff
-            drehen, bis die Abdeckung in den Raum zeigt. Am besten mit eingeschalteter Bewegungskarte einmal durch den Raum gehen.
+            So richtest du den Sensor ein: Beim Sensor „Sensor verschieben“ antippen und bestätigen, den dunklen Punkt im Plan an die Stelle ziehen,
+            an der er hängt, am gelben Griff drehen, bis die Abdeckung in den Raum zeigt, dann „Lage übernehmen“. Am besten mit eingeschalteter Bewegungskarte einmal durch den Raum gehen.
           </p>`}
       <h3>Wände</h3>
       <p class="hint small">
@@ -4609,7 +4653,16 @@ export class RaumzonenPanel extends LitElement {
     const zonen = a.zonen.filter((z) => z.sekunden > 0).sort((x, y) => y.belegt_s - x.belegt_s);
     const achse = html`<div class="achse"><span>${this.uhr(a.von)}</span><span>${this.uhr(a.bis)}</span></div>`;
     return html`${kopf}
-      <p class="hint small">${this.auswLaedt ? "Rechnet …" : `${this.uhr(a.von)} bis ${this.uhr(a.bis)}. Die Karte zeigt, wo jemand war: je dunkler, desto länger. Bei den Zonen steht, wie lange dort jemand war.`}</p>
+      <p class="hint small">${this.auswLaedt ? "Rechnet …" : `${this.uhr(a.von)} bis ${this.uhr(a.bis)}. Bei den Zonen steht, wie lange dort jemand war.`}</p>
+      ${this.istMelder
+        ? nothing
+        : html`<div class="label-text">Karte zeigt</div>
+            <div class="levels" role="group" aria-label="Karte zeigt">
+              ${([["aufenthalt", "Aufenthalt"], ["wege", "Wege"]] as const).map(
+                ([k, t]) => html`<button class=${this.auswKarte === k ? "active" : ""} aria-pressed=${this.auswKarte === k ? "true" : "false"} @click=${() => (this.auswKarte = k)}>${t}</button>`,
+              )}
+            </div>
+            <p class="hint small">${this.auswKarte === "wege" ? "Je Figur eine Linie. Figur unten antippen zeigt nur ihren Weg." : "Je dunkler, desto länger war jemand dort."}</p>`}
       <h3>Zonen</h3>
       ${zonen.length
         ? html`<ul class="list ausw">
@@ -4674,7 +4727,7 @@ export class RaumzonenPanel extends LitElement {
         ? html`<ul class="list ausw">
             ${a.figuren.map((f) => {
               const on = this.auswFigur === f.figur;
-              const farbe = f.hund ? "var(--rz-tier)" : "var(--rz-person)";
+              const farbe = this.auswKarte === "wege" ? this.wegFarbe(f) : f.hund ? "var(--rz-tier)" : "var(--rz-person)";
               const haupt = Object.keys(f.zonen).slice(0, 2).map(zoneName).join(", ");
               return html`<li class="item ${on ? "open" : ""}" style="--zone:${farbe}">
                 <div class="row" role="button" aria-pressed=${on ? "true" : "false"} title="Nur diese Figur auf der Karte zeigen" @click=${() => (this.auswFigur = on ? "" : f.figur)}>

@@ -67,29 +67,6 @@ describe("Sensor", () => {
   });
 });
 
-describe("Zonen wandern mit dem Sensor", () => {
-  it("Vieleck und Rechteck bleiben aus Sicht des Sensors gleich", async () => {
-    const { moveWithSensor, roomToSensor } = await import("./geometry");
-    const from = { x: 0, y: 0, winkel: 0 };
-    const to = { x: 100, y: 0, winkel: 90 };
-    const poly = moveWithSensor({ art: "vieleck", punkte: [[0, 200], [50, 200], [0, 250]] }, from, to);
-    expect(poly.art === "vieleck" && poly.punkte[0]).toEqual([-100, 0]);
-    const p = poly.art === "vieleck" ? poly.punkte[1] : ([0, 0] as [number, number]);
-    const back = roomToSensor(p, to);
-    expect(back[0]).toBeCloseTo(50);
-    expect(back[1]).toBeCloseTo(200);
-    const rect = moveWithSensor({ art: "rechteck", mitte: [0, 200], breite: 100, tiefe: 50, winkel: 0 }, from, to);
-    expect(rect).toMatchObject({ mitte: [-100, 0], winkel: 90 });
-  });
-
-  it("Zellen nur beim Verschieben", async () => {
-    const { moveWithSensor } = await import("./geometry");
-    const cells = { art: "zellen" as const, groesse: 25, zellen: [[0, 0]] as [number, number][] };
-    expect(moveWithSensor(cells, { x: 0, y: 0, winkel: 0 }, { x: 50, y: 0, winkel: 0 })).toEqual({ ...cells, zellen: [[2, 0]] });
-    expect(moveWithSensor(cells, { x: 0, y: 0, winkel: 0 }, { x: 0, y: 0, winkel: 45 })).toBe(cells);
-  });
-});
-
 describe("Hausplan", () => {
   it("Raum → Haus und zurück", async () => {
     const { toHouse, fromHouse } = await import("./geometry");

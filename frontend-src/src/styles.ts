@@ -532,6 +532,14 @@ export const styles = css`
   image.heat {
     pointer-events: none;
   }
+  .wege polyline {
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.8;
+    pointer-events: none;
+  }
   .summary {
     font-size: 13px;
     line-height: 1.45;

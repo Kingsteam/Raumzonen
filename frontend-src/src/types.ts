@@ -194,6 +194,7 @@ export interface AuswertungFigur {
   zonen: Record<string, number>;
   abschnitte: [number, number][];
   zellen: [number, number, number][];
+  wege: Point[][];
 }
 
 export interface AuswertungZone {

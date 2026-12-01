@@ -220,24 +220,6 @@ export function roomToSensor(p: Point, s: Lage): Point {
   return rotate([p[0] - s.x, p[1] - s.y], -s.winkel);
 }
 
-/**
- * Eine Form so verschieben/drehen, wie sich der Sensor bewegt hat (die Zone
- * bleibt an derselben Stelle *aus Sicht des Sensors*). Zellen lassen sich
- * nicht drehen; sie wandern nur mit, wenn der Sensor nicht gedreht wurde.
- */
-export function moveWithSensor(form: Form, from: Lage, to: Lage): Form {
-  const map = (p: Point) => round1(sensorToRoom(roomToSensor(p, from), to));
-  if (form.art === "vieleck") return { ...form, punkte: form.punkte.map(map) };
-  if (form.art === "rechteck") {
-    let winkel = form.winkel + to.winkel - from.winkel;
-    if (winkel > 180) winkel -= 360;
-    if (winkel <= -180) winkel += 360;
-    return { ...form, mitte: map(form.mitte), winkel: Math.round(winkel * 10) / 10 };
-  }
-  if (from.winkel !== to.winkel) return form;
-  return moveForm(form, to.x - from.x, to.y - from.y);
-}
-
 // -- Hausplan: Räume liegen gedreht und verschoben im Haus ------------------
 
 export interface HausLage {

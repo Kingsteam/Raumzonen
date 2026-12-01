@@ -7,6 +7,7 @@ from datetime import UTC, datetime, timedelta
 from custom_components.raumzonen.core.auswertung import (
     KURZ,
     MAX_LUECKE_S,
+    MAX_WEG_PUNKTE,
     Auswertung,
 )
 from custom_components.raumzonen.core.geometry import Polygon
@@ -154,3 +155,39 @@ def test_schnell_genug() -> None:
     a.ergebnis()
     # 50 000 Zeilen; ein ganzer Tag ist etwa sechsmal so viel.
     assert time.perf_counter() - start < 2.0
+
+
+def test_weg_ohne_zittern_und_nicht_gehalten() -> None:
+    """Der Weg folgt der Bewegung; Zittern und gehaltene Positionen fehlen."""
+    a = neu()
+    for s, x, gehalten in (
+        (0, 0, False),
+        (1, 3, False),
+        (2, 50, False),
+        (3, 90, True),
+        (4, 100, False),
+    ):
+        a.add(zeile(s, [["r-1", x, 80, gehalten, []]]))
+    assert fig(a.ergebnis(), "f1")["wege"] == [[[0, 80], [50, 80], [100, 80]]]
+
+
+def test_wege_kurzer_spuren_bleiben_getrennt() -> None:
+    """Zwei kurze Figuren werden nicht mit einer Linie verbunden."""
+    a = neu()
+    a.add(zeile(0, [["r-1", 0, 0, False, []]]))
+    a.add(zeile(1, [["r-1", 50, 0, False, []]]))
+    a.add(zeile(2, []))
+    a.add(zeile(3, [["r-2", 300, 0, False, []]]))
+    a.add(zeile(4, [["r-2", 350, 0, False, []]]))
+    a.add(zeile(5, []))
+    wege = fig(a.ergebnis(), KURZ)["wege"]
+    assert wege == [[[0, 0], [50, 0]], [[300, 0], [350, 0]]]
+
+
+def test_langer_weg_wird_ausgeduennt() -> None:
+    a = neu()
+    for n in range(MAX_WEG_PUNKTE + 10):
+        a.add(zeile(n, [["r-1", n * 20, 0, False, []]]))
+    (weg,) = fig(a.ergebnis(), "f1")["wege"]
+    assert len(weg) <= MAX_WEG_PUNKTE
+    assert weg[-1] == [(MAX_WEG_PUNKTE + 9) * 20, 0]

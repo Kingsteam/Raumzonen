@@ -4,6 +4,28 @@ Alle wichtigen Änderungen an Raumzonen. Format nach
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.27.0] - 2026-12-01
+
+### Hinzugefügt
+
+- Auswertung: Karte umschaltbar zwischen „Aufenthalt“ und „Wege“ (je Figur
+  eine Linie).
+
+### Geändert
+
+- Auswertung: Punktwolke schärfer.
+- Der Sensor ist im Plan gesperrt; verschieben und drehen nur nach „Sensor
+  verschieben“ und Bestätigung.
+
+### Entfernt
+
+- „Zonen bewegen sich mit dem Sensor“: Zonen bleiben immer stehen.
+
+### Behoben
+
+- Gedrehte Räume: Punktwolke, Bewegungskarte und die Wellen am Sensor drehen
+  sich jetzt mit dem Plan.
+
 ## [0.26.0] - 2026-11-27
 
 ### Hinzugefügt
