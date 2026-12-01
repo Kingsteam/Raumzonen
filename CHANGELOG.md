@@ -4,6 +4,15 @@ Alle wichtigen Änderungen an Raumzonen. Format nach
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.29.0] - 2026-12-01
+
+### Geändert
+
+- Sensor einmessen: Die gewählte Stelle lässt sich im Plan ziehen, bis sie
+  dort liegt, wo man wirklich stehen kann (z. B. wegen Möbeln). Tippt man
+  nach der Wahl woanders in den Plan, liegt die Stelle genau dort, ohne an
+  Ecken oder Türen einzurasten.
+
 ## [0.28.0] - 2026-12-01
 
 ### Hinzugefügt

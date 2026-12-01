@@ -573,7 +573,7 @@ const yn = 25;
 function Vt(e) {
   return e * Math.PI / 180;
 }
-function Z([e, t], n, [s, i] = [0, 0]) {
+function H([e, t], n, [s, i] = [0, 0]) {
   const r = Vt(n), a = Math.cos(r), o = Math.sin(r), h = e - s, l = t - i;
   return [s + h * a - l * o, i + h * o + l * a];
 }
@@ -593,7 +593,7 @@ function Ae(e, t, n, s) {
     [i, -r],
     [i, r],
     [-i, r]
-  ].map((a) => Z([e[0] + a[0], e[1] + a[1]], s, e));
+  ].map((a) => H([e[0] + a[0], e[1] + a[1]], s, e));
 }
 function et(e) {
   const t = e.x0 ?? 0, n = e.y0 ?? 0;
@@ -700,14 +700,14 @@ function Fe(e, t, n) {
   return Le(e, [t[0] + a * s, t[1] + a * i]);
 }
 function An(e, t) {
-  return Z([e[0] - t.x, e[1] - t.y], -t.winkel);
+  return H([e[0] - t.x, e[1] - t.y], -t.winkel);
 }
 function L(e, t) {
-  const [n, s] = Z(e, t.winkel);
+  const [n, s] = H(e, t.winkel);
   return [n + t.x, s + t.y];
 }
 function Rn(e, t) {
-  return Z([e[0] - t.x, e[1] - t.y], -t.winkel);
+  return H([e[0] - t.x, e[1] - t.y], -t.winkel);
 }
 function Tn(e, t, n) {
   if (e.length >= 3) return e;
@@ -940,7 +940,7 @@ function Nn(e) {
 }
 const je = (e) => Math.round(e * 10) / 10 + 0;
 function _t(e, t, n) {
-  return e.art === "vieleck" ? { ...e, punkte: e.punkte.map((s) => Z(s, n, t).map((i) => je(i))) } : e.art === "rechteck" ? { ...e, mitte: Z(e.mitte, n, t).map((s) => je(s)), winkel: je(Nn(e.winkel + n)) } : e;
+  return e.art === "vieleck" ? { ...e, punkte: e.punkte.map((s) => H(s, n, t).map((i) => je(i))) } : e.art === "rechteck" ? { ...e, mitte: H(e.mitte, n, t).map((s) => je(s)), winkel: je(Nn(e.winkel + n)) } : e;
 }
 function On(e) {
   return e.art === "rechteck" ? { art: "vieleck", punkte: j(e).map(Y) } : e;
@@ -2850,7 +2850,7 @@ var ds = Object.defineProperty, ps = Object.getOwnPropertyDescriptor, x = (e, t,
     (a = e[r]) && (i = (s ? a(t, n, i) : a(i)) || i);
   return s && i && ds(t, n, i), i;
 };
-const R = "raumzonen", ms = 5, H = 12, Pt = 8, fs = 30, Lt = [1, 3, 8, 12, 24], gs = ["auswahl", "rechteck", "vieleck", "zellen", "umriss", "oeffnung"], F = "anwesenheit", Zt = 2, Ht = [
+const R = "raumzonen", ms = 5, Z = 12, Pt = 8, fs = 30, Lt = [1, 3, 8, 12, 24], gs = ["auswahl", "rechteck", "vieleck", "zellen", "umriss", "oeffnung"], F = "anwesenheit", Zt = 2, Ht = [
   { tool: "auswahl", icon: "mdi:cursor-default-outline", label: "Auswählen und verschieben" },
   { tool: "rechteck", icon: "mdi:rectangle-outline", label: "Rechteck zeichnen" },
   { tool: "vieleck", icon: "mdi:vector-polygon", label: "Vieleck zeichnen" },
@@ -2908,7 +2908,7 @@ let v = class extends fe {
       }
       for (const g of this.zones) t.push(...j(g.form));
       t.push(...this.umriss), t.length < 4 && this.page === "raum" && t.push(...We([e.x, e.y], e.winkel, Math.min(e.reichweite_cm, 500), e.oeffnung_grad, 8));
-      const n = this.ansichtWinkel, s = t.map((g) => Z(g, n)), i = s.map((g) => g[0]), r = s.map((g) => g[1]), [a, o, h, l] = [Math.min(...i), Math.max(...i), Math.min(...r), Math.max(...r)], c = Math.max(200, o - a), d = Math.max(200, l - h), f = Math.min(this.size.w / (c * 1.2), this.size.h / (d * 1.2)), p = Z([(a + o) / 2, (h + l) / 2], -n);
+      const n = this.ansichtWinkel, s = t.map((g) => H(g, n)), i = s.map((g) => g[0]), r = s.map((g) => g[1]), [a, o, h, l] = [Math.min(...i), Math.max(...i), Math.min(...r), Math.max(...r)], c = Math.max(200, o - a), d = Math.max(200, l - h), f = Math.min(this.size.w / (c * 1.2), this.size.h / (d * 1.2)), p = H([(a + o) / 2, (h + l) / 2], -n);
       this.view = { cx: p[0], cy: p[1], scale: Math.max(0.05, Math.min(5, f)) };
     }, this.undo = () => {
       const e = this.history.undo();
@@ -3722,14 +3722,14 @@ let v = class extends fe {
     return this.page !== "raum" || !this.raum?.haus_gesetzt || !this.wieImHaus ? 0 : this.raum.haus_winkel ?? 0;
   }
   toScreen([e, t]) {
-    const { cx: n, cy: s, scale: i } = this.view, [r, a] = Z([e - n, t - s], this.ansichtWinkel);
+    const { cx: n, cy: s, scale: i } = this.view, [r, a] = H([e - n, t - s], this.ansichtWinkel);
     return [this.size.w / 2 + r * i, this.size.h / 2 - a * i];
   }
   screenPoints(e) {
     return Nt(e.map((t) => this.toScreen(t)));
   }
   toWorld(e) {
-    const n = this.renderRoot.querySelector("svg.plan")?.getBoundingClientRect() ?? { left: 0, top: 0 }, { cx: s, cy: i, scale: r } = this.view, [a, o] = Z([(e.clientX - n.left - this.size.w / 2) / r, -(e.clientY - n.top - this.size.h / 2) / r], -this.ansichtWinkel);
+    const n = this.renderRoot.querySelector("svg.plan")?.getBoundingClientRect() ?? { left: 0, top: 0 }, { cx: s, cy: i, scale: r } = this.view, [a, o] = H([(e.clientX - n.left - this.size.w / 2) / r, -(e.clientY - n.top - this.size.h / 2) / r], -this.ansichtWinkel);
     return [s + a, i + o];
   }
   snapped(e) {
@@ -3791,7 +3791,7 @@ let v = class extends fe {
     const [e, t] = Re(this.sensor.winkel), n = 46 / this.view.scale;
     return [this.sensor.x + e * n, this.sensor.y + t * n];
   }
-  near(e, t, n = H) {
+  near(e, t, n = Z) {
     return Le(this.toScreen(e), this.toScreen(t)) <= n;
   }
   zoneAt(e) {
@@ -3803,7 +3803,12 @@ let v = class extends fe {
     this.layersOpen = !1;
     const t = e.currentTarget, n = this.toWorld(e), s = this.snapped(n);
     if (t.setPointerCapture(e.pointerId), this.wizWaehlt) {
-      this.wizStelle(n);
+      const l = this.wiz, c = l.raum[l.aktiv];
+      if (c && this.near(n, c, Z + 8)) {
+        this.drag = { kind: "wiz-stelle" };
+        return;
+      }
+      this.wizStelle(n, c ? "die angetippte Stelle" : void 0);
       return;
     }
     if (this.handyAktiv) {
@@ -3822,7 +3827,7 @@ let v = class extends fe {
           [f, d],
           [f, p],
           [c, p]
-        ].findIndex(([_, z]) => this.near(n, this.planZuHaus(l, _, z), H + 4));
+        ].findIndex(([_, z]) => this.near(n, this.planZuHaus(l, _, z), Z + 4));
         if (b >= 0) {
           this.drag = { kind: "plan-crop", id: l.id, ecke: b };
           return;
@@ -3849,7 +3854,7 @@ let v = class extends fe {
       return;
     }
     if (this.tool === "oeffnung") {
-      const l = this.wallAt(n, H * 2);
+      const l = this.wallAt(n, Z * 2);
       if (l < 0) {
         this.showToast(this.umriss.length >= 3 ? "Bitte direkt auf einer Wand beginnen." : "Zuerst die Wände zeichnen.");
         return;
@@ -3871,11 +3876,11 @@ let v = class extends fe {
     if (this.istMelder) {
       for (const [l, c] of Object.entries(this.melderLagen))
         if (this.melder.includes(l)) {
-          if (this.near(n, this.melderGriff(c), H + 2)) {
+          if (this.near(n, this.melderGriff(c), Z + 2)) {
             this.remember(), this.drag = { kind: "melder-rotate", key: l };
             return;
           }
-          if (this.near(n, [c.x, c.y], H + 4)) {
+          if (this.near(n, [c.x, c.y], Z + 4)) {
             this.remember(), this.drag = { kind: "melder", key: l };
             return;
           }
@@ -3885,7 +3890,7 @@ let v = class extends fe {
     if (i && this.umriss.length >= 3) {
       const [l, c] = ce(this.umriss, i);
       for (const [d, f] of [["von", l], ["bis", c]])
-        if (this.near(n, f, H + 4)) {
+        if (this.near(n, f, Z + 4)) {
           this.remember(), this.drag = { kind: "opening-end", index: this.selOpening, ende: d };
           return;
         }
@@ -3925,11 +3930,11 @@ let v = class extends fe {
         return;
       }
     }
-    if (!this.istMelder && this.sensorVorher && this.near(n, this.sensorHandle(), H + 2)) {
+    if (!this.istMelder && this.sensorVorher && this.near(n, this.sensorHandle(), Z + 2)) {
       this.remember(), this.drag = { kind: "sensor-rotate" }, this.openSensor();
       return;
     }
-    if (!this.istMelder && this.near(n, [this.sensor.x, this.sensor.y], H + 4)) {
+    if (!this.istMelder && this.near(n, [this.sensor.x, this.sensor.y], Z + 4)) {
       this.sensorVorher && (this.remember(), this.drag = { kind: "sensor" }), this.openSensor();
       return;
     }
@@ -3992,7 +3997,7 @@ let v = class extends fe {
     t?.form.art === "rechteck" && (this.remember(), this.updateZone(e, { form: On(t.form) }), this.selected = e, this.selVertex = -1, this.tool = "auswahl", this.showToast("Jetzt ein Vieleck: Ecken ziehen, „+“ fügt eine Ecke ein. Zum Behalten speichern."));
   }
   /** Wand unter dem Punkt (Abstand in Pixeln), sonst -1. */
-  wallAt(e, t = H) {
+  wallAt(e, t = Z) {
     const n = this.umriss.length;
     if (n < 3) return -1;
     let s = -1, i = t;
@@ -4005,7 +4010,7 @@ let v = class extends fe {
   openingAt(e) {
     return this.oeffnungen.findIndex((t) => {
       const [n, s] = ce(this.umriss, t);
-      return Fe(this.toScreen(e), this.toScreen(n), this.toScreen(s)) <= H;
+      return Fe(this.toScreen(e), this.toScreen(n), this.toScreen(s)) <= Z;
     });
   }
   /** Dreh-Griff einer Zone: über ihrer Mitte, oberhalb der Form. */
@@ -4025,7 +4030,7 @@ let v = class extends fe {
     switch (s.kind) {
       case "pan": {
         this.viewTouched = !0;
-        const [r, a] = Z([(e.clientX - s.start[0]) / this.view.scale, -(e.clientY - s.start[1]) / this.view.scale], -this.ansichtWinkel);
+        const [r, a] = H([(e.clientX - s.start[0]) / this.view.scale, -(e.clientY - s.start[1]) / this.view.scale], -this.ansichtWinkel);
         this.view = { ...this.view, cx: s.view.cx - r, cy: s.view.cy - a };
         break;
       }
@@ -4052,6 +4057,9 @@ let v = class extends fe {
       }
       case "sensor":
         this.moveSensor({ ...this.sensor, x: n[0], y: n[1] });
+        break;
+      case "wiz-stelle":
+        this.wizWaehlt && this.wizStelle([Math.round(t[0]), Math.round(t[1])], "die verschobene Stelle");
         break;
       case "sensor-rotate": {
         let r = ye([this.sensor.x, this.sensor.y], t);
@@ -4178,7 +4186,7 @@ let v = class extends fe {
     if (this.tool !== "auswahl" || t?.form.art !== "vieleck") return;
     const n = this.toWorld(e), s = t.form.punkte;
     for (let i = 0; i < s.length; i++)
-      if (Fe(this.toScreen(n), this.toScreen(s[i]), this.toScreen(s[(i + 1) % s.length])) <= H) {
+      if (Fe(this.toScreen(n), this.toScreen(s[i]), this.toScreen(s[(i + 1) % s.length])) <= Z) {
         this.remember(), this.updateZone(this.selected, { form: gt(t.form, i, this.snapped(n)) });
         return;
       }
@@ -4320,12 +4328,12 @@ let v = class extends fe {
   }
   /** Bildpunkt → Haus. */
   planZuHaus(e, t, n) {
-    const s = this.planLage(e), [i, r] = Z([t * s.cm_pro_px, (e.hoehe_px - n) * s.cm_pro_px], s.winkel);
+    const s = this.planLage(e), [i, r] = H([t * s.cm_pro_px, (e.hoehe_px - n) * s.cm_pro_px], s.winkel);
     return [s.x + i, s.y + r];
   }
   /** Haus → Bildpunkt. */
   hausZuPlan(e, t) {
-    const n = this.planLage(e), [s, i] = Z([t[0] - n.x, t[1] - n.y], -n.winkel);
+    const n = this.planLage(e), [s, i] = H([t[0] - n.x, t[1] - n.y], -n.winkel);
     return [s / n.cm_pro_px, e.hoehe_px - i / n.cm_pro_px];
   }
   planZuschnitt(e) {
@@ -4592,7 +4600,7 @@ let v = class extends fe {
       const [i, r] = this.toScreen(s);
       return w`<circle class="draft-dot" cx=${i} cy=${r} r="4" />`;
     })}
-      ${this.draft.length >= 3 ? w`<circle class="close-ring" cx=${t} cy=${n} r=${H} />` : m}`;
+      ${this.draft.length >= 3 ? w`<circle class="close-ring" cx=${t} cy=${n} r=${Z} />` : m}`;
   }
   /** Stockwerke eines Raums: eigene Angabe, sonst das Stockwerk seines Bereichs. */
   stockwerkeVon(e) {
@@ -5178,6 +5186,7 @@ let v = class extends fe {
     else if (e.schritt === "nachher" && e.modus === "einmessen") {
       const o = e.raum[e.aktiv], h = this.wizAnker(), l = Tt(h).filter((c) => !e.raum.some((d) => d && d[0] === h[c].punkt[0] && d[1] === h[c].punkt[1]));
       a = o ? u`<p class="wiz-text">Stell dich auf <b>Stelle ${t}: ${e.namen?.[e.aktiv] ?? "die gewählte Stelle"}</b> (Kreis ${t} im Plan), allein im Raum, und tippe auf „Messen“. Dann ${Pt} s ruhig stehen.</p>
+            <p class="hint small">Kommst du dort nicht hin (Möbel)? Ziehe den Kreis im Plan an eine Stelle, wo du stehen kannst, oder tippe sie an.</p>
             ${r} ${i(`Stelle ${t} messen`)}
             ${n ? m : u`<div class="actions"><button class="text small" @click=${() => this.wiz = { ...e, raum: e.raum.map((c, d) => d === e.aktiv ? null : c) }}>Andere Stelle wählen</button></div>`}` : u`<p class="wiz-text">Wo stellst du dich für Stelle ${t} hin? Tippe einen Kreis im Plan an oder wähle hier:</p>
             ${r}
@@ -5188,7 +5197,7 @@ let v = class extends fe {
                 </button>`
       )}
             </div>
-            <p class="hint small">Am besten die hervorgehobenen Kreise: sie liegen weit auseinander. Du kannst auch irgendwo anders hintippen.</p>`;
+            <p class="hint small">Am besten die hervorgehobenen Kreise: sie liegen weit auseinander. Du kannst auch irgendwo anders hintippen, ohne Einrasten.</p>`;
     } else if (e.schritt === "nachher")
       a = u`<p class="hint small">
               ${e.modus === "umsetzen" ? u`Stell dich wieder auf Stelle ${t} (im Plan markiert) und tippe auf „Messen“.` : u`Allein im Raum: Stell dich an eine Stelle, die du im Plan gut findest (z. B. Bettecke, Türmitte), und tippe auf „Messen“.
