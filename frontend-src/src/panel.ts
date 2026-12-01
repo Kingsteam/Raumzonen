@@ -121,6 +121,7 @@ type Drag =
   | { kind: "umriss-vertex"; index: number }
   | { kind: "zone"; last: Point }
   | { kind: "sensor" }
+  | { kind: "wiz-stelle" }
   | { kind: "sensor-rotate" }
   | { kind: "paint"; add: boolean }
   | { kind: "rect"; start: Point }
@@ -1729,7 +1730,15 @@ export class RaumzonenPanel extends LitElement {
     svgEl.setPointerCapture(event.pointerId);
 
     if (this.wizWaehlt) {
-      this.wizStelle(raw);
+      const w = this.wiz!;
+      const gewaehlt = w.raum[w.aktiv];
+      if (gewaehlt && this.near(raw, gewaehlt, HIT_PX + 8)) {
+        // Die gewählte Stelle anfassen: ziehen, bis sie dort liegt, wo man wirklich stehen kann.
+        this.drag = { kind: "wiz-stelle" };
+        return;
+      }
+      // Schon gewählt und woanders hingetippt: genau dorthin, ohne Einrasten an Ecken und Türen.
+      this.wizStelle(raw, gewaehlt ? "die angetippte Stelle" : undefined);
       return;
     }
     if (this.handyAktiv) {
@@ -2103,6 +2112,9 @@ export class RaumzonenPanel extends LitElement {
       }
       case "sensor":
         this.moveSensor({ ...this.sensor, x: p[0], y: p[1] });
+        break;
+      case "wiz-stelle":
+        if (this.wizWaehlt) this.wizStelle([Math.round(raw[0]), Math.round(raw[1])], "die verschobene Stelle");
         break;
       case "sensor-rotate": {
         // In 5°-Schritten (mit Umschalt frei), damit „gerade“ leicht geht.
@@ -3684,8 +3696,9 @@ export class RaumzonenPanel extends LitElement {
                 </button>`,
               )}
             </div>
-            <p class="hint small">Am besten die hervorgehobenen Kreise: sie liegen weit auseinander. Du kannst auch irgendwo anders hintippen.</p>`
+            <p class="hint small">Am besten die hervorgehobenen Kreise: sie liegen weit auseinander. Du kannst auch irgendwo anders hintippen, ohne Einrasten.</p>`
         : html`<p class="wiz-text">Stell dich auf <b>Stelle ${nr}: ${w.namen?.[w.aktiv] ?? "die gewählte Stelle"}</b> (Kreis ${nr} im Plan), allein im Raum, und tippe auf „Messen“. Dann ${MESS_S} s ruhig stehen.</p>
+            <p class="hint small">Kommst du dort nicht hin (Möbel)? Ziehe den Kreis im Plan an eine Stelle, wo du stehen kannst, oder tippe sie an.</p>
             ${punkte} ${messKnopf(`Stelle ${nr} messen`)}
             ${m ? nothing : html`<div class="actions"><button class="text small" @click=${() => (this.wiz = { ...w, raum: w.raum.map((q, k) => (k === w.aktiv ? null : q)) })}>Andere Stelle wählen</button></div>`}`;
     } else if (w.schritt === "nachher") {
