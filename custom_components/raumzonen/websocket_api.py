@@ -292,6 +292,8 @@ MELDER_LAGE_SCHEMA = vol.Schema(
         vol.Optional("melder"): [str],
         vol.Optional("melder_nachlauf_s"): vol.Coerce(float),
         vol.Optional("melder_lagen"): {str: MELDER_LAGE_SCHEMA},
+        # Nur Radar-Räume: Melder, die den Radar stützen
+        vol.Optional("halte_melder"): [str],
     }
 )
 @websocket_api.require_admin
@@ -355,6 +357,8 @@ async def ws_room_save(
             )
         if "melder" in msg:
             raum.melder = [_melder_key(hass, m) for m in msg["melder"]]
+        if "halte_melder" in msg:
+            raum.halte_melder = [_melder_key(hass, m) for m in msg["halte_melder"]]
         if "melder_lagen" in msg:
             raum.melder_lagen = {
                 _melder_key(hass, k): melder_lage_from_dict(v)

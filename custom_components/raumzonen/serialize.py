@@ -115,6 +115,7 @@ def raum_from_dict(data: dict[str, Any]) -> RaumConfig:
         aufnahme_tage=int(data.get("aufnahme_tage", DEFAULT_AUFNAHME_TAGE)),
         melder=[str(m) for m in data.get("melder", [])],
         melder_nachlauf_s=float(data.get("melder_nachlauf_s", 0.0)),
+        halte_melder=[str(m) for m in data.get("halte_melder", [])],
         stockwerke=[str(x) for x in data.get("stockwerke", [])],
         melder_lagen={
             str(k): melder_lage_from_dict(v)
@@ -227,6 +228,7 @@ def raum_to_dict(raum: RaumConfig) -> dict[str, Any]:
         "aufnahme_tage": raum.aufnahme_tage,
         "melder": list(raum.melder),
         "melder_nachlauf_s": raum.melder_nachlauf_s,
+        "halte_melder": list(raum.halte_melder),
         "stockwerke": list(raum.stockwerke),
         "melder_lagen": {
             k: melder_lage_to_dict(v) for k, v in raum.melder_lagen.items()

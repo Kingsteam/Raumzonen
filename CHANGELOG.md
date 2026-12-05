@@ -4,6 +4,18 @@ Alle wichtigen Änderungen an Raumzonen. Format nach
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.30.0] - 2026-12-05
+
+### Neu
+
+- **Halte-Melder:** Ein Radar-Raum kann einen zweiten Sensor (z. B. einen
+  Atem-/Präsenzmelder) zur Stütze bekommen (`halte_melder` im Raum, setzbar
+  über `raumzonen/room/save`). Meldet er „da“, bleiben gehaltene Figuren im
+  Raum, auch wenn der Radar sie verliert (außer an Tür-Zonen). Meldet er „weg“
+  oder ist nicht erreichbar, gilt die normale Haltezeit ab diesem Moment.
+  Zonen, Orte, Hund und Tür-Zonen bleiben allein beim Radar. Sieht der Radar
+  eine Person gar nicht (keine Figur), ergänzt der Melder keine.
+
 ## [0.29.0] - 2026-12-01
 
 ### Geändert

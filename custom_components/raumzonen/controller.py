@@ -128,6 +128,8 @@ class RoomController:
                 await self._async_start_mqtt()
             else:
                 self._start_entities()
+            if not self.raum.ist_melder:
+                self._start_halte_melder()
         except Exception as err:
             self.problem = f"Sensor nicht verbunden: {err}"
             LOGGER.warning("Raum %s: %s", self.raum.name, self.problem)
@@ -194,6 +196,44 @@ class RoomController:
             clock = self.hass.states.get(clock_id)
             self._last_stamp = clock.state if clock else None
             self._frame_from_xy(xy.state)
+
+    def halte_melder_entities(self) -> list[str]:
+        """Aktuelle ``entity_id`` der Halte-Melder (Radar-Räume)."""
+        registry = er.async_get(self.hass)
+        out = []
+        for key in self.raum.halte_melder:
+            entity_id = er.async_resolve_entity_id(registry, key)
+            if entity_id is not None:
+                out.append(entity_id)
+        return out
+
+    def _start_halte_melder(self) -> None:
+        """Zweiter Sensor im Raum: solange er „da“ meldet, bleiben Figuren."""
+        ids = self.halte_melder_entities()
+        if not ids:
+            return
+
+        @callback
+        def _on_change(_event: Event[EventStateChangedData]) -> None:
+            self._halte_melder_pruefen(ids)
+
+        self._unsubs.append(async_track_state_change_event(self.hass, ids, _on_change))
+        self._halte_melder_pruefen(ids)
+
+    @callback
+    def _halte_melder_pruefen(self, ids: list[str]) -> None:
+        # Nicht erreichbar oder unbekannt zählt als „nicht da“: dann gilt wieder
+        # allein der Radar.
+        an = any(
+            (s := self.hass.states.get(e)) is not None and s.state == STATE_ON
+            for e in ids
+        )
+        if an == self.room.halten_extern:
+            return
+        t = dt_util.utcnow().timestamp()
+        events = self.room.advance(t)
+        self.room.set_halten_extern(an, t)
+        self._handle(events)
 
     def melder_entities(self) -> list[str]:
         """Aktuelle ``entity_id`` der Melder (gespeichert ist die feste Kennung)."""

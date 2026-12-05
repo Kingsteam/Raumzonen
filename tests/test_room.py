@@ -366,3 +366,46 @@ def test_tausch_ohne_wiederfinden_gibt_spaeter_frei() -> None:
     events += r.advance(t + 70)
     assert not r.states["bett"].occupied
     assert free_time(events) is not None
+
+
+def _schreibtisch_raum() -> Room:
+    tisch = Polygon(((0, 0), (200, 0), (200, 150), (0, 150)))
+    return Room(
+        [Zone("tisch", "Tisch", tisch, rule=ZoneRule(belegt_nach_s=0, frei_nach_s=0))]
+    )
+
+
+def test_halte_melder_haelt_figur_ohne_radar() -> None:
+    """Ein zweiter Sensor „da“: die Figur bleibt, auch wenn der Radar sie verliert."""
+    r = _schreibtisch_raum()
+    run(r, [(0.0, [Target(1, 100, 70)])])
+    r.set_halten_extern(True, 1.0)
+    # Radar sieht lange nichts (leere Rahmen); ohne Halte-Melder wäre sie nach 10 s weg.
+    run(r, [(30.0, []), (120.0, [])])
+    assert r.states["tisch"].occupied
+    assert len(r.tracker.tracks) == 1
+
+
+def test_halte_melder_aus_startet_haltezeit_neu() -> None:
+    """Meldet der zweite Sensor „weg“, gilt die normale Haltezeit ab jetzt."""
+    r = _schreibtisch_raum()
+    run(r, [(0.0, [Target(1, 100, 70)])])
+    r.set_halten_extern(True, 1.0)
+    run(r, [(60.0, [])])
+    r.set_halten_extern(False, 60.0)
+    assert r.states["tisch"].occupied
+    events = r.advance(69.0)
+    assert not events
+    assert r.states["tisch"].occupied
+    events = r.advance(71.0)
+    assert [e.occupied for e in events] == [False]
+
+
+def test_halte_melder_haelt_nicht_an_der_tuer() -> None:
+    """Wer an der Tür verschwindet, ist gegangen, auch wenn der Melder noch „da“ sagt."""
+    tuer = Polygon(((0, 0), (90, 0), (90, 60), (0, 60)))
+    r = Room([Zone("tuer", "Tür", tuer, art=ART_AUSGANG, rule=ZoneRule(0, 2))])
+    r.set_halten_extern(True, 0.0)
+    run(r, [(1.0, [Target(1, 40, 30)]), (3.0, [])])
+    r.advance(10.0)
+    assert not r.tracker.tracks

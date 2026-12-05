@@ -218,6 +218,10 @@ class RaumConfig:
     stockwerke: list[str] = field(default_factory=list)
     # Nur Melder-Räume: Lage der Melder im Plan (Kennung → Lage).
     melder_lagen: dict[str, MelderLage] = field(default_factory=dict)
+    # Nur Radar-Räume: Melder (feste Kennungen im Entitätsregister), die den
+    # Radar stützen. Solange einer „an“ meldet, bleiben gehaltene Figuren
+    # (außer an Türen) im Raum; der Radar behält Zonen, Orte und Hund.
+    halte_melder: list[str] = field(default_factory=list)
 
     @property
     def ist_melder(self) -> bool:
@@ -334,6 +338,7 @@ class RaumzonenModel:
                 _check_sensor(raum.id, raum.sensor)
                 if raum.melder:
                     raise ValueError(f"Raum {raum.id}: Melder nur bei Melder-Räumen")
+            _check_halte_melder(raum)
             for name in ("haus_x", "haus_y"):
                 _range(name, getattr(raum, name), -100_000, 100_000)
             _range("haus_winkel", raum.haus_winkel, -180, 180)
@@ -470,6 +475,18 @@ REGEL_VORLAGEN: dict[str, RegelConfig] = {
 def regel_vorlage(name: str) -> RegelConfig:
     """Kopie einer Vorlage (``KeyError`` bei unbekanntem Namen)."""
     return dataclasses.replace(REGEL_VORLAGEN[name])
+
+
+def _check_halte_melder(raum: RaumConfig) -> None:
+    if not raum.halte_melder:
+        return
+    if raum.ist_melder:
+        raise ValueError(f"Raum {raum.id}: Halte-Melder nur bei Radar-Räumen")
+    if len(raum.halte_melder) > MAX_MELDER:
+        raise ValueError(f"Raum {raum.id}: höchstens {MAX_MELDER} Halte-Melder")
+    _unique(f"Halte-Melder in {raum.id}", raum.halte_melder)
+    if any(not isinstance(m, str) or not m or len(m) > 255 for m in raum.halte_melder):
+        raise ValueError(f"Raum {raum.id}: Halte-Melder ungültig")
 
 
 def _check_melder(raum: RaumConfig) -> None:

@@ -126,3 +126,55 @@ async def test_entity_source_missing_entities(
     assert "nicht gefunden" in entry.runtime_data.controllers["schlafzimmer"].problem
     connected = hass.states.get(entity_id(hass, "binary_sensor", "_sensor_verbunden"))
     assert connected.state == "off"
+
+
+async def test_halte_melder(
+    hass: HomeAssistant, hass_storage: dict[str, Any], freezer: FrozenDateTimeFactory
+) -> None:
+    """Zweiter Sensor „da“: die Figur bleibt, auch wenn der Radar nichts mehr sieht."""
+    device_id = sim_device(hass)
+    other = MockConfigEntry(domain="zha")
+    other.add_to_hass(hass)
+    melder = er.async_get(hass).async_get_or_create(
+        "binary_sensor",
+        "zha",
+        "halte1",
+        config_entry=other,
+        suggested_object_id="halte1",
+    )
+    hass.states.async_set("binary_sensor.halte1", "on")
+    hass.states.async_set("sensor.testsensor_targets_xy", "0:-150:200")
+    hass.states.async_set("sensor.testsensor_tracking_last_update", "t0")
+    model = example_model()
+    raum = model["raeume"][0]
+    raum["sensor"] = {"quelle": "entitaet", "device_id": device_id}
+    raum["zonen"][0]["regel"]["schlaefer_halten"] = False
+    raum["halte_melder"] = [melder.id]
+    hass_storage[STORAGE_KEY] = stored(model)
+    entry = MockConfigEntry(domain=DOMAIN, title=NAME)
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    bed_id = entity_id(hass, "binary_sensor", "_bett_belegt")
+
+    async def tick(seconds: float) -> None:
+        freezer.tick(timedelta(seconds=seconds))
+        async_fire_time_changed(hass)
+        await hass.async_block_till_done()
+
+    await tick(4)
+    assert hass.states.get(bed_id).state == "on"
+
+    # Der Radar verliert die Person (leerer Rahmen), der zweite Sensor sagt „da“.
+    hass.states.async_set("sensor.testsensor_targets_xy", "none")
+    hass.states.async_set("sensor.testsensor_tracking_last_update", "t1")
+    await tick(120)
+    assert hass.states.get(bed_id).state == "on"
+
+    # Der zweite Sensor meldet „weg“: nach der normalen Haltezeit ist die Zone frei.
+    hass.states.async_set("binary_sensor.halte1", "off")
+    await tick(1)
+    assert hass.states.get(bed_id).state == "on"
+    await tick(15)
+    await tick(3)
+    assert hass.states.get(bed_id).state == "off"

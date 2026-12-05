@@ -219,6 +219,9 @@ class Room:
         # ``durchgaenge_holen()`` ab.
         self._durchgaenge: list[DurchgangEvent] = []
         self._bekannt: set[int] = set()
+        # Ein Halte-Melder (zweiter Sensor im Raum) meldet „da“: gehaltene
+        # Figuren bleiben, außer an Türen (``set_halten_extern``).
+        self.halten_extern = False
 
     # -- Hilfen für den Tracker -------------------------------------------
 
@@ -245,7 +248,23 @@ class Room:
             return math.inf
         if self._in_exit(track):
             return self.settings.exit_hold_s
+        if self.halten_extern:
+            return math.inf
         return self.tracker.settings.hold_s
+
+    def set_halten_extern(self, an: bool, now: float) -> None:
+        """Halte-Melder „da“ (``True``) oder „nicht da“ (``False``).
+
+        Beim Ausschalten beginnt die normale Haltezeit für alle gehaltenen
+        Spuren neu (der Melder war ja bis eben „da“).
+        """
+        if an == self.halten_extern:
+            return
+        self.halten_extern = an
+        if not an:
+            for track in self.tracker.tracks.values():
+                if track.state == HELD:
+                    track.held_since = now
 
     # -- Ablauf -------------------------------------------------------------
 

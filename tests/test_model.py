@@ -221,3 +221,17 @@ async def test_store_saves_and_loads(
     again = RaumzonenStore(hass)
     await again.async_load()
     assert again.model == store.model
+
+
+def test_halte_melder_speichern_und_pruefen() -> None:
+    data = example_model()
+    data["raeume"][0]["halte_melder"] = ["kennung1", "kennung2"]
+    model = model_from_dict(data)
+    model.validate()
+    assert model_to_dict(model)["raeume"][0]["halte_melder"] == ["kennung1", "kennung2"]
+    # Ohne Eintrag: leer (alte Speicherstände bleiben gültig).
+    assert model_from_dict(example_model()).raeume[0].halte_melder == []
+    # Doppelt ist ungültig.
+    model.raeume[0].halte_melder = ["kennung1", "kennung1"]
+    with pytest.raises(ValueError, match=r"doppelt|Halte-Melder"):
+        model.validate()
