@@ -88,6 +88,8 @@ export interface Raum {
   stockwerke?: string[];
   /** Nur Melder-Räume: Lage der Melder (Kennung → Lage). */
   melder_lagen?: Record<string, MelderLage>;
+  /** Nur Radar-Räume: zweite Sensoren, die den Radar stützen (Kennungen). */
+  halte_melder?: string[];
   sensor: Sensor;
   zonen: Zone[];
   ansicht_winkel: number;

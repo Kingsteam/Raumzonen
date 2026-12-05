@@ -274,8 +274,8 @@ const un = (e, t) => {
   let i, r = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", a = le;
   for (let o = 0; o < n; o++) {
     const h = e[o];
-    let l, c, d = -1, f = 0;
-    for (; f < h.length && (a.lastIndex = f, c = a.exec(h), c !== null); ) f = a.lastIndex, a === le ? c[1] === "!--" ? a = ht : c[1] !== void 0 ? a = ct : c[2] !== void 0 ? (Ft.test(c[2]) && (i = RegExp("</" + c[2], "g")), a = q) : c[3] !== void 0 && (a = q) : a === q ? c[0] === ">" ? (a = i ?? le, d = -1) : c[1] === void 0 ? d = -2 : (d = a.lastIndex - c[2].length, l = c[1], a = c[3] === void 0 ? q : c[3] === '"' ? dt : ut) : a === dt || a === ut ? a = q : a === ht || a === ct ? a = le : (a = q, i = void 0);
+    let l, c, d = -1, g = 0;
+    for (; g < h.length && (a.lastIndex = g, c = a.exec(h), c !== null); ) g = a.lastIndex, a === le ? c[1] === "!--" ? a = ht : c[1] !== void 0 ? a = ct : c[2] !== void 0 ? (Ft.test(c[2]) && (i = RegExp("</" + c[2], "g")), a = q) : c[3] !== void 0 && (a = q) : a === q ? c[0] === ">" ? (a = i ?? le, d = -1) : c[1] === void 0 ? d = -2 : (d = a.lastIndex - c[2].length, l = c[1], a = c[3] === void 0 ? q : c[3] === '"' ? dt : ut) : a === dt || a === ut ? a = q : a === ht || a === ct ? a = le : (a = q, i = void 0);
     const p = a === q && e[o + 1].startsWith("/>") ? " " : "";
     r += a === le ? h + hn : d >= 0 ? (s.push(l), h.slice(0, d) + Bt + h.slice(d) + C + p) : h + C + (d === -2 ? o : p);
   }
@@ -294,15 +294,15 @@ class ke {
     for (; (i = X.nextNode()) !== null && h.length < o; ) {
       if (i.nodeType === 1) {
         if (i.hasAttributes()) for (const d of i.getAttributeNames()) if (d.endsWith(Bt)) {
-          const f = c[a++], p = i.getAttribute(d).split(C), g = /([.?@])?(.*)/.exec(f);
-          h.push({ type: 1, index: r, name: g[2], strings: p, ctor: g[1] === "." ? pn : g[1] === "?" ? mn : g[1] === "@" ? fn : Ie }), i.removeAttribute(d);
+          const g = c[a++], p = i.getAttribute(d).split(C), f = /([.?@])?(.*)/.exec(g);
+          h.push({ type: 1, index: r, name: f[2], strings: p, ctor: f[1] === "." ? pn : f[1] === "?" ? mn : f[1] === "@" ? gn : Ie }), i.removeAttribute(d);
         } else d.startsWith(C) && (h.push({ type: 6, index: r }), i.removeAttribute(d));
         if (Ft.test(i.tagName)) {
-          const d = i.textContent.split(C), f = d.length - 1;
-          if (f > 0) {
+          const d = i.textContent.split(C), g = d.length - 1;
+          if (g > 0) {
             i.textContent = Pe ? Pe.emptyScript : "";
-            for (let p = 0; p < f; p++) i.append(d[p], be()), X.nextNode(), h.push({ type: 2, index: ++r });
-            i.append(d[f], be());
+            for (let p = 0; p < g; p++) i.append(d[p], be()), X.nextNode(), h.push({ type: 2, index: ++r });
+            i.append(d[g], be());
           }
         }
       } else if (i.nodeType === 8) if (i.data === Wt) h.push({ type: 2, index: r });
@@ -341,7 +341,7 @@ class dn {
     for (; h !== void 0; ) {
       if (a === h.index) {
         let l;
-        h.type === 2 ? l = new we(r, r.nextSibling, this, t) : h.type === 1 ? l = new h.ctor(r, h.name, h.strings, this, t) : h.type === 6 && (l = new gn(r, this, t)), this._$AV.push(l), h = s[++o];
+        h.type === 2 ? l = new we(r, r.nextSibling, this, t) : h.type === 1 ? l = new h.ctor(r, h.name, h.strings, this, t) : h.type === 6 && (l = new fn(r, this, t)), this._$AV.push(l), h = s[++o];
       }
       a !== h?.index && (r = X.nextNode(), a++);
     }
@@ -452,7 +452,7 @@ class mn extends Ie {
     this.element.toggleAttribute(this.name, !!t && t !== m);
   }
 }
-class fn extends Ie {
+class gn extends Ie {
   constructor(t, n, s, i, r) {
     super(t, n, s, i, r), this.type = 5;
   }
@@ -465,7 +465,7 @@ class fn extends Ie {
     typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, t) : this._$AH.handleEvent(t);
   }
 }
-class gn {
+class fn {
   constructor(t, n, s) {
     this.element = t, this.type = 6, this._$AN = void 0, this._$AM = n, this.options = s;
   }
@@ -493,7 +493,7 @@ const $n = (e, t, n) => {
  * SPDX-License-Identifier: BSD-3-Clause
  */
 const Qe = globalThis;
-class fe extends ne {
+class ge extends ne {
   constructor() {
     super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
   }
@@ -515,9 +515,9 @@ class fe extends ne {
     return ie;
   }
 }
-fe._$litElement$ = !0, fe.finalized = !0, Qe.litElementHydrateSupport?.({ LitElement: fe });
+ge._$litElement$ = !0, ge.finalized = !0, Qe.litElementHydrateSupport?.({ LitElement: ge });
 const kn = Qe.litElementPolyfillSupport;
-kn?.({ LitElement: fe });
+kn?.({ LitElement: ge });
 (Qe.litElementVersions ??= []).push("4.2.2");
 /**
  * @license
@@ -771,7 +771,7 @@ function qt(e, t) {
   for (; n.has(`${e} ${s}`); ) s++;
   return `${e} ${s}`;
 }
-function ft(e, t, n, s = "normal") {
+function gt(e, t, n, s = "normal") {
   return {
     name: qt("Zone", t),
     art: s,
@@ -784,7 +784,7 @@ function Ln(e, t, n) {
   const s = e.punkte.slice();
   return s[t] = Y(n), { ...e, punkte: s };
 }
-function gt(e, t, n) {
+function ft(e, t, n) {
   if (e.art !== "vieleck") return e;
   const s = e.punkte.slice();
   return s.splice(t + 1, 0, Y(n)), { ...e, punkte: s };
@@ -954,7 +954,7 @@ function te(e) {
 function Ne(e, t) {
   return [e[t], e[(t + 1) % e.length]];
 }
-function ge(e, t, n) {
+function fe(e, t, n) {
   const [s, i] = Ne(e, t), r = i[0] - s[0], a = i[1] - s[1], o = Math.hypot(r, a);
   if (!o) return 0;
   const h = ((n[0] - s[0]) * r + (n[1] - s[1]) * a) / o;
@@ -962,7 +962,7 @@ function ge(e, t, n) {
 }
 function Bn(e, t, n, s, i = 20) {
   const [r, a] = Ne(e, t), o = Math.hypot(a[0] - r[0], a[1] - r[1]);
-  let h = Math.round(ge(e, t, n) / 5) * 5, l = Math.round(ge(e, t, s) / 5) * 5;
+  let h = Math.round(fe(e, t, n) / 5) * 5, l = Math.round(fe(e, t, s) / 5) * 5;
   return l < h && ([h, l] = [l, h]), l - h < i ? null : { kante: t, von: h, bis: Math.min(l, Math.floor(o)), art: "tuer" };
 }
 function ce(e, t) {
@@ -2380,22 +2380,22 @@ function At(e, t, n = 8) {
     s = Math.min(s, $), i = Math.max(i, $), r = Math.min(r, k), a = Math.max(a, k);
   const o = Math.max(0.6, n / t), h = jn(o), l = (h.length - 1) / 2;
   s -= l, r -= l;
-  const c = Math.min(St, i - s + 1 + l), d = Math.min(St, a - r + 1 + l), f = new Float32Array(c * d);
+  const c = Math.min(St, i - s + 1 + l), d = Math.min(St, a - r + 1 + l), g = new Float32Array(c * d);
   for (const [$, k, _] of e) {
     const z = $ - s, M = k - r;
-    z >= 0 && z < c && M >= 0 && M < d && _ > 0 && (f[M * c + z] += _);
+    z >= 0 && z < c && M >= 0 && M < d && _ > 0 && (g[M * c + z] += _);
   }
   const p = new Float32Array(c * d);
   for (let $ = 0; $ < d; $++)
     for (let k = 0; k < c; k++) {
-      const _ = f[$ * c + k];
+      const _ = g[$ * c + k];
       if (_)
         for (let z = -l; z <= l; z++) {
           const M = k + z;
           M >= 0 && M < c && (p[$ * c + M] += _ * h[z + l]);
         }
     }
-  const g = new Float32Array(c * d);
+  const f = new Float32Array(c * d);
   let b = 0;
   for (let $ = 0; $ < d; $++)
     for (let k = 0; k < c; k++) {
@@ -2403,11 +2403,11 @@ function At(e, t, n = 8) {
       if (_)
         for (let z = -l; z <= l; z++) {
           const M = $ + z;
-          M >= 0 && M < d && (g[M * c + k] += _ * h[z + l]);
+          M >= 0 && M < d && (f[M * c + k] += _ * h[z + l]);
         }
     }
-  for (let $ = 0; $ < g.length; $++) b = Math.max(b, g[$]);
-  return { x0: s * t, y0: r * t, zelle: t, nx: c, ny: d, werte: g, max: b };
+  for (let $ = 0; $ < f.length; $++) b = Math.max(b, f[$]);
+  return { x0: s * t, y0: r * t, zelle: t, nx: c, ny: d, werte: f, max: b };
 }
 function Cn(e, t, n = 0.2) {
   return !(e > n) || !(t > 0) ? 0 : Math.min(1, Math.log1p(e) / Math.log1p(t));
@@ -2450,17 +2450,17 @@ function Kn(e, t = 300, n = 0.2, s = 15) {
     if (h[c] || a[c] < o) continue;
     const d = [c];
     h[c] = 1;
-    let [f, p, g, b, $] = [1 / 0, -1 / 0, 1 / 0, -1 / 0, 0];
+    let [g, p, f, b, $] = [1 / 0, -1 / 0, 1 / 0, -1 / 0, 0];
     for (; d.length; ) {
       const z = d.pop(), M = z % i, A = z / i | 0;
-      f = Math.min(f, M), p = Math.max(p, M), g = Math.min(g, A), b = Math.max(b, A), $ += a[z];
+      g = Math.min(g, M), p = Math.max(p, M), f = Math.min(f, A), b = Math.max(b, A), $ += a[z];
       for (const S of [M > 0 ? z - 1 : -1, M < i - 1 ? z + 1 : -1, z - i, z + i])
         S < 0 || S >= i * r || h[S] || a[S] < o || (h[S] = 1, d.push(S));
     }
     if ($ < t) continue;
-    const k = (p - f + 1) * e.zelle + 2 * s, _ = (b - g + 1) * e.zelle + 2 * s;
+    const k = (p - g + 1) * e.zelle + 2 * s, _ = (b - f + 1) * e.zelle + 2 * s;
     l.push({
-      mitte: [Math.round(e.x0 + (f + p + 1) / 2 * e.zelle), Math.round(e.y0 + (g + b + 1) / 2 * e.zelle)],
+      mitte: [Math.round(e.x0 + (g + p + 1) / 2 * e.zelle), Math.round(e.y0 + (f + b + 1) / 2 * e.zelle)],
       breite: Math.round(k),
       tiefe: Math.round(_),
       sekunden: Math.round($)
@@ -2540,11 +2540,11 @@ function Qn(e, t, n = 60) {
   if (s < 3 || t.kante < 0 || t.kante >= s) return null;
   const [i, r] = e[t.kante], [a, o] = e[(t.kante + 1) % s], h = Math.hypot(a - i, o - r);
   if (!h) return null;
-  const [l, c] = [(a - i) / h, (o - r) / h], d = (t.von + t.bis) / 2, f = [i + l * d, r + c * d];
-  let [p, g] = [-c, l];
-  return Kt([f[0] + p * 5, f[1] + g * 5], e) || ([p, g] = [-p, -g]), {
+  const [l, c] = [(a - i) / h, (o - r) / h], d = (t.von + t.bis) / 2, g = [i + l * d, r + c * d];
+  let [p, f] = [-c, l];
+  return Kt([g[0] + p * 5, g[1] + f * 5], e) || ([p, f] = [-p, -f]), {
     art: "rechteck",
-    mitte: [Math.round(f[0] + p * n / 2), Math.round(f[1] + g * n / 2)],
+    mitte: [Math.round(g[0] + p * n / 2), Math.round(g[1] + f * n / 2)],
     breite: Math.round(t.bis - t.von),
     tiefe: n,
     winkel: Math.round(Math.atan2(c, l) * 180 / Math.PI)
@@ -2579,14 +2579,14 @@ function ns(e, t) {
     a += $ * z - k * _, o += $ * _ + k * z;
   }
   if (!a && !o) return null;
-  const h = Math.atan2(a, o), [l, c] = [Math.cos(h), Math.sin(h)], d = r[0] - (i[0] * l - i[1] * c), f = r[1] - (i[0] * c + i[1] * l);
+  const h = Math.atan2(a, o), [l, c] = [Math.cos(h), Math.sin(h)], d = r[0] - (i[0] * l - i[1] * c), g = r[1] - (i[0] * c + i[1] * l);
   let p = 0;
   for (let b = 0; b < n; b++) {
-    const $ = d + e[b][0] * l - e[b][1] * c, k = f + e[b][0] * c + e[b][1] * l;
+    const $ = d + e[b][0] * l - e[b][1] * c, k = g + e[b][0] * c + e[b][1] * l;
     p += Math.hypot($ - t[b][0], k - t[b][1]);
   }
-  let g = h * 180 / Math.PI;
-  return g = Math.round(g * 10) / 10, g <= -180 && (g += 360), { x: Math.round(d), y: Math.round(f), winkel: g, rest_cm: Math.round(p / n * 10) / 10 };
+  let f = h * 180 / Math.PI;
+  return f = Math.round(f * 10) / 10, f <= -180 && (f += 360), { x: Math.round(d), y: Math.round(g), winkel: f, rest_cm: Math.round(p / n * 10) / 10 };
 }
 function ss(e) {
   if (!e.length) return null;
@@ -2614,9 +2614,9 @@ function is(e, t = [], n = 50) {
   e.forEach((a, o) => {
     const h = r([e[(o + s - 1) % s][0] - a[0], e[(o + s - 1) % s][1] - a[1]]), l = r([e[(o + 1) % s][0] - a[0], e[(o + 1) % s][1] - a[1]]);
     let c = r([h[0] + l[0], h[1] + l[1]]);
-    const d = Math.sqrt(Math.max(0.05, (1 - (h[0] * l[0] + h[1] * l[1])) / 2)), f = Math.min(n / d, 3 * n);
-    let p = [a[0] + c[0] * f, a[1] + c[1] * f];
-    ze(p, e) || (c = [-c[0], -c[1]], p = [a[0] + c[0] * f, a[1] + c[1] * f]), ze(p, e) && i.push({ punkt: [Math.round(p[0]), Math.round(p[1])], name: `Ecke ${o + 1}` });
+    const d = Math.sqrt(Math.max(0.05, (1 - (h[0] * l[0] + h[1] * l[1])) / 2)), g = Math.min(n / d, 3 * n);
+    let p = [a[0] + c[0] * g, a[1] + c[1] * g];
+    ze(p, e) || (c = [-c[0], -c[1]], p = [a[0] + c[0] * g, a[1] + c[1] * g]), ze(p, e) && i.push({ punkt: [Math.round(p[0]), Math.round(p[1])], name: `Ecke ${o + 1}` });
   });
   for (const a of t)
     for (const [o, h] of [
@@ -2665,9 +2665,9 @@ function as(e, t) {
   for (let h = 0; h < s; h++)
     for (let l = 0; l < n; l++) {
       let c = 0, d = 0;
-      for (let f = 0; f < t; f++)
+      for (let g = 0; g < t; g++)
         for (let p = 0; p < t; p++) {
-          const g = ((h * t + f) * e.width + (l * t + p)) * 4, [b, $, k] = [a[g], a[g + 1], a[g + 2]];
+          const f = ((h * t + g) * e.width + (l * t + p)) * 4, [b, $, k] = [a[f], a[f + 1], a[f + 2]];
           k > b + 40 && k > $ + 10 && k > 120 && (c = 1), b + $ + k < 270 && (d = 1);
         }
       i[h * n + l] = c, r[h * n + l] = d;
@@ -2686,19 +2686,19 @@ function os(e) {
     let h = 0;
     for (r[h++] = o, i[o] = a; h; ) {
       const l = r[--h], c = l % t, d = [c > 0 ? l - 1 : -1, c < t - 1 ? l + 1 : -1, l - t, l + t];
-      for (const f of d)
-        f < 0 || f >= t * n || s[f] || i[f] >= 0 || (i[f] = a, r[h++] = f);
+      for (const g of d)
+        g < 0 || g >= t * n || s[g] || i[g] >= 0 || (i[g] = a, r[h++] = g);
     }
     a++;
   }
   return { label: i, anzahl: a };
 }
 function ls(e, t, n, s) {
-  const i = (f, p) => f >= 0 && p >= 0 && f < t && p < n && e[p * t + f] === s;
+  const i = (g, p) => g >= 0 && p >= 0 && g < t && p < n && e[p * t + g] === s;
   let r = -1, a = -1;
-  for (let f = 0; f < t * n; f++)
-    if (e[f] === s) {
-      r = f % t, a = Math.floor(f / t);
+  for (let g = 0; g < t * n; g++)
+    if (e[g] === s) {
+      r = g % t, a = Math.floor(g / t);
       break;
     }
   if (r < 0) return [];
@@ -2713,10 +2713,10 @@ function ls(e, t, n, s) {
     [1, -1]
   ], h = [[r, a]];
   let [l, c] = [r, a], d = 7;
-  for (let f = 0; f < t * n * 2; f++) {
+  for (let g = 0; g < t * n * 2; g++) {
     let p = !1;
-    for (let g = 0; g < 8; g++) {
-      const b = (d + 6 + g) % 8, [$, k] = [l + o[b][0], c + o[b][1]];
+    for (let f = 0; f < 8; f++) {
+      const b = (d + 6 + f) % 8, [$, k] = [l + o[b][0], c + o[b][1]];
       if (i($, k)) {
         l = $, c = k, d = b, p = !0;
         break;
@@ -2756,7 +2756,7 @@ function hs(e, t) {
     for (let h = 0; h < a.length; h++) {
       const l = a[(h - 1 + a.length) % a.length], c = a[(h + 1) % a.length];
       if (Math.hypot(l[0] - c[0], l[1] - c[1]) < t * 3 && Math.hypot(a[h][0] - l[0], a[h][1] - l[1]) > t * 3 || Xt(a[h], l, c) < t) {
-        a = a.filter((f, p) => p !== h), o = !0;
+        a = a.filter((g, p) => p !== h), o = !0;
         break;
       }
     }
@@ -2783,10 +2783,10 @@ function us(e, t = 2) {
   const c = s * i * 0.015, d = [];
   for (let z = 0; z < a; z++)
     h[z] || o[z] < c || l[z] > o[z] * 0.3 || d.push(z);
-  const f = Math.max(2, Math.hypot(s, i) * 6e-3), p = [], g = /* @__PURE__ */ new Map();
+  const g = Math.max(2, Math.hypot(s, i) * 6e-3), p = [], f = /* @__PURE__ */ new Map();
   for (const z of d) {
-    const M = hs(ls(r, s, i, z), f);
-    M.length < 3 || (g.set(z, p.length), p.push({ punkte: M.map(([A, S]) => [(A + 0.5) * t, (S + 0.5) * t]), flaeche_px: cs(M) * t * t }));
+    const M = hs(ls(r, s, i, z), g);
+    M.length < 3 || (f.set(z, p.length), p.push({ punkte: M.map(([A, S]) => [(A + 0.5) * t, (S + 0.5) * t]), flaeche_px: cs(M) * t * t }));
   }
   const b = Math.max(4, Math.round(16 / t)), $ = Math.max(6, Math.round(40 / t)), k = Math.max(2, Math.round(6 / t)), _ = [];
   return p.forEach((z, M) => {
@@ -2803,7 +2803,7 @@ function us(e, t = 2) {
           for (const V of [1, -1]) {
             const K = Math.round(S[0] + ae * U + oe * V * b * 2.5), G = Math.round(S[1] + Q * U + B * V * b * 2.5);
             if (K < 0 || G < 0 || K >= s || G >= i) continue;
-            const ve = g.get(r[G * s + K]);
+            const ve = f.get(r[G * s + K]);
             ve !== void 0 && ve !== M && (ee = ve);
           }
           _.push({ raum: M, kante: P, von_px: W * t, bis_px: I * t, partner: ee });
@@ -2827,30 +2827,30 @@ function se(e) {
   return { x0: Math.min(...t), y0: Math.min(...n), x1: Math.max(...t), y1: Math.max(...n) };
 }
 function Et(e, t, n, s = [0, 0]) {
-  const i = e.raeume[t], r = se(i.punkte), a = ([g, b]) => [Math.round((g - r.x0) * n + s[0]), Math.round((r.y1 - b) * n + s[1])];
+  const i = e.raeume[t], r = se(i.punkte), a = ([f, b]) => [Math.round((f - r.x0) * n + s[0]), Math.round((r.y1 - b) * n + s[1])];
   let o = i.punkte.map(a);
-  const h = i.punkte.map((g, b) => b);
+  const h = i.punkte.map((f, b) => b);
   let l = 0;
-  o.forEach((g, b) => {
-    g[0] + g[1] < o[l][0] + o[l][1] && (l = b);
+  o.forEach((f, b) => {
+    f[0] + f[1] < o[l][0] + o[l][1] && (l = b);
   }), o = [...o.slice(l), ...o.slice(0, l)];
-  const c = [...h.slice(l), ...h.slice(0, l)], d = o.length, f = [];
-  e.luecken.forEach((g, b) => {
-    if (g.raum !== t) return;
-    const $ = c.indexOf(g.kante);
+  const c = [...h.slice(l), ...h.slice(0, l)], d = o.length, g = [];
+  e.luecken.forEach((f, b) => {
+    if (f.raum !== t) return;
+    const $ = c.indexOf(f.kante);
     if ($ < 0) return;
-    const k = o[$], _ = o[($ + 1) % d], z = Math.hypot(_[0] - k[0], _[1] - k[1]), M = Math.max(0, Math.round(g.von_px * n)), A = Math.min(Math.floor(z), Math.round(g.bis_px * n));
-    A - M >= 30 && f.push({ kante: $, von: M, bis: A, luecke: b });
+    const k = o[$], _ = o[($ + 1) % d], z = Math.hypot(_[0] - k[0], _[1] - k[1]), M = Math.max(0, Math.round(f.von_px * n)), A = Math.min(Math.floor(z), Math.round(f.bis_px * n));
+    A - M >= 30 && g.push({ kante: $, von: M, bis: A, luecke: b });
   });
   const p = { x: Math.round(r.x0 * n - s[0]), y: Math.round((e.hoehe - r.y1) * n - s[1]), winkel: 0 };
-  return { umriss: o, haus: p, luecken: f };
+  return { umriss: o, haus: p, luecken: g };
 }
 var ds = Object.defineProperty, ps = Object.getOwnPropertyDescriptor, x = (e, t, n, s) => {
   for (var i = s > 1 ? void 0 : s ? ps(t, n) : t, r = e.length - 1, a; r >= 0; r--)
     (a = e[r]) && (i = (s ? a(t, n, i) : a(i)) || i);
   return s && i && ds(t, n, i), i;
 };
-const R = "raumzonen", ms = 5, Z = 12, Pt = 8, fs = 30, Lt = [1, 3, 8, 12, 24], gs = ["auswahl", "rechteck", "vieleck", "zellen", "umriss", "oeffnung"], F = "anwesenheit", Zt = 2, Ht = [
+const R = "raumzonen", ms = 5, Z = 12, Pt = 8, gs = 30, Lt = [1, 3, 8, 12, 24], fs = ["auswahl", "rechteck", "vieleck", "zellen", "umriss", "oeffnung"], F = "anwesenheit", Zt = 2, Ht = [
   { tool: "auswahl", icon: "mdi:cursor-default-outline", label: "Auswählen und verschieben" },
   { tool: "rechteck", icon: "mdi:rectangle-outline", label: "Rechteck zeichnen" },
   { tool: "vieleck", icon: "mdi:vector-polygon", label: "Vieleck zeichnen" },
@@ -2895,21 +2895,21 @@ function $s(e) {
   for (const t of [10, 20, 50, 100, 200, 500, 1e3, 2e3]) if (t >= e) return t;
   return 5e3;
 }
-let v = class extends fe {
+let v = class extends ge {
   constructor() {
-    super(...arguments), this.narrow = !1, this.raumId = "", this.zones = [], this.sensor = { x: 0, y: 0, winkel: 0, reichweite_cm: 600, oeffnung_grad: 120 }, this.umriss = [], this.oeffnungen = [], this.selVertex = -1, this.selOpening = -1, this.openingDraft = null, this.selected = -1, this.sensorOpen = !1, this.tab = "zonen", this.seiteZu = _e("raumzonen.seite_zu", !1), this.verwGruppe = "kategorie", this.verwFehler = "", this.tool = "auswahl", this.draft = [], this.rectDraft = null, this.hover = null, this.view = { cx: 0, cy: 250, scale: 0.8 }, this.size = { w: 800, h: 600 }, this.heatMin = 0, this.auswStunden = 8, this.auswLaedt = !1, this.auswFehler = "", this.wiz = null, this.handyVoll = !1, this.handyDienst = "", this.startParam = new URLSearchParams(window.location.search).get("assistent"), this.plan = null, this.planLaedt = !1, this.planAuswahl = null, this.planBilder = {}, this.planEdit = "", this.planAenderung = {}, this.planMessen = null, this.zeigePlan = _e("raumzonen-zeige-plan", !0), this.masse = _e("raumzonen-masse", !1), this.stockwerk = "", this.wieImHaus = _e("raumzonen-wie-im-haus", !0), this.hausExtra = {}, this.neuRaum = null, this.profilStunden = 0, this.profilLaedt = !1, this.auswFigur = "", this.layersOpen = !1, this.layers = { figuren: !0, spuren: !0, ziele: !1, abdeckung: !0 }, this.dirty = !1, this.sensorVorher = null, this.auswKarte = "aufenthalt", this.saving = !1, this.error = "", this.toast = "", this.page = "raum", this.lagen = {}, this.tueren = {}, this.tuerNamen = {}, this.hausLive = {}, this.hausSel = "", this.aufnahme = !0, this.melder = [], this.nurBereich = !0, this.nachlauf = 0, this.melderLagen = {}, this.zoneFuerMelder = "", this.aufnahmeTage = 30, this.history = new Pn(), this.drag = null, this.liveRoom = "", this.viewTouched = !1, this.hausUnsubs = [], this.fit = () => {
+    super(...arguments), this.narrow = !1, this.raumId = "", this.zones = [], this.sensor = { x: 0, y: 0, winkel: 0, reichweite_cm: 600, oeffnung_grad: 120 }, this.umriss = [], this.oeffnungen = [], this.selVertex = -1, this.selOpening = -1, this.openingDraft = null, this.selected = -1, this.sensorOpen = !1, this.tab = "zonen", this.seiteZu = _e("raumzonen.seite_zu", !1), this.verwGruppe = "kategorie", this.verwFehler = "", this.tool = "auswahl", this.draft = [], this.rectDraft = null, this.hover = null, this.view = { cx: 0, cy: 250, scale: 0.8 }, this.size = { w: 800, h: 600 }, this.heatMin = 0, this.auswStunden = 8, this.auswLaedt = !1, this.auswFehler = "", this.wiz = null, this.handyVoll = !1, this.handyDienst = "", this.startParam = new URLSearchParams(window.location.search).get("assistent"), this.plan = null, this.planLaedt = !1, this.planAuswahl = null, this.planBilder = {}, this.planEdit = "", this.planAenderung = {}, this.planMessen = null, this.zeigePlan = _e("raumzonen-zeige-plan", !0), this.masse = _e("raumzonen-masse", !1), this.stockwerk = "", this.wieImHaus = _e("raumzonen-wie-im-haus", !0), this.hausExtra = {}, this.neuRaum = null, this.profilStunden = 0, this.profilLaedt = !1, this.auswFigur = "", this.layersOpen = !1, this.layers = { figuren: !0, spuren: !0, ziele: !1, abdeckung: !0 }, this.dirty = !1, this.sensorVorher = null, this.auswKarte = "aufenthalt", this.saving = !1, this.error = "", this.toast = "", this.page = "raum", this.lagen = {}, this.tueren = {}, this.tuerNamen = {}, this.hausLive = {}, this.hausSel = "", this.aufnahme = !0, this.melder = [], this.nurBereich = !0, this.nachlauf = 0, this.melderLagen = {}, this.halteMelder = [], this.zoneFuerMelder = "", this.aufnahmeTage = 30, this.history = new Pn(), this.drag = null, this.liveRoom = "", this.viewTouched = !1, this.hausUnsubs = [], this.fit = () => {
       const e = this.sensor, t = [[e.x, e.y]];
       if (this.page === "haus" && this.data) {
         t.length = 0;
-        for (const g of this.hausRaeume()) {
-          const b = this.lagen[g.id];
-          b && t.push(...this.outlineOf(g).map(($) => L($, b)));
+        for (const f of this.hausRaeume()) {
+          const b = this.lagen[f.id];
+          b && t.push(...this.outlineOf(f).map(($) => L($, b)));
         }
       }
-      for (const g of this.zones) t.push(...j(g.form));
+      for (const f of this.zones) t.push(...j(f.form));
       t.push(...this.umriss), t.length < 4 && this.page === "raum" && t.push(...We([e.x, e.y], e.winkel, Math.min(e.reichweite_cm, 500), e.oeffnung_grad, 8));
-      const n = this.ansichtWinkel, s = t.map((g) => H(g, n)), i = s.map((g) => g[0]), r = s.map((g) => g[1]), [a, o, h, l] = [Math.min(...i), Math.max(...i), Math.min(...r), Math.max(...r)], c = Math.max(200, o - a), d = Math.max(200, l - h), f = Math.min(this.size.w / (c * 1.2), this.size.h / (d * 1.2)), p = H([(a + o) / 2, (h + l) / 2], -n);
-      this.view = { cx: p[0], cy: p[1], scale: Math.max(0.05, Math.min(5, f)) };
+      const n = this.ansichtWinkel, s = t.map((f) => H(f, n)), i = s.map((f) => f[0]), r = s.map((f) => f[1]), [a, o, h, l] = [Math.min(...i), Math.max(...i), Math.min(...r), Math.max(...r)], c = Math.max(200, o - a), d = Math.max(200, l - h), g = Math.min(this.size.w / (c * 1.2), this.size.h / (d * 1.2)), p = H([(a + o) / 2, (h + l) / 2], -n);
+      this.view = { cx: p[0], cy: p[1], scale: Math.max(0.05, Math.min(5, g)) };
     }, this.undo = () => {
       const e = this.history.undo();
       e && (this.zones = e.zones, this.sensor = e.sensor, this.umriss = e.umriss, this.oeffnungen = e.oeffnungen ?? [], this.selVertex = -1, this.selOpening = -1, this.selected >= this.zones.length && (this.selected = -1), this.dirty = !0);
@@ -2975,7 +2975,7 @@ let v = class extends fe {
     const s = this.raum;
     if (this.zones = s ? structuredClone(s.zonen) : [], this.umriss = s ? structuredClone(s.umriss) : [], this.oeffnungen = s ? structuredClone(s.oeffnungen ?? []) : [], this.selOpening = -1, this.selVertex = -1, s) {
       const i = s.sensor;
-      this.sensor = { x: i.x, y: i.y, winkel: i.winkel, reichweite_cm: i.reichweite_cm, oeffnung_grad: i.oeffnung_grad }, this.aufnahme = s.aufnahme ?? !0, this.aufnahmeTage = s.aufnahme_tage ?? 30, this.melder = [...s.melder ?? []], this.melderLagen = structuredClone(s.melder_lagen ?? {}), this.nachlauf = s.melder_nachlauf_s ?? 0, n && (window.clearInterval(this.wizTimer), this.wizLaden()), s.art === "melder" && (this.kandidaten || this.loadKandidaten());
+      this.sensor = { x: i.x, y: i.y, winkel: i.winkel, reichweite_cm: i.reichweite_cm, oeffnung_grad: i.oeffnung_grad }, this.aufnahme = s.aufnahme ?? !0, this.aufnahmeTage = s.aufnahme_tage ?? 30, this.melder = [...s.melder ?? []], this.halteMelder = [...s.halte_melder ?? []], this.melderLagen = structuredClone(s.melder_lagen ?? {}), this.nachlauf = s.melder_nachlauf_s ?? 0, n && (window.clearInterval(this.wizTimer), this.wizLaden()), (s.art === "melder" || this.kannAendern) && (this.kandidaten || this.loadKandidaten());
     }
     this.selected = -1, this.sensorOpen = !1, this.sensorVorher = null, this.draft = [], this.tool = "auswahl", this.dirty = !1, this.history.clear(), n && (this.viewTouched = !1, this.fit()), this.subscribeLive(), this.loadHeat(), n && (this.ausw = void 0, this.auswFigur = "", this.tab === "auswertung" && this.loadAuswertung(), this.tab === "verwendung" && this.loadVerwendung());
   }
@@ -3107,7 +3107,11 @@ let v = class extends fe {
             melder: this.melder,
             melder_nachlauf_s: this.nachlauf,
             melder_lagen: Object.fromEntries(Object.entries(this.melderLagen).filter(([s]) => this.melder.includes(s)))
-          } : { sensor: this.sensor },
+          } : {
+            sensor: this.sensor,
+            halte_melder: this.halteMelder,
+            melder_lagen: Object.fromEntries(Object.entries(this.melderLagen).filter(([s]) => this.halteMelder.includes(s)))
+          },
           umriss: this.umriss,
           oeffnungen: Wn(this.umriss, this.oeffnungen),
           aufnahme: this.aufnahme,
@@ -3315,7 +3319,7 @@ let v = class extends fe {
         this.wiz = { ...t, messung: void 0, fehler: s || "Zu wenig gesehen. Noch einmal versuchen." };
         return;
       }
-      if (r.streuung_cm > fs) {
+      if (r.streuung_cm > gs) {
         this.wiz = { ...t, messung: void 0, fehler: `Zu unruhig (Punkte streuen ${Math.round(r.streuung_cm)} cm). Bitte ruhig stehen und noch einmal.` };
         return;
       }
@@ -3378,7 +3382,7 @@ let v = class extends fe {
       const [o, h] = this.toScreen(e);
       let l = 40;
       for (const c of this.wizAnker()) {
-        const [d, f] = this.toScreen(c.punkt), p = Math.hypot(d - o, f - h);
+        const [d, g] = this.toScreen(c.punkt), p = Math.hypot(d - o, g - h);
         p < l && ([l, s, i] = [p, c.punkt, c.name]);
       }
     }
@@ -3496,16 +3500,16 @@ let v = class extends fe {
     if (!e || !t || !this._hass || !this.data) return;
     const n = this.data.raeume, s = e.g.raeume.map((h, l) => l).filter((h) => e.zuordnung[h]).map((h) => {
       const l = n.find((p) => p.id === e.zuordnung[h]), c = l.umriss.length >= 3 ? l.umriss : l.zonen.length ? [...l.zonen.flatMap((p) => j(p.form)), [l.sensor.x, l.sensor.y]] : [], d = Et(e.g, h, t);
-      let f = [0, 0];
+      let g = [0, 0];
       if (c.length) {
-        const p = se(c), g = se(d.umriss);
-        f = [Math.round((p.x0 + p.x1 - g.x0 - g.x1) / 2), Math.round((p.y0 + p.y1 - g.y0 - g.y1) / 2)];
+        const p = se(c), f = se(d.umriss);
+        g = [Math.round((p.x0 + p.x1 - f.x0 - f.x1) / 2), Math.round((p.y0 + p.y1 - f.y0 - f.y1) / 2)];
       }
-      return { i: h, raum: l, u: Et(e.g, h, t, f) };
+      return { i: h, raum: l, u: Et(e.g, h, t, g) };
     }), i = n.filter((h) => h.haus_gesetzt && this.aufStockwerk(h) && !s.some((l) => l.raum.id === h.id)), r = (h) => se(h);
     let a = 0;
     if (i.length) {
-      const h = r(i.flatMap((d) => this.outlineOf(d).map((f) => L(f, { x: d.haus_x, y: d.haus_y, winkel: d.haus_winkel })))), l = s.length ? r(s.flatMap((d) => d.u.umriss.map((f) => L(f, d.u.haus)))) : { x0: 0, y0: 0, x1: e.g.breite * t, y1: e.g.hoehe * t };
+      const h = r(i.flatMap((d) => this.outlineOf(d).map((g) => L(g, { x: d.haus_x, y: d.haus_y, winkel: d.haus_winkel })))), l = s.length ? r(s.flatMap((d) => d.u.umriss.map((g) => L(g, d.u.haus)))) : { x0: 0, y0: 0, x1: e.g.breite * t, y1: e.g.hoehe * t };
       l.x0 < h.x1 && l.x1 > h.x0 && l.y0 < h.y1 && l.y1 > h.y0 && (a = h.x1 + 200 - l.x0);
     }
     const o = s.map(({ i: h, raum: l, u: c }) => ({
@@ -3514,7 +3518,7 @@ let v = class extends fe {
       umriss: c.umriss,
       haus: { x: c.haus.x + a, y: c.haus.y, winkel: 0 },
       oeffnungen: c.luecken.filter((d) => e.art[d.luecke] !== "fenster").map((d) => {
-        const f = e.g.luecken[d.luecke].partner, p = f !== null ? e.zuordnung[f] || "" : "aussen";
+        const g = e.g.luecken[d.luecke].partner, p = g !== null ? e.zuordnung[g] || "" : "aussen";
         return { kante: d.kante, von: d.von, bis: d.bis, art: e.art[d.luecke] === "offen" ? "offen" : "tuer", fuehrt_zu: p === l.id ? "" : p };
       })
     }));
@@ -3768,7 +3772,7 @@ let v = class extends fe {
   addZone(e) {
     if (!this.data) return;
     this.remember();
-    const t = ft(e, this.zones, this.data.vorlagen);
+    const t = gt(e, this.zones, this.data.vorlagen);
     if (this.istMelder) {
       const n = this.zoneFuerMelder || (this.melder.length === 1 ? this.melder[0] : "");
       t.melder = n ? [n] : [], t.regel = { ...t.regel, frei_nach_s: 0 }, n && (t.name = this.melderName(n)), this.zoneFuerMelder = "";
@@ -3822,10 +3826,10 @@ let v = class extends fe {
     if (this.page === "haus" && this.planEdit) {
       const l = this.data?.plaene?.find((c) => c.id === this.planEdit);
       if (l && this.kannAendern) {
-        const [c, d, f, p] = this.planZuschnitt(l), b = [
+        const [c, d, g, p] = this.planZuschnitt(l), b = [
           [c, d],
-          [f, d],
-          [f, p],
+          [g, d],
+          [g, p],
           [c, p]
         ].findIndex(([_, z]) => this.near(n, this.planZuHaus(l, _, z), Z + 4));
         if (b >= 0) {
@@ -3833,7 +3837,7 @@ let v = class extends fe {
           return;
         }
         const [$, k] = this.hausZuPlan(l, n);
-        if ($ >= c && $ <= f && k >= d && k <= p) {
+        if ($ >= c && $ <= g && k >= d && k <= p) {
           this.drag = { kind: "plan-move", id: l.id, last: n };
           return;
         }
@@ -3869,13 +3873,13 @@ let v = class extends fe {
     if (this.tool === "zellen") {
       let l = this.selected;
       l < 0 || this.zones[l].form.art !== "zellen" ? (this.addZone({ art: "zellen", groesse: yn, zellen: [] }), l = this.zones.length - 1) : this.remember();
-      const c = this.zones[l].form, [d, f] = tt(n, c.groesse, c.x0 ?? 0, c.y0 ?? 0), p = !c.zellen.some(([g, b]) => g === d && b === f);
+      const c = this.zones[l].form, [d, g] = tt(n, c.groesse, c.x0 ?? 0, c.y0 ?? 0), p = !c.zellen.some(([f, b]) => f === d && b === g);
       this.drag = { kind: "paint", add: p }, this.updateZone(l, { form: bt(c, n, p) });
       return;
     }
-    if (this.istMelder) {
+    if (this.lagenKeys().length) {
       for (const [l, c] of Object.entries(this.melderLagen))
-        if (this.melder.includes(l)) {
+        if (this.lagenKeys().includes(l)) {
           if (this.near(n, this.melderGriff(c), Z + 2)) {
             this.remember(), this.drag = { kind: "melder-rotate", key: l };
             return;
@@ -3889,8 +3893,8 @@ let v = class extends fe {
     const i = this.oeffnungen[this.selOpening];
     if (i && this.umriss.length >= 3) {
       const [l, c] = ce(this.umriss, i);
-      for (const [d, f] of [["von", l], ["bis", c]])
-        if (this.near(n, f, Z + 4)) {
+      for (const [d, g] of [["von", l], ["bis", c]])
+        if (this.near(n, g, Z + 4)) {
           this.remember(), this.drag = { kind: "opening-end", index: this.selOpening, ende: d };
           return;
         }
@@ -3898,7 +3902,7 @@ let v = class extends fe {
     const r = this.openingAt(n);
     if (r >= 0 && r === this.selOpening) {
       const l = this.oeffnungen[r];
-      this.remember(), this.drag = { kind: "opening-move", index: r, start: ge(this.umriss, l.kante, n), von: l.von, bis: l.bis };
+      this.remember(), this.drag = { kind: "opening-move", index: r, start: fe(this.umriss, l.kante, n), von: l.von, bis: l.bis };
       return;
     }
     const a = this.zones[this.selected];
@@ -3920,7 +3924,7 @@ let v = class extends fe {
       }
       const c = te(a.form.punkte).findIndex((d) => this.near(n, d));
       if (c >= 0) {
-        this.remember(), this.updateZone(this.selected, { form: gt(a.form, c, this.snapped(te(a.form.punkte)[c])) }), this.selVertex = c + 1, this.drag = { kind: "vertex", index: c + 1 };
+        this.remember(), this.updateZone(this.selected, { form: ft(a.form, c, this.snapped(te(a.form.punkte)[c])) }), this.selVertex = c + 1, this.drag = { kind: "vertex", index: c + 1 };
         return;
       }
     } else if (a?.form.art === "rechteck") {
@@ -4090,8 +4094,8 @@ let v = class extends fe {
         if (!r) break;
         const [a, o] = this.hausZuPlan(r, t);
         let [h, l, c, d] = this.planZuschnitt(r);
-        const f = Math.max(0, Math.min(r.breite_px, a)), p = Math.max(0, Math.min(r.hoehe_px, o)), g = 20;
-        s.ecke === 0 || s.ecke === 3 ? h = Math.min(f, c - g) : c = Math.max(f, h + g), s.ecke === 0 || s.ecke === 1 ? l = Math.min(p, d - g) : d = Math.max(p, l + g), this.planAendern(r, { zuschnitt: [h, l, c, d].map((b) => Math.round(b)) });
+        const g = Math.max(0, Math.min(r.breite_px, a)), p = Math.max(0, Math.min(r.hoehe_px, o)), f = 20;
+        s.ecke === 0 || s.ecke === 3 ? h = Math.min(g, c - f) : c = Math.max(g, h + f), s.ecke === 0 || s.ecke === 1 ? l = Math.min(p, d - f) : d = Math.max(p, l + f), this.planAendern(r, { zuschnitt: [h, l, c, d].map((b) => Math.round(b)) });
         break;
       }
       case "melder": {
@@ -4109,7 +4113,7 @@ let v = class extends fe {
       case "opening-end": {
         const r = this.oeffnungen[s.index];
         if (!r) break;
-        const a = Dt(this.umriss, r.kante), o = Math.max(0, Math.min(Math.floor(a), Math.round(ge(this.umriss, r.kante, t) / 5) * 5)), h = s.ende === "von" ? { ...r, von: Math.min(o, r.bis - 20) } : { ...r, bis: Math.max(o, r.von + 20) };
+        const a = Dt(this.umriss, r.kante), o = Math.max(0, Math.min(Math.floor(a), Math.round(fe(this.umriss, r.kante, t) / 5) * 5)), h = s.ende === "von" ? { ...r, von: Math.min(o, r.bis - 20) } : { ...r, bis: Math.max(o, r.von + 20) };
         this.oeffnungen = this.oeffnungen.map((l, c) => c === s.index ? h : l), this.dirty = !0;
         break;
       }
@@ -4117,7 +4121,7 @@ let v = class extends fe {
         const r = this.oeffnungen[s.index];
         if (!r) break;
         const a = Math.floor(Dt(this.umriss, r.kante)), o = s.bis - s.von;
-        let h = Math.round((s.von + ge(this.umriss, r.kante, t) - s.start) / 5) * 5;
+        let h = Math.round((s.von + fe(this.umriss, r.kante, t) - s.start) / 5) * 5;
         h = Math.max(0, Math.min(a - o, h)), h !== r.von && (this.oeffnungen = this.oeffnungen.map((l, c) => c === s.index ? { ...r, von: h, bis: h + o } : l), this.dirty = !0);
         break;
       }
@@ -4187,7 +4191,7 @@ let v = class extends fe {
     const n = this.toWorld(e), s = t.form.punkte;
     for (let i = 0; i < s.length; i++)
       if (Fe(this.toScreen(n), this.toScreen(s[i]), this.toScreen(s[(i + 1) % s.length])) <= Z) {
-        this.remember(), this.updateZone(this.selected, { form: gt(t.form, i, this.snapped(n)) });
+        this.remember(), this.updateZone(this.selected, { form: ft(t.form, i, this.snapped(n)) });
         return;
       }
   }
@@ -4198,12 +4202,12 @@ let v = class extends fe {
   renderGrid() {
     const { w: e, h: t } = this.size, n = this.view.scale, s = n > 0.6 ? 50 : n > 0.2 ? 100 : 500, i = [];
     if (this.ansichtWinkel) {
-      const l = Math.hypot(e, t) / 2 / n, { cx: c, cy: d } = this.view, f = (p, g, b) => {
-        const [$, k] = this.toScreen(p), [_, z] = this.toScreen(g);
+      const l = Math.hypot(e, t) / 2 / n, { cx: c, cy: d } = this.view, g = (p, f, b) => {
+        const [$, k] = this.toScreen(p), [_, z] = this.toScreen(f);
         return w`<line class="grid ${b ? "major" : ""}" x1=${$} y1=${k} x2=${_} y2=${z} />`;
       };
-      for (let p = Math.floor((c - l) / s) * s; p <= c + l; p += s) i.push(f([p, d - l], [p, d + l], p % 100 === 0));
-      for (let p = Math.floor((d - l) / s) * s; p <= d + l; p += s) i.push(f([c - l, p], [c + l, p], p % 100 === 0));
+      for (let p = Math.floor((c - l) / s) * s; p <= c + l; p += s) i.push(g([p, d - l], [p, d + l], p % 100 === 0));
+      for (let p = Math.floor((d - l) / s) * s; p <= d + l; p += s) i.push(g([c - l, p], [c + l, p], p % 100 === 0));
       return w`<g>${i}</g>`;
     }
     const r = this.view.cx - e / 2 / n, a = this.view.cx + e / 2 / n, o = this.view.cy - t / 2 / n, h = this.view.cy + t / 2 / n;
@@ -4238,14 +4242,14 @@ let v = class extends fe {
     const [s, i] = ce(this.umriss, e), [r, a] = this.toScreen(s), [o, h] = this.toScreen(i), l = w`<line class="wall-gap" x1=${r} y1=${a} x2=${o} y2=${h} />`;
     if (e.art === "offen")
       return w`<g class="opening ${t ? "selected" : ""}">${l}<line class="opening-line" x1=${r} y1=${a} x2=${o} y2=${h} /></g>`;
-    const [c, d, f, p] = e.anschlag === "ende" ? [o, h, r, a] : [r, a, o, h], g = Math.hypot(f - c, p - d) || 1;
-    let b = -(p - d) / g, $ = (f - c) / g;
+    const [c, d, g, p] = e.anschlag === "ende" ? [o, h, r, a] : [r, a, o, h], f = Math.hypot(g - c, p - d) || 1;
+    let b = -(p - d) / f, $ = (g - c) / f;
     const [k, _] = this.toScreen(n);
     (k - c) * b + (_ - d) * $ >= 0 !== (e.aufgehen !== "aussen") && (b = -b, $ = -$);
-    const M = c + b * g, A = d + $ * g, S = (f - c) * $ - (p - d) * b > 0 ? 0 : 1;
+    const M = c + b * f, A = d + $ * f, S = (g - c) * $ - (p - d) * b > 0 ? 0 : 1;
     return w`<g class="opening ${t ? "selected" : ""}">${l}
       <line class="door-leaf" x1=${c} y1=${d} x2=${M} y2=${A} />
-      <path class="door-arc" d="M ${M} ${A} A ${g} ${g} 0 0 ${S} ${f} ${p}" /></g>`;
+      <path class="door-arc" d="M ${M} ${A} A ${f} ${f} 0 0 ${S} ${g} ${p}" /></g>`;
   }
   /** Kleines „+“: hier einen Punkt einfügen. */
   renderPlus(e) {
@@ -4311,7 +4315,7 @@ let v = class extends fe {
       const r = this.wizAnker(), a = new Set(Tt(r));
       n = w`${r.map((o, h) => {
         const [l, c] = this.toScreen(o.punkt);
-        return e.raum.some((f) => f && f[0] === o.punkt[0] && f[1] === o.punkt[1]) ? m : w`<g class="wiz-anker ${a.has(h) ? "vorschlag" : ""}"><circle cx=${l} cy=${c} r="16" /><text x=${l} y=${c + 5}>${String.fromCharCode(65 + h)}</text></g>`;
+        return e.raum.some((g) => g && g[0] === o.punkt[0] && g[1] === o.punkt[1]) ? m : w`<g class="wiz-anker ${a.has(h) ? "vorschlag" : ""}"><circle cx=${l} cy=${c} r="16" /><text x=${l} y=${c + 5}>${String.fromCharCode(65 + h)}</text></g>`;
       })}`;
     }
     const s = e.ergebnis;
@@ -4344,8 +4348,8 @@ let v = class extends fe {
   planSkalieren(e, t, n) {
     const s = this.planLage(e), i = Math.max(0.01, Math.min(100, s.cm_pro_px * t)), [r, a, o, h] = this.planZuschnitt(e), l = n ?? this.planZuHaus(e, (r + o) / 2, (a + h) / 2), [c, d] = this.hausZuPlan(e, l);
     this.planAendern(e, { cm_pro_px: i });
-    const f = this.planZuHaus(e, c, d), p = this.planLage(e);
-    this.planAendern(e, { x: p.x + l[0] - f[0], y: p.y + l[1] - f[1] });
+    const g = this.planZuHaus(e, c, d), p = this.planLage(e);
+    this.planAendern(e, { x: p.x + l[0] - g[0], y: p.y + l[1] - g[1] });
   }
   planAendern(e, t) {
     this.planAenderung = { ...this.planAenderung, [e.id]: { ...this.planLage(e), ...t } }, this.dirty = !0;
@@ -4388,20 +4392,20 @@ let v = class extends fe {
       const i = ($, k) => {
         const _ = this.planZuHaus(s, $, k);
         return this.toScreen(n ? n(_) : _);
-      }, [r, a, o] = [i(0, 0), i(1, 0), i(0, 1)], h = [a[0] - r[0], a[1] - r[1], o[0] - r[0], o[1] - r[1], r[0], r[1]].map(($) => $.toFixed(5)).join(" "), [l, c, d, f] = this.planZuschnitt(s), p = this.page === "haus" && this.planEdit === s.id, g = p ? [
+      }, [r, a, o] = [i(0, 0), i(1, 0), i(0, 1)], h = [a[0] - r[0], a[1] - r[1], o[0] - r[0], o[1] - r[1], r[0], r[1]].map(($) => $.toFixed(5)).join(" "), [l, c, d, g] = this.planZuschnitt(s), p = this.page === "haus" && this.planEdit === s.id, f = p ? [
         [l, c],
         [d, c],
-        [d, f],
-        [l, f]
+        [d, g],
+        [l, g]
       ].map(([$, k]) => {
         const [_, z] = i($, k);
         return w`<circle class="handle plan-griff" cx=${_} cy=${z} r="9" />`;
-      }) : m, b = p ? w`<polygon class="plan-rahmen" points=${Nt([i(l, c), i(d, c), i(d, f), i(l, f)])} />` : m;
+      }) : m, b = p ? w`<polygon class="plan-rahmen" points=${Nt([i(l, c), i(d, c), i(d, g), i(l, g)])} />` : m;
       return w`<g transform="matrix(${h})">
-          <clipPath id=${`zuschnitt-${s.id}`}><rect x=${l} y=${c} width=${d - l} height=${f - c} /></clipPath>
+          <clipPath id=${`zuschnitt-${s.id}`}><rect x=${l} y=${c} width=${d - l} height=${g - c} /></clipPath>
           <image class="plan-hintergrund ${p ? "edit" : ""}" href=${this.planBilder[s.id]} x="0" y="0" width=${s.breite_px} height=${s.hoehe_px} preserveAspectRatio="none" clip-path=${`url(#zuschnitt-${s.id})`} />
         </g>
-        ${b}${g}`;
+        ${b}${f}`;
     })}`;
   }
   /** Maße der Wände (und Öffnungen), wenn eingeschaltet. */
@@ -4413,13 +4417,17 @@ let v = class extends fe {
       const h = [(i[0] + a[0]) / 2, (i[1] + a[1]) / 2];
       let l = -(a[1] - i[1]) / o, c = (a[0] - i[0]) / o;
       (t[0] - h[0]) * l + (t[1] - h[1]) * c > 0 && ([l, c] = [-l, -c]);
-      const [d, f] = this.toScreen(h), p = 26, [g, b] = [d + l * p, f - c * p];
-      return w`<text class="mass-text" x=${g} y=${b} dy="0.35em">${It(o)} m</text>`;
+      const [d, g] = this.toScreen(h), p = 26, [f, b] = [d + l * p, g - c * p];
+      return w`<text class="mass-text" x=${f} y=${b} dy="0.35em">${It(o)} m</text>`;
     }), s = this.oeffnungen.map((i) => {
       const [r, a] = ce(this.umriss, i), [o, h] = this.toScreen([(r[0] + a[0]) / 2, (r[1] + a[1]) / 2]);
       return w`<text class="mass-text klein" x=${o} y=${h} dy="-0.8em">${It(i.bis - i.von)}</text>`;
     });
     return w`<g>${n}${s}</g>`;
+  }
+  /** Kennungen der Melder, die im Plan eine Lage haben: Melder-Raum = seine Melder, Radar-Raum = Halte-Melder. */
+  lagenKeys() {
+    return this.istMelder ? this.melder : this.halteMelder;
   }
   melderPlatzieren(e) {
     this.remember();
@@ -4479,7 +4487,7 @@ let v = class extends fe {
   }
   /** Melder im Plan: Punkt mit Sichtbereich, ziehen und am Griff drehen. */
   renderMelderLagen() {
-    const e = Object.entries(this.melderLagen).filter(([t]) => this.melder.includes(t));
+    const e = Object.entries(this.melderLagen).filter(([t]) => this.lagenKeys().includes(t));
     return e.length ? w`${e.map(([t, n]) => {
       const [s, i] = this.toScreen([n.x, n.y]), [r, a] = this.toScreen(this.melderGriff(n));
       return w`<g class="melder-lage">
@@ -4630,8 +4638,8 @@ let v = class extends fe {
     for (const o of e) {
       const h = this.lagen[o.id];
       if (!h) continue;
-      const l = this.outlineOf(o).map((k) => L(k, h)), c = o.id === this.hausSel, d = this.hausLive[o.id], f = o.art === "melder" && !!d?.zonen[F]?.belegt;
-      t.push(w`<polygon class="floor ${f ? "belegt" : ""}" points=${this.screenPoints(l)} />
+      const l = this.outlineOf(o).map((k) => L(k, h)), c = o.id === this.hausSel, d = this.hausLive[o.id], g = o.art === "melder" && !!d?.zonen[F]?.belegt;
+      t.push(w`<polygon class="floor ${g ? "belegt" : ""}" points=${this.screenPoints(l)} />
         <polygon class="wall ${o.umriss.length >= 3 ? "" : "guess"} ${c ? "selected" : ""}" points=${this.screenPoints(l)} />`);
       for (const k of o.zonen) {
         const _ = he(k);
@@ -4658,9 +4666,9 @@ let v = class extends fe {
             <circle class="link-dot" cx=${A} cy=${S} r="5" /><circle class="link-dot" cx=${Q} cy=${oe} r="5" />`);
         }
       }
-      const [p, g] = this.toScreen(E({ art: "vieleck", punkte: l })), b = d ? d.figuren.filter((k) => !k.tags.includes("wiederhergestellt") && !k.tags.includes("stoerung")).length : 0, $ = !d || d.problem || !d.verfuegbar ? "nicht erreichbar" : o.art === "melder" ? f ? "jemand da" : "niemand" : b ? `${b} ${b === 1 ? "Person" : "Personen"}` : "niemand";
-      if (s.push(w`<text class="label room" x=${p} y=${g}>${o.name}</text>
-        <text class="label sub" x=${p} y=${g + 16}>${$}</text>`), o.art !== "melder")
+      const [p, f] = this.toScreen(E({ art: "vieleck", punkte: l })), b = d ? d.figuren.filter((k) => !k.tags.includes("wiederhergestellt") && !k.tags.includes("stoerung")).length : 0, $ = !d || d.problem || !d.verfuegbar ? "nicht erreichbar" : o.art === "melder" ? g ? "jemand da" : "niemand" : b ? `${b} ${b === 1 ? "Person" : "Personen"}` : "niemand";
+      if (s.push(w`<text class="label room" x=${p} y=${f}>${o.name}</text>
+        <text class="label sub" x=${p} y=${f + 16}>${$}</text>`), o.art !== "melder")
         for (const k of d?.figuren ?? []) {
           if (k.tags.includes("wiederhergestellt") || k.tags.includes("stoerung")) continue;
           const z = k.tags.includes("hund") || k.art === "pet" ? "var(--rz-tier)" : "var(--rz-person)", [M, A] = this.toScreen(L([k.x, k.y], h)), S = Math.max(6, this.px(14));
@@ -4740,10 +4748,10 @@ let v = class extends fe {
               ${this.renderMelderLabel()} ${this.renderHandles()} ${this.renderDraft()}` : w`${this.renderPlanBilder()} ${this.renderRoom()} ${this.renderMasse()} ${this.renderHeat()} ${this.renderAuswWege()} ${this.renderCoverage()}
               ${this.zones.map((t, n) => this.renderZone(t, n))} ${this.renderLive()}
               ${this.zones.map((t) => this.renderZoneLabel(t))} ${this.renderSensor()}
-              ${this.renderHandles()} ${this.renderDraft()} ${this.renderWizMarken()}`}
+              ${this.renderMelderLagen()} ${this.renderHandles()} ${this.renderDraft()} ${this.renderWizMarken()}`}
       </svg>
       <div class="tools" role="toolbar" aria-label="Werkzeuge" @pointerdown=${(t) => t.stopPropagation()}>
-        ${this.kannAendern && this.page === "raum" ? u`${Ht.filter((t) => !this.istMelder || gs.includes(t.tool)).map(
+        ${this.kannAendern && this.page === "raum" ? u`${Ht.filter((t) => !this.istMelder || fs.includes(t.tool)).map(
       (t) => u`<button class="icon ${this.tool === t.tool ? "on" : ""}" title=${t.label} aria-label=${t.label} @click=${() => this.setTool(t.tool)}>
                   <ha-icon icon=${t.icon}></ha-icon>
                 </button>`
@@ -4813,20 +4821,20 @@ let v = class extends fe {
     </li>`;
   }
   renderInspector(e, t) {
-    const n = e.regel, s = he(e), i = this.data.grenzen, r = (c, d, f, p, g) => u`<label class="field"
+    const n = e.regel, s = he(e), i = this.data.grenzen, r = (c, d, g, p, f) => u`<label class="field"
         >${d}<input
           type="number"
           min="0"
           max=${p}
-          step=${g}
+          step=${f}
           .value=${String(n[c])}
           @change=${(b) => {
       const $ = Number(b.target.value);
       Number.isFinite($) && this.updateRegel(t, { [c]: Math.max(0, Math.min(p, $)) });
     }}
-        /><span class="unit">${f}</span></label
-      >`, a = (c, d, f, p) => u`<label class="check"
-        ><input type="checkbox" .checked=${f} @change=${(g) => p(g.target.checked)} /><span
+        /><span class="unit">${g}</span></label
+      >`, a = (c, d, g, p) => u`<label class="check"
+        ><input type="checkbox" .checked=${g} @change=${(f) => p(f.target.checked)} /><span
           >${c}<small>${d}</small></span
         ></label
       >`, o = Ue(e.form), h = (this.data?.raeume ?? []).filter((c) => c.id !== this.raumId), l = this.istMelder ? u`<div class="label-text">Welcher Melder meldet diese Zone?</div>
@@ -4838,8 +4846,8 @@ let v = class extends fe {
                     type="checkbox"
                     .checked=${(e.melder ?? []).includes(c)}
                     @change=${(d) => {
-        const f = d.target.checked, p = (e.melder ?? []).filter((g) => g !== c);
-        this.updateZone(t, { melder: f ? [...p, c] : p });
+        const g = d.target.checked, p = (e.melder ?? []).filter((f) => f !== c);
+        this.updateZone(t, { melder: g ? [...p, c] : p });
       }}
                   /><span>${this.melderName(c)}</span></label
                 >
@@ -4999,7 +5007,7 @@ let v = class extends fe {
     for (const n of this.offeneTueren()) {
       const s = this.oeffnungen[n], i = Qn(this.umriss, s);
       if (!i) continue;
-      let r = xt(ft(i, e, this.data.vorlagen), "tuer", this.data.vorlagen);
+      let r = xt(gt(i, e, this.data.vorlagen), "tuer", this.data.vorlagen);
       r = { ...r, name: pe(s, n), fuehrt_zu: s.fuehrt_zu ?? "" }, e = [...e, r], t++;
     }
     this.zones = e, this.dirty = t > 0 || this.dirty, this.showToast(t ? `${t} Tür-${t === 1 ? "Zone" : "Zonen"} angelegt. Prüfen und „Speichern“.` : "Keine Tür ohne Tür-Zone gefunden.");
@@ -5037,10 +5045,10 @@ let v = class extends fe {
                           type="checkbox"
                           .checked=${c}
                           @change=${(d) => {
-        const f = d.target.checked;
-        if (this.melder = f ? [...this.melder, l.id] : this.melder.filter((p) => p !== l.id && p !== l.entity_id), !f) {
-          const { [l.id]: p, ...g } = this.melderLagen;
-          this.melderLagen = g, this.zones = this.zones.map((b) => ({ ...b, melder: (b.melder ?? []).filter(($) => $ !== l.id) }));
+        const g = d.target.checked;
+        if (this.melder = g ? [...this.melder, l.id] : this.melder.filter((p) => p !== l.id && p !== l.entity_id), !g) {
+          const { [l.id]: p, ...f } = this.melderLagen;
+          this.melderLagen = f, this.zones = this.zones.map((b) => ({ ...b, melder: (b.melder ?? []).filter(($) => $ !== l.id) }));
         }
         this.dirty = !0;
       }}
@@ -5116,8 +5124,51 @@ let v = class extends fe {
               </div>` : m}
         </li>
       </ul>
-      ${this.renderDatenstrom()}
+      ${this.renderHalteMelder()} ${this.renderDatenstrom()}
       ${this.kannAendern ? u`${this.renderWizard()} ${this.renderRoomEdit()}` : m}`;
+  }
+  /** Radar-Raum: zweiter Sensor (z. B. Atemsensor), der den Radar stützt. */
+  renderHalteMelder() {
+    if (this.istMelder) return m;
+    const e = this.kandidaten;
+    if (!this.kannAendern)
+      return this.halteMelder.length ? u`<h3>Zweiter Sensor</h3>
+        <ul class="doors">
+          ${this.halteMelder.map((i) => u`<li class="door"><ha-icon icon="mdi:motion-sensor"></ha-icon><span>${this.melderName(i)}</span></li>`)}
+        </ul>` : m;
+    const t = (e?.melder ?? []).filter((i) => !i.benutzt_von || i.benutzt_von === this.raumId || this.halteMelder.includes(i.id)), n = this.halteMelder.filter((i) => !t.some((r) => r.id === i || r.entity_id === i)).map((i) => ({ id: i, entity_id: i, name: "Unbekannter Sensor", klasse: "", bereich_id: null, benutzt_von: this.raumId, geraet: null, typ: "nicht mehr in Home Assistant, bitte abwählen" })), s = this.melderAuswahl([...t, ...n], this.raum?.bereich_id, this.halteMelder);
+    return u`<h3>Zweiter Sensor</h3>
+      <p class="hint small">
+        Ein zweiter Sensor im Raum (z. B. ein Atemsensor) stützt den Radar: Meldet er „da“, bleibt die Figur im Raum, auch wenn der Radar sie
+        verliert (nicht an Türen). Wo jemand steht, sagt weiter nur der Radar.
+      </p>
+      ${e ? u`${this.renderNurBereich(this.raum?.bereich_id)}<ul class="melder-liste voll">
+            ${s.map((i) => {
+      const r = this.halteMelder.includes(i.id) || this.halteMelder.includes(i.entity_id);
+      return u`<li>
+                <label class="check"
+                  ><input
+                    type="checkbox"
+                    .checked=${r}
+                    @change=${(a) => {
+        const o = a.target.checked;
+        if (this.halteMelder = o ? [...this.halteMelder, i.id] : this.halteMelder.filter((h) => h !== i.id && h !== i.entity_id), !o) {
+          const { [i.id]: h, ...l } = this.melderLagen;
+          this.melderLagen = l;
+        }
+        this.dirty = !0;
+      }}
+                  /><span>${i.name}<small>${this.melderInfo(i)}</small></span></label
+                >
+                ${r ? u`<div class="actions melder-aktionen">
+                      ${this.melderLagen[i.id] ? m : u`<button class="text small" @click=${() => this.melderPlatzieren(i.id)}>
+                            <ha-icon icon="mdi:map-marker-plus-outline"></ha-icon>Im Plan platzieren
+                          </button>`}
+                      ${this.renderMelderErfassung(i.id)}
+                    </div>` : m}
+              </li>`;
+    })}
+          </ul>` : u`<p class="hint">Lädt …</p>`}`;
   }
   /**
    * Hinweis, wenn der Zigbee-Treiber keine Zone hat und darum kaum Positionen holt,
@@ -5208,9 +5259,9 @@ let v = class extends fe {
       const o = e.ergebnis, h = o.rest_cm <= 15, l = this.raum.sensor, c = Math.round(Math.hypot(o.x - l.x, o.y - l.y));
       let d = Math.round(((o.winkel - l.winkel) % 360 + 540) % 360 - 180);
       d === -180 && (d = 180);
-      const f = d === 0 ? "gleich ausgerichtet" : `um ${Math.abs(d)}° ${d > 0 ? "nach links" : "nach rechts"} gedreht`;
+      const g = d === 0 ? "gleich ausgerichtet" : `um ${Math.abs(d)}° ${d > 0 ? "nach links" : "nach rechts"} gedreht`;
       a = u`<p class="summary">
-          ${e.modus === "umsetzen" || c > 0 ? u`Der Sensor hängt jetzt ${c < 10 ? "fast an derselben Stelle" : `${c} cm von der alten Stelle entfernt`} und ist ${f}.` : m}
+          ${e.modus === "umsetzen" || c > 0 ? u`Der Sensor hängt jetzt ${c < 10 ? "fast an derselben Stelle" : `${c} cm von der alten Stelle entfernt`} und ist ${g}.` : m}
           Genauigkeit: etwa ± ${Math.max(1, Math.round(o.rest_cm))} cm.
         </p>
         ${h ? m : u`<p class="note warn">Ungenau. Besser noch einmal messen, ruhig stehen und genau dieselben Stellen treffen.</p>`}
@@ -5406,7 +5457,7 @@ let v = class extends fe {
             </div>` : m}
         <ul class="list">
           ${e.filter((i) => this.aufStockwerk(i)).map((i) => {
-      const r = this.hausLive[i.id], a = r ? r.figuren.filter((f) => !f.tags.includes("wiederhergestellt") && !f.tags.includes("stoerung")).length : 0, o = i.id === this.hausSel, h = N(i), l = i.art === "melder", c = l ? !!r?.zonen[F]?.belegt : a > 0, d = !!r && r.verfuegbar && !r.problem;
+      const r = this.hausLive[i.id], a = r ? r.figuren.filter((g) => !g.tags.includes("wiederhergestellt") && !g.tags.includes("stoerung")).length : 0, o = i.id === this.hausSel, h = N(i), l = i.art === "melder", c = l ? !!r?.zonen[F]?.belegt : a > 0, d = !!r && r.verfuegbar && !r.problem;
       return u`<li class="item ${o ? "open" : ""}">
               <div class="row" @click=${() => this.hausSel = o ? "" : i.id}>
                 <span class="marker-icon"><ha-icon icon=${l ? "mdi:motion-sensor" : "mdi:radar"}></ha-icon></span>
@@ -5424,7 +5475,7 @@ let v = class extends fe {
                     ${this.kannAendern ? this.renderRaumStockwerke(i) : m}
                     ${h.length ? u`<div class="label-text">Türen</div>
                           <ul class="doors">
-                            ${h.map((f) => s(i, f))}
+                            ${h.map((g) => s(i, g))}
                           </ul>` : u`<p class="hint small">Keine Tür eingezeichnet. Im Raum mit dem Werkzeug „Tür oder Öffnung“ in eine Wand zeichnen${l ? "" : " oder eine Zone mit der Rolle „Tür“ anlegen"}.</p>`}
                     <div class="actions">
                       <span class="spacer"></span>
@@ -5602,8 +5653,8 @@ let v = class extends fe {
         <div class="label-text">Im PDF sind ${t.bilder.length} Grundrisse. Welchen übernehmen?</div>
         <div class="plan-bilder">
           ${t.bilder.map(
-        (p, g) => u`<button class="plan-bild-wahl" @click=${() => void this.planAuswaehlen(g)}>
-              <img src=${p.url} alt="Grundriss ${g + 1}" /><span>Grundriss ${g + 1}</span>
+        (p, f) => u`<button class="plan-bild-wahl" @click=${() => void this.planAuswaehlen(f)}>
+              <img src=${p.url} alt="Grundriss ${f + 1}" /><span>Grundriss ${f + 1}</span>
             </button>`
       )}
         </div>
@@ -5619,32 +5670,32 @@ let v = class extends fe {
             accept=".pdf,image/png,image/jpeg"
             ?disabled=${this.planLaedt || this.dirty}
             @change=${(p) => {
-        const g = p.target.files?.[0];
-        g && this.planLaden(g), p.target.value = "";
+        const f = p.target.files?.[0];
+        f && this.planLaden(f), p.target.value = "";
       }}
           />
         </label>
       </div>`;
     const n = this.planCmProPx(), s = this.data?.raeume ?? [], i = (p) => {
       if (!n) return "Größe: erst ein Maß eingeben";
-      const g = se(e.g.raeume[p].punkte), b = ($) => ($ / 100).toFixed(1).replace(".", ",");
-      return `ca. ${b((g.x1 - g.x0) * n)} × ${b((g.y1 - g.y0) * n)} m`;
+      const f = se(e.g.raeume[p].punkte), b = ($) => ($ / 100).toFixed(1).replace(".", ",");
+      return `ca. ${b((f.x1 - f.x0) * n)} × ${b((f.y1 - f.y0) * n)} m`;
     }, r = (p) => this.plan = { ...e, ...p }, a = (p) => E({ art: "vieleck", punkte: p }), o = (p) => {
-      const g = p.currentTarget.getBoundingClientRect(), b = [(p.clientX - g.left) / g.width * e.g.breite, (p.clientY - g.top) / g.height * e.g.hoehe];
+      const f = p.currentTarget.getBoundingClientRect(), b = [(p.clientX - f.left) / f.width * e.g.breite, (p.clientY - f.top) / f.height * e.g.hoehe];
       r({ strecke: e.strecke.length >= 2 ? [b] : [...e.strecke, b] });
-    }, h = e.g.breite / 120, l = w`${e.strecke.length === 2 ? w`<line class="plan-strecke" x1=${e.strecke[0][0]} y1=${e.strecke[0][1]} x2=${e.strecke[1][0]} y2=${e.strecke[1][1]} stroke-width=${h / 1.5} />` : m}${e.strecke.map(([p, g]) => w`<circle class="plan-strecke" cx=${p} cy=${g} r=${h} />`)}`, c = w`<svg class="plan-vorschau" viewBox="0 0 ${e.g.breite} ${e.g.hoehe}" @click=${o}>
+    }, h = e.g.breite / 120, l = w`${e.strecke.length === 2 ? w`<line class="plan-strecke" x1=${e.strecke[0][0]} y1=${e.strecke[0][1]} x2=${e.strecke[1][0]} y2=${e.strecke[1][1]} stroke-width=${h / 1.5} />` : m}${e.strecke.map(([p, f]) => w`<circle class="plan-strecke" cx=${p} cy=${f} r=${h} />`)}`, c = w`<svg class="plan-vorschau" viewBox="0 0 ${e.g.breite} ${e.g.hoehe}" @click=${o}>
       <image href=${e.bild} x="0" y="0" width=${e.g.breite} height=${e.g.hoehe} opacity="0.55" />
-      ${e.g.raeume.map((p, g) => {
-      const [b, $] = a(p.punkte), k = !!e.zuordnung[g];
+      ${e.g.raeume.map((p, f) => {
+      const [b, $] = a(p.punkte), k = !!e.zuordnung[f];
       return w`<polygon class="plan-raum ${k ? "on" : ""}" points=${p.punkte.map((_) => _.join(",")).join(" ")} />
-          <circle class="plan-nr" cx=${b} cy=${$} r=${e.g.breite / 40} /><text class="plan-nr" x=${b} y=${$} dy="0.35em" font-size=${e.g.breite / 30}>${g + 1}</text>`;
+          <circle class="plan-nr" cx=${b} cy=${$} r=${e.g.breite / 40} /><text class="plan-nr" x=${b} y=${$} dy="0.35em" font-size=${e.g.breite / 30}>${f + 1}</text>`;
     })}
-      ${e.g.luecken.map((p, g) => {
+      ${e.g.luecken.map((p, f) => {
       const b = e.g.raeume[p.raum].punkte, $ = b[p.kante], k = b[(p.kante + 1) % b.length], _ = Math.hypot(k[0] - $[0], k[1] - $[1]) || 1, z = (D) => [$[0] + (k[0] - $[0]) * D / _, $[1] + (k[1] - $[1]) * D / _], [M, A] = z(p.von_px), [S, P] = z(p.bis_px);
-      return w`<line class="plan-luecke ${e.art[g]}" x1=${M} y1=${A} x2=${S} y2=${P} stroke-width=${e.g.breite / 150} />`;
+      return w`<line class="plan-luecke ${e.art[f]}" x1=${M} y1=${A} x2=${S} y2=${P} stroke-width=${e.g.breite / 150} />`;
     })}
       ${l}
-    </svg>`, d = e.zuordnung.filter(Boolean), f = d.length !== new Set(d).size;
+    </svg>`, d = e.zuordnung.filter(Boolean), g = d.length !== new Set(d).size;
     return u`<div class="neu-raum">
       <h3>Grundriss übernehmen</h3>
       <p class="hint small">
@@ -5671,7 +5722,7 @@ let v = class extends fe {
       ${e.g.raeume.length ? u`<div class="label-text">oder über einen erkannten Raum</div>` : m}
       <div class="mass" style=${e.g.raeume.length ? "" : "display:none"}>
         <select @change=${(p) => r({ massRaum: Number(p.target.value) })}>
-          ${e.g.raeume.map((p, g) => u`<option value=${g} ?selected=${e.massRaum === g}>Raum ${g + 1}</option>`)}
+          ${e.g.raeume.map((p, f) => u`<option value=${f} ?selected=${e.massRaum === f}>Raum ${f + 1}</option>`)}
         </select>
         <span>ist innen</span>
         <select @change=${(p) => r({ massSeite: p.target.value })}>
@@ -5692,21 +5743,21 @@ let v = class extends fe {
       </div>
       <ul class="list">
         ${e.g.raeume.map(
-      (p, g) => u`<li class="item">
+      (p, f) => u`<li class="item">
             <div class="row static">
-              <span class="marker-icon"><b>${g + 1}</b></span>
-              <span class="name">Raum ${g + 1}<small>${i(g)}</small></span>
+              <span class="marker-icon"><b>${f + 1}</b></span>
+              <span class="name">Raum ${f + 1}<small>${i(f)}</small></span>
               <select
                 @change=${(b) => {
         const $ = [...e.zuordnung];
-        $[g] = b.target.value, r({ zuordnung: $ });
+        $[f] = b.target.value, r({ zuordnung: $ });
       }}
               >
-                <option value="" ?selected=${!e.zuordnung[g]}>nicht übernehmen</option>
-                ${s.map((b) => u`<option value=${b.id} ?selected=${e.zuordnung[g] === b.id}>${b.name}</option>`)}
+                <option value="" ?selected=${!e.zuordnung[f]}>nicht übernehmen</option>
+                ${s.map((b) => u`<option value=${b.id} ?selected=${e.zuordnung[f] === b.id}>${b.name}</option>`)}
               </select>
             </div>
-            ${e.g.luecken.map((b, $) => ({ l: b, li: $ })).filter(({ l: b }) => b.raum === g).map(
+            ${e.g.luecken.map((b, $) => ({ l: b, li: $ })).filter(({ l: b }) => b.raum === f).map(
         ({ l: b, li: $ }) => u`<div class="row static luecke">
                   <ha-icon icon="mdi:door"></ha-icon>
                   <span class="name"
@@ -5725,12 +5776,12 @@ let v = class extends fe {
     )}
       </ul>
       ${s.some((p) => e.zuordnung.includes(p.id) && p.art !== "melder") ? u`<p class="note">Bei Räumen mit Radarsensor danach den Sensor einmessen (Sensor und Raum → Sensor umsetzen), damit er zu den neuen Wänden passt.</p>` : m}
-      ${f ? u`<p class="note warn">Jeder Raum nur einmal zuordnen.</p>` : m}
+      ${g ? u`<p class="note warn">Jeder Raum nur einmal zuordnen.</p>` : m}
       ${s.length ? m : u`<p class="hint small">Zuerst Räume anlegen (Raum hinzufügen), dann hier zuordnen.</p>`}
       <div class="actions">
         <button class="text small" @click=${this.planZu}>Abbrechen</button>
         <span class="spacer"></span>
-        <button class="primary" ?disabled=${!n || f || this.saving} @click=${this.planUebernehmen}>
+        <button class="primary" ?disabled=${!n || g || this.saving} @click=${this.planUebernehmen}>
           <ha-icon icon="mdi:check"></ha-icon>${d.length ? "Übernehmen" : "Als Hintergrund übernehmen"}
         </button>
       </div>
@@ -5774,7 +5825,7 @@ let v = class extends fe {
                     .checked=${r.includes(h.id)}
                     @change=${(l) => {
         const c = l.target.checked, d = i.length ? i : r;
-        o({ stockwerke: c ? [...d.filter((f) => f !== h.id), h.id] : d.filter((f) => f !== h.id) });
+        o({ stockwerke: c ? [...d.filter((g) => g !== h.id), h.id] : d.filter((g) => g !== h.id) });
       }}
                   /><span>${h.name}</span></label
                 >`
@@ -5813,7 +5864,7 @@ let v = class extends fe {
             .checked=${h}
             ?disabled=${!!o.benutzt_von && !h}
             @change=${(l) => {
-        const c = l.target.checked, d = c ? [...t.melder, o.id] : t.melder.filter((f) => f !== o.id);
+        const c = l.target.checked, d = c ? [...t.melder, o.id] : t.melder.filter((g) => g !== o.id);
         n({ melder: d, bereich_id: t.bereich_id || (c ? o.bereich_id ?? "" : t.bereich_id) });
       }}
           /><span
@@ -6331,6 +6382,9 @@ x([
 x([
   y()
 ], v.prototype, "melderLagen", 2);
+x([
+  y()
+], v.prototype, "halteMelder", 2);
 x([
   y()
 ], v.prototype, "aufnahmeTage", 2);

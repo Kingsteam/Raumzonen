@@ -235,3 +235,22 @@ def test_halte_melder_speichern_und_pruefen() -> None:
     model.raeume[0].halte_melder = ["kennung1", "kennung1"]
     with pytest.raises(ValueError, match=r"doppelt|Halte-Melder"):
         model.validate()
+
+
+def test_halte_melder_lage_nur_fuer_gewaehlte() -> None:
+    data = example_model()
+    data["raeume"][0]["halte_melder"] = ["kennung1"]
+    data["raeume"][0]["melder_lagen"] = {
+        "kennung1": {
+            "x": 10,
+            "y": 20,
+            "winkel": 0,
+            "reichweite_cm": 400,
+            "oeffnung_grad": 360,
+        }
+    }
+    model = model_from_dict(data)
+    model.validate()
+    model.raeume[0].melder_lagen["andere"] = model.raeume[0].melder_lagen["kennung1"]
+    with pytest.raises(ValueError, match="unbekannten Halte-Melder"):
+        model.validate()

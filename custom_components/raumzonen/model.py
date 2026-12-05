@@ -485,6 +485,9 @@ def _check_halte_melder(raum: RaumConfig) -> None:
     if len(raum.halte_melder) > MAX_MELDER:
         raise ValueError(f"Raum {raum.id}: höchstens {MAX_MELDER} Halte-Melder")
     _unique(f"Halte-Melder in {raum.id}", raum.halte_melder)
+    for key in raum.melder_lagen:
+        if key not in raum.halte_melder:
+            raise ValueError(f"Raum {raum.id}: Lage für unbekannten Halte-Melder")
     if any(not isinstance(m, str) or not m or len(m) > 255 for m in raum.halte_melder):
         raise ValueError(f"Raum {raum.id}: Halte-Melder ungültig")
 

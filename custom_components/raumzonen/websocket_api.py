@@ -818,7 +818,7 @@ def kandidaten(hass: HomeAssistant, raeume: list[RaumConfig]) -> dict[str, Any]:
     areas = ar.async_get(hass)
     benutzt: dict[str, str] = {}
     for raum in raeume:
-        for key in raum.melder:
+        for key in (*raum.melder, *raum.halte_melder):
             benutzt[key] = raum.id
     geraete_benutzt = {r.sensor.device_id for r in raeume if not r.ist_melder}
     # Radarsensoren (FP400) erkennen: ihre Belegt-Anzeigen sind keine Melder.

@@ -311,6 +311,8 @@ export class RaumzonenPanel extends LitElement {
   @state() private nurBereich = true;
   @state() private nachlauf = 0;
   @state() private melderLagen: Record<string, MelderLage> = {};
+  /** Radar-Raum: zweite Sensoren, die den Radar stützen (Kennungen). */
+  @state() private halteMelder: string[] = [];
   /** Nächste gezeichnete Zone gehört zu diesem Melder (aus „+ Zone“). */
   private zoneFuerMelder = "";
   @state() private aufnahmeTage = 30;
@@ -400,13 +402,14 @@ export class RaumzonenPanel extends LitElement {
       this.aufnahme = raum.aufnahme ?? true;
       this.aufnahmeTage = raum.aufnahme_tage ?? 30;
       this.melder = [...(raum.melder ?? [])];
+      this.halteMelder = [...(raum.halte_melder ?? [])];
       this.melderLagen = structuredClone(raum.melder_lagen ?? {});
       this.nachlauf = raum.melder_nachlauf_s ?? 0;
       if (changed) {
         window.clearInterval(this.wizTimer);
         this.wizLaden();
       }
-      if (raum.art === "melder") {
+      if (raum.art === "melder" || this.kannAendern) {
         if (!this.kandidaten) void this.loadKandidaten();
       }
     }
@@ -610,7 +613,11 @@ export class RaumzonenPanel extends LitElement {
               melder_nachlauf_s: this.nachlauf,
               melder_lagen: Object.fromEntries(Object.entries(this.melderLagen).filter(([k]) => this.melder.includes(k))),
             }
-          : { sensor: this.sensor }),
+          : {
+              sensor: this.sensor,
+              halte_melder: this.halteMelder,
+              melder_lagen: Object.fromEntries(Object.entries(this.melderLagen).filter(([k]) => this.halteMelder.includes(k))),
+            }),
         umriss: this.umriss,
         oeffnungen: clampOpenings(this.umriss, this.oeffnungen),
         aufnahme: this.aufnahme,
@@ -1828,9 +1835,9 @@ export class RaumzonenPanel extends LitElement {
     }
 
     // Melder (nur Melder-Räume): Dreh-Griff, dann der Punkt selbst.
-    if (this.istMelder) {
+    if (this.lagenKeys().length) {
       for (const [key, l] of Object.entries(this.melderLagen)) {
-        if (!this.melder.includes(key)) continue;
+        if (!this.lagenKeys().includes(key)) continue;
         if (this.near(raw, this.melderGriff(l), HIT_PX + 2)) {
           this.remember();
           this.drag = { kind: "melder-rotate", key };
@@ -2650,6 +2657,11 @@ export class RaumzonenPanel extends LitElement {
     return svg`<g>${texte}${oeff}</g>`;
   }
 
+  /** Kennungen der Melder, die im Plan eine Lage haben: Melder-Raum = seine Melder, Radar-Raum = Halte-Melder. */
+  private lagenKeys(): string[] {
+    return this.istMelder ? this.melder : this.halteMelder;
+  }
+
   private melderPlatzieren(key: string): void {
     this.remember();
     const mitte: Point = this.umriss.length >= 3 ? formCenter({ art: "vieleck", punkte: this.umriss }) : [0, 0];
@@ -2724,7 +2736,7 @@ export class RaumzonenPanel extends LitElement {
 
   /** Melder im Plan: Punkt mit Sichtbereich, ziehen und am Griff drehen. */
   private renderMelderLagen(): TemplateResult | typeof nothing {
-    const eintraege = Object.entries(this.melderLagen).filter(([k]) => this.melder.includes(k));
+    const eintraege = Object.entries(this.melderLagen).filter(([k]) => this.lagenKeys().includes(k));
     if (!eintraege.length) return nothing;
     return svg`${eintraege.map(([key, l]) => {
       const [x, y] = this.toScreen([l.x, l.y]);
@@ -3094,7 +3106,7 @@ export class RaumzonenPanel extends LitElement {
             : svg`${this.renderPlanBilder()} ${this.renderRoom()} ${this.renderMasse()} ${this.renderHeat()} ${this.renderAuswWege()} ${this.renderCoverage()}
               ${this.zones.map((z, i) => this.renderZone(z, i))} ${this.renderLive()}
               ${this.zones.map((z) => this.renderZoneLabel(z))} ${this.renderSensor()}
-              ${this.renderHandles()} ${this.renderDraft()} ${this.renderWizMarken()}`}
+              ${this.renderMelderLagen()} ${this.renderHandles()} ${this.renderDraft()} ${this.renderWizMarken()}`}
       </svg>
       <div class="tools" role="toolbar" aria-label="Werkzeuge" @pointerdown=${(e: Event) => e.stopPropagation()}>
         ${this.kannAendern && this.page === "raum"
@@ -3589,8 +3601,65 @@ export class RaumzonenPanel extends LitElement {
             : nothing}
         </li>
       </ul>
-      ${this.renderDatenstrom()}
+      ${this.renderHalteMelder()} ${this.renderDatenstrom()}
       ${this.kannAendern ? html`${this.renderWizard()} ${this.renderRoomEdit()}` : nothing}`;
+  }
+
+  /** Radar-Raum: zweiter Sensor (z. B. Atemsensor), der den Radar stützt. */
+  private renderHalteMelder(): TemplateResult | typeof nothing {
+    if (this.istMelder) return nothing;
+    const k = this.kandidaten;
+    if (!this.kannAendern) {
+      if (!this.halteMelder.length) return nothing;
+      return html`<h3>Zweiter Sensor</h3>
+        <ul class="doors">
+          ${this.halteMelder.map((m) => html`<li class="door"><ha-icon icon="mdi:motion-sensor"></ha-icon><span>${this.melderName(m)}</span></li>`)}
+        </ul>`;
+    }
+    const bekannt = (k?.melder ?? []).filter((m) => !m.benutzt_von || m.benutzt_von === this.raumId || this.halteMelder.includes(m.id));
+    const fehlend = this.halteMelder
+      .filter((id) => !bekannt.some((m) => m.id === id || m.entity_id === id))
+      .map((id) => ({ id, entity_id: id, name: "Unbekannter Sensor", klasse: "", bereich_id: null, benutzt_von: this.raumId, geraet: null, typ: "nicht mehr in Home Assistant, bitte abwählen" }));
+    const auswahl = this.melderAuswahl([...bekannt, ...fehlend], this.raum?.bereich_id, this.halteMelder);
+    return html`<h3>Zweiter Sensor</h3>
+      <p class="hint small">
+        Ein zweiter Sensor im Raum (z. B. ein Atemsensor) stützt den Radar: Meldet er „da“, bleibt die Figur im Raum, auch wenn der Radar sie
+        verliert (nicht an Türen). Wo jemand steht, sagt weiter nur der Radar.
+      </p>
+      ${k
+        ? html`${this.renderNurBereich(this.raum?.bereich_id)}<ul class="melder-liste voll">
+            ${auswahl.map((m) => {
+              const an = this.halteMelder.includes(m.id) || this.halteMelder.includes(m.entity_id);
+              return html`<li>
+                <label class="check"
+                  ><input
+                    type="checkbox"
+                    .checked=${an}
+                    @change=${(e: Event) => {
+                      const on = (e.target as HTMLInputElement).checked;
+                      this.halteMelder = on ? [...this.halteMelder, m.id] : this.halteMelder.filter((x) => x !== m.id && x !== m.entity_id);
+                      if (!on) {
+                        const { [m.id]: _alt, ...rest } = this.melderLagen;
+                        this.melderLagen = rest;
+                      }
+                      this.dirty = true;
+                    }}
+                  /><span>${m.name}<small>${this.melderInfo(m)}</small></span></label
+                >
+                ${an
+                  ? html`<div class="actions melder-aktionen">
+                      ${this.melderLagen[m.id]
+                        ? nothing
+                        : html`<button class="text small" @click=${() => this.melderPlatzieren(m.id)}>
+                            <ha-icon icon="mdi:map-marker-plus-outline"></ha-icon>Im Plan platzieren
+                          </button>`}
+                      ${this.renderMelderErfassung(m.id)}
+                    </div>`
+                  : nothing}
+              </li>`;
+            })}
+          </ul>`
+        : html`<p class="hint">Lädt …</p>`}`;
   }
 
   /**

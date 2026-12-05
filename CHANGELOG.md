@@ -4,6 +4,16 @@ Alle wichtigen Änderungen an Raumzonen. Format nach
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.31.0] - 2026-12-05
+
+### Neu
+
+- **Zweiter Sensor im Panel:** Im Reiter „Raum“ eines Radar-Raums gibt es den
+  Abschnitt „Zweiter Sensor“. Dort wählt man einen Atem- oder Präsenzsensor
+  aus, setzt ihn im Plan an seinen Platz (ziehen, am Griff drehen, Reichweite
+  und Öffnung, auch rundum) und speichert. Der Sensor stützt den Radar wie in
+  0.30.0 (Halte-Melder). Die Lage ist nur Anzeige.
+
 ## [0.30.0] - 2026-12-05
 
 ### Neu
