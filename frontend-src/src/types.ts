@@ -163,6 +163,8 @@ export interface LiveFigur {
   tags: string[];
   /** Vom Besitzer gesetzt: „ich“ oder „hund“ (nur solange die Spur lebt). */
   markierung?: "ich" | "hund" | null;
+  /** Zugeordneter Bewohner (Profilbild), nur Anzeige. */
+  bewohner?: { name: string; bild: string | null; tier: boolean } | null;
   spur: Point[];
 }
 

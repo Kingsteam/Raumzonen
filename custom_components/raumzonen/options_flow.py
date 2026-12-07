@@ -23,6 +23,8 @@ from homeassistant.helpers.selector import (
     BooleanSelector,
     DeviceSelector,
     DeviceSelectorConfig,
+    EntitySelector,
+    EntitySelectorConfig,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
@@ -47,6 +49,7 @@ from .const import (
 from .core.room import ART_NORMAL, ZONE_ARTEN
 from .discovery import converter_zones, suggest_topic
 from .model import (
+    BewohnerConfig,
     RaumConfig,
     RaumzonenModel,
     RegelConfig,
@@ -145,6 +148,9 @@ class RaumzonenOptionsFlow(OptionsFlow):
             options += ["zonen_import", "raum_loeschen"]
         if self._zone_options():
             options[2:2] = ["zone_waehlen", "zone_loeschen"]
+        options.append("bild_zuordnen")
+        if self._model.bewohner:
+            options.append("bild_entfernen")
         return self.async_show_menu(step_id="init", menu_options=options)
 
     # -- Raum ----------------------------------------------------------------
@@ -416,6 +422,61 @@ class RaumzonenOptionsFlow(OptionsFlow):
                 {
                     vol.Required("zone"): SelectSelector(
                         SelectSelectorConfig(options=self._zone_options())
+                    )
+                }
+            ),
+        )
+
+    # -- Profilbilder ----------------------------------------------------------
+
+    async def async_step_bild_zuordnen(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Person und der Sensor, der ihren Raum meldet."""
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            model = copy.deepcopy(self._model)
+            model.bewohner = [
+                b for b in model.bewohner if b.person != user_input["person"]
+            ]
+            model.bewohner.append(BewohnerConfig(**user_input))
+            try:
+                return await self._async_save(model)
+            except ValueError:
+                errors["base"] = "bild_ungueltig"
+        schema = vol.Schema(
+            {
+                vol.Required("person"): EntitySelector(
+                    EntitySelectorConfig(domain="person")
+                ),
+                vol.Required("raum_sensor"): EntitySelector(
+                    EntitySelectorConfig(domain="sensor")
+                ),
+                vol.Required("tier", default=False): BooleanSelector(),
+            }
+        )
+        return self.async_show_form(
+            step_id="bild_zuordnen", data_schema=schema, errors=errors
+        )
+
+    async def async_step_bild_entfernen(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Zuordnung einer Person entfernen."""
+        if user_input is not None:
+            model = copy.deepcopy(self._model)
+            model.bewohner = [
+                b for b in model.bewohner if b.person != user_input["person"]
+            ]
+            return await self._async_save(model)
+        return self.async_show_form(
+            step_id="bild_entfernen",
+            data_schema=vol.Schema(
+                {
+                    vol.Required("person"): SelectSelector(
+                        SelectSelectorConfig(
+                            options=[b.person for b in self._model.bewohner]
+                        )
                     )
                 }
             ),

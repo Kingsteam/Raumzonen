@@ -19,7 +19,9 @@
           "zonen_import": "Take over zones from the converter",
           "zone_waehlen": "Adjust zone",
           "zone_loeschen": "Delete zone",
-          "raum_loeschen": "Delete room"
+          "raum_loeschen": "Delete room",
+          "bild_zuordnen": "Profile pictures: assign person",
+          "bild_entfernen": "Profile pictures: remove person"
         }
       },
       "raum_neu": {
@@ -101,13 +103,29 @@
         "data": {
           "zone": "Zone"
         }
+      },
+      "bild_zuordnen": {
+        "title": "Profile picture",
+        "description": "The panel shows the person's picture instead of a dot, only while the room sensor is sure and exactly one figure is in the room. Display only.",
+        "data": {
+          "person": "Person",
+          "raum_sensor": "Sensor reporting the person's room",
+          "tier": "Is a pet"
+        }
+      },
+      "bild_entfernen": {
+        "title": "Remove profile picture",
+        "data": {
+          "person": "Person"
+        }
       }
     },
     "error": {
       "name_fehlt": "Please enter a name.",
       "geraet_fehlt": "Device not found.",
       "thema_ungueltig": "Topic must not be empty, end with / or contain + or #.",
-      "ungueltig": "These values are not allowed."
+      "ungueltig": "These values are not allowed.",
+      "bild_ungueltig": "Invalid choice (at most 8 residents)."
     },
     "abort": {
       "keine_konverter_zonen": "No software zones found at this device. Draw at least one in the converter first."

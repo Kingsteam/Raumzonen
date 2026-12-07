@@ -26,6 +26,7 @@ from .const import (
     FUEHRT_ZU_AUSSEN,
     MAX_AUFNAHME_TAGE,
     MAX_BELEGT_NACH_S,
+    MAX_BEWOHNER,
     MAX_ECKEN,
     MAX_FREI_NACH_S,
     MAX_KOORDINATE_CM,
@@ -254,11 +255,21 @@ class PlanConfig:
 
 
 @dataclass(slots=True)
+class BewohnerConfig:
+    """Bewohner für Profilbilder: Person und Sensor, der seinen Raum meldet."""
+
+    person: str
+    raum_sensor: str
+    tier: bool = False
+
+
+@dataclass(slots=True)
 class RaumzonenModel:
     """Alles, was gespeichert wird."""
 
     raeume: list[RaumConfig] = field(default_factory=list)
     plaene: list[PlanConfig] = field(default_factory=list)
+    bewohner: list[BewohnerConfig] = field(default_factory=list)
 
     def raum(self, raum_id: str) -> RaumConfig:
         """Raum nach ID (``KeyError``, wenn es ihn nicht gibt)."""
@@ -293,6 +304,14 @@ class RaumzonenModel:
 
     def validate(self) -> None:
         """Prüft das ganze Modell; wirft ``ValueError`` mit Klartext."""
+        _unique("Bewohner", [b.person for b in self.bewohner])
+        if len(self.bewohner) > MAX_BEWOHNER:
+            raise ValueError(f"höchstens {MAX_BEWOHNER} Bewohner")
+        for b in self.bewohner:
+            if not b.person.startswith("person."):
+                raise ValueError(f"Bewohner {b.person!r}: keine Person")
+            if not b.raum_sensor.startswith("sensor."):
+                raise ValueError(f"Bewohner {b.person}: Raum-Sensor fehlt")
         _unique("Grundriss", [p.id for p in self.plaene])
         if len(self.plaene) > MAX_PLAENE:
             raise ValueError(f"höchstens {MAX_PLAENE} Grundrisse")

@@ -16,6 +16,7 @@
  * (`rooms/get`, `live/subscribe`, `plan/bild/get`). Die Karte ändert nichts.
  */
 
+import { istTier, profilbild } from "./figur";
 import { LitElement, css, html, nothing, svg, type TemplateResult } from "lit";
 import { formCenter, formPoints, toHouse } from "./geometry";
 import { lageVon, planZuHaus, rahmen, raumStand, stockwerkeVon, umrissVon } from "./karte-geo";
@@ -222,8 +223,9 @@ export class RaumzonenKarte extends LitElement {
             .filter((f) => !f.tags.includes("wiederhergestellt") && !f.tags.includes("stoerung"))
             .map((f) => {
               const [x, y] = s(toHouse([f.x, f.y], lage));
-              const tier = f.tags.includes("hund") || f.art === "pet";
-              return svg`<circle class="figur ${f.gehalten ? "gehalten" : ""}" cx=${x} cy=${y} r=${Math.max(14, 6 / skala)} style=${`fill:var(--rz-${tier ? "tier" : "person"})`} />`;
+              const tier = istTier(f);
+              const r = Math.max(14, 6 / skala);
+              return profilbild(f, x, y, r, `var(--rz-${tier ? "tier" : "person"})`) ?? svg`<circle class="figur ${f.gehalten ? "gehalten" : ""}" cx=${x} cy=${y} r=${Math.max(14, 6 / skala)} style=${`fill:var(--rz-${tier ? "tier" : "person"})`} />`;
             })
         : [];
     const [mx, my] = s(umriss.reduce((a, q) => [a[0] + q[0] / umriss.length, a[1] + q[1] / umriss.length], [0, 0] as Point));

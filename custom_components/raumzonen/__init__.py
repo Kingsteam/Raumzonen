@@ -112,6 +112,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: RaumzonenConfigEntry) ->
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     for controller in data.controllers.values():
         await controller.async_start()
+        controller.async_start_bewohner(store.model.bewohner)
     async_get_api(hass).attach(store.model.raeume, data.controllers)
     _wege_einrichten(hass, store.model)
     await async_register_panel(hass)

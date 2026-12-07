@@ -19,7 +19,9 @@
           "zonen_import": "Zonen aus dem Konverter übernehmen",
           "zone_waehlen": "Zone einstellen",
           "zone_loeschen": "Zone löschen",
-          "raum_loeschen": "Raum löschen"
+          "raum_loeschen": "Raum löschen",
+          "bild_zuordnen": "Profilbilder: Person zuordnen",
+          "bild_entfernen": "Profilbilder: Person entfernen"
         }
       },
       "raum_neu": {
@@ -101,13 +103,29 @@
         "data": {
           "zone": "Zone"
         }
+      },
+      "bild_zuordnen": {
+        "title": "Profilbild",
+        "description": "Das Panel zeigt das Bild der Person statt eines Punkts, nur wenn der Raum-Sensor sicher ist und genau eine Figur im Raum ist. Nur Anzeige.",
+        "data": {
+          "person": "Person",
+          "raum_sensor": "Sensor, der den Raum der Person meldet",
+          "tier": "Ist ein Haustier"
+        }
+      },
+      "bild_entfernen": {
+        "title": "Profilbild entfernen",
+        "data": {
+          "person": "Person"
+        }
       }
     },
     "error": {
       "name_fehlt": "Bitte einen Namen eingeben.",
       "geraet_fehlt": "Gerät nicht gefunden.",
       "thema_ungueltig": "Das Thema darf nicht leer sein, nicht auf / enden und kein + oder # enthalten.",
-      "ungueltig": "Diese Werte sind nicht erlaubt."
+      "ungueltig": "Diese Werte sind nicht erlaubt.",
+      "bild_ungueltig": "Ungültige Auswahl (höchstens 8 Bewohner)."
     },
     "abort": {
       "keine_konverter_zonen": "An diesem Gerät gibt es keine Software-Zonen. Bitte zuerst mindestens eine im Konverter zeichnen."

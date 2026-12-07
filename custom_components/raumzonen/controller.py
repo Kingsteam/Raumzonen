@@ -42,6 +42,7 @@ from homeassistant.util import dt as dt_util
 
 from .aufnahme import Aufnahme
 from .const import (
+    BEWOHNER_MIN_SICHERHEIT,
     DOMAIN,
     EVENT_TUER,
     EVENT_ZONE,
@@ -61,14 +62,17 @@ from .core.heat import HeatMap
 from .core.room import (
     ART_AUSGANG,
     BETRETEN,
+    TAG_HUND,
+    TAG_STOERUNG,
     TAG_WIEDERHERGESTELLT,
     VERLASSEN,
     Room,
     ZoneEvent,
 )
 from .core.tracks import HELD, Target
+from .core.zuordnung import Anwesend, Zuordnung
 from .discovery import find_fp400_entities
-from .model import RaumConfig
+from .model import BewohnerConfig, RaumConfig
 
 
 class RoomController:
@@ -83,6 +87,11 @@ class RoomController:
         self.frames = 0
         self.last_frame_at: datetime | None = None
         self.problem: str | None = None
+        # Profilbilder (nur Anzeige): wer sich zuordnen lässt und welche Spur
+        # gerade zu wem gehört.
+        self.bewohner: list[BewohnerConfig] = []
+        self._zuordnung = Zuordnung((raum.id, raum.name))
+        self.wer: dict[int, str] = {}
         self._last_stamp: str | None = None
         self._listeners: list[Callable[[], None]] = []
         # Kommen und Gehen (für die Ereignis-Entität und das Panel).
@@ -503,7 +512,60 @@ class RoomController:
 
         return _remove
 
+    def _anwesend(self, b: BewohnerConfig) -> Anwesend:
+        state = self.hass.states.get(b.raum_sensor)
+        raum = None
+        if state and state.state not in (STATE_UNAVAILABLE, STATE_UNKNOWN):
+            sicher = state.attributes.get("sicherheit", 100)
+            if isinstance(sicher, int | float) and sicher >= BEWOHNER_MIN_SICHERHEIT:
+                raum = state.state
+        return Anwesend(b.person, b.tier, raum)
+
+    def _zuordnen(self) -> None:
+        if not self.bewohner:
+            return
+        figuren = {
+            t.track_id: t.markierung == "hund" or TAG_HUND in t.tags or t.type == "pet"
+            for t in self.room.tracker.tracks.values()
+            if not t.tags & {TAG_WIEDERHERGESTELLT, TAG_STOERUNG}
+        }
+        self.wer = self._zuordnung.update(
+            figuren, [self._anwesend(b) for b in self.bewohner]
+        )
+
+    def _wer_daten(self, track_id: int) -> dict[str, Any] | None:
+        """Name und Bild für das Panel (``None``: niemand zugeordnet)."""
+        person = self.wer.get(track_id)
+        config = next((b for b in self.bewohner if b.person == person), None)
+        state = self.hass.states.get(person) if person else None
+        if config is None or state is None:
+            return None
+        return {
+            "name": state.name,
+            "bild": state.attributes.get("entity_picture"),
+            "tier": config.tier,
+        }
+
+    @callback
+    def async_start_bewohner(self, bewohner: list[BewohnerConfig]) -> None:
+        """Profilbilder: Änderungen der Raum-Sensoren sofort ins Panel."""
+        if not bewohner or self.raum.ist_melder:
+            return
+        self.bewohner = bewohner
+
+        @callback
+        def _geaendert(_event: Event[EventStateChangedData]) -> None:
+            self._notify()
+
+        self._unsubs.append(
+            async_track_state_change_event(
+                self.hass, [b.raum_sensor for b in bewohner], _geaendert
+            )
+        )
+        self._zuordnen()
+
     def _notify(self) -> None:
+        self._zuordnen()
         for listener in list(self._listeners):
             listener()
 
@@ -523,6 +585,7 @@ class RoomController:
                     "art": track.type,
                     "tags": sorted(track.tags),
                     "markierung": track.markierung,
+                    "bewohner": self._wer_daten(track.track_id),
                     "spur": [
                         [round(x, 1), round(y, 1)]
                         for t, x, y in track.history

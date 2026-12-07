@@ -15,6 +15,7 @@
 // Gespeichert wird über `raumzonen/room/save`; Python prüft alles noch
 // einmal. Das Panel schaltet nichts im Haus.
 
+import { istTier, profilbild } from "./figur";
 import { LitElement, html, nothing, svg, type PropertyValues, type TemplateResult } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { History, ROLLEN, alsVieleck, applyRolle, clampOpenings, dragRectCorner, edgeMidpoints, fuehrtZuText, openingFromDrag, openingPoints, alongEdge, rotateForm, shiftOpenings, insertVertex, newZone, paintCell, rectFromDrag, regelSatz, removeVertex, rolleInfo, rolleOf, setVertex, zoneFromConverter, zonesProblem, type Rolle, kommenGehen, kommenGehenText } from "./editor";
@@ -2872,7 +2873,7 @@ export class RaumzonenPanel extends LitElement {
     }
     for (const f of live.figuren) {
       if (f.tags.includes("wiederhergestellt") || f.tags.includes("stoerung")) continue;
-      const tier = f.markierung === "hund" || f.tags.includes("hund") || f.art === "pet";
+      const tier = istTier(f);
       const color = tier ? "var(--rz-tier)" : "var(--rz-person)";
       if (this.layers.spuren && f.spur.length > 1) {
         parts.push(svg`<polyline class="trail" points=${this.screenPoints(f.spur)} stroke=${color} />`);
@@ -2880,10 +2881,10 @@ export class RaumzonenPanel extends LitElement {
       if (!this.layers.figuren) continue;
       const [x, y] = this.toScreen([f.x, f.y]);
       const r = Math.max(7, this.px(14));
-      parts.push(svg`<circle class="figure ${f.gehalten ? "held" : ""}" cx=${x} cy=${y} r=${r} fill=${color} stroke=${f.gehalten ? color : "var(--card)"} />`);
+      parts.push(profilbild(f, x, y, r, color) ?? svg`<circle class="figure ${f.gehalten ? "held" : ""}" cx=${x} cy=${y} r=${r} fill=${color} stroke=${f.gehalten ? color : "var(--card)"} />`);
       // Im Assistenten: Nummer in der Figur, wie in der Liste darunter.
       if (this.wiz) parts.push(svg`<text class="figure-nr" x=${x} y=${y + 4}>${f.id}</text>`);
-      const name = f.markierung === "ich" ? "Ich" : f.markierung === "hund" ? "Hund" : tier ? "Hund?" : f.gehalten ? "gehalten" : "";
+      const name = f.bewohner ? f.bewohner.name : f.markierung === "ich" ? "Ich" : f.markierung === "hund" ? "Hund" : tier ? "Hund?" : f.gehalten ? "gehalten" : "";
       if (name) {
         parts.push(svg`<text class="label sub" x=${x} y=${y - r - 5}>${name}${f.markierung !== "ich" && f.gehalten && tier ? " (gehalten)" : ""}</text>`);
       }
@@ -3002,11 +3003,11 @@ export class RaumzonenPanel extends LitElement {
       if (raum.art === "melder") continue; // Melder kennen keine Position
       for (const f of live?.figuren ?? []) {
         if (f.tags.includes("wiederhergestellt") || f.tags.includes("stoerung")) continue;
-        const tier = f.tags.includes("hund") || f.art === "pet";
+        const tier = istTier(f);
         const color = tier ? "var(--rz-tier)" : "var(--rz-person)";
         const [x, y] = this.toScreen(toHouse([f.x, f.y], lage));
         const rr = Math.max(6, this.px(14));
-        figures.push(svg`<circle class="figure ${f.gehalten ? "held" : ""}" cx=${x} cy=${y} r=${rr} fill=${color} stroke=${f.gehalten ? color : "var(--card)"} />`);
+        figures.push(profilbild(f, x, y, rr, color) ?? svg`<circle class="figure ${f.gehalten ? "held" : ""}" cx=${x} cy=${y} r=${rr} fill=${color} stroke=${f.gehalten ? color : "var(--card)"} />`);
       }
     }
     const mess = this.planMessen?.punkte ?? [];

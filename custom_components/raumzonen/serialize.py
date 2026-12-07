@@ -10,6 +10,7 @@ from typing import Any
 
 from .const import DEFAULT_AUFNAHME_TAGE
 from .model import (
+    BewohnerConfig,
     MelderLage,
     OeffnungConfig,
     PlanConfig,
@@ -275,6 +276,14 @@ def model_from_dict(data: dict[str, Any]) -> RaumzonenModel:
     model = RaumzonenModel(
         raeume=[raum_from_dict(r) for r in data.get("raeume", [])],
         plaene=[plan_from_dict(p) for p in data.get("plaene", [])],
+        bewohner=[
+            BewohnerConfig(
+                person=str(b["person"]),
+                raum_sensor=str(b["raum_sensor"]),
+                tier=bool(b.get("tier", False)),
+            )
+            for b in data.get("bewohner", [])
+        ],
     )
     model.validate()
     return model
@@ -285,4 +294,8 @@ def model_to_dict(model: RaumzonenModel) -> dict[str, Any]:
     return {
         "raeume": [raum_to_dict(r) for r in model.raeume],
         "plaene": [plan_to_dict(p) for p in model.plaene],
+        "bewohner": [
+            {"person": b.person, "raum_sensor": b.raum_sensor, "tier": b.tier}
+            for b in model.bewohner
+        ],
     }

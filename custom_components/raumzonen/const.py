@@ -96,3 +96,8 @@ MAX_ZONEN_JE_RAUM: Final = 32
 MAX_ECKEN: Final = 64
 MIN_ZELLE_CM: Final = 5.0
 MAX_ZELLE_CM: Final = 200.0
+
+# Profilbilder im Panel: ab dieser Sicherheit (%) gilt die Angabe eines
+# Raum-Sensors, und so viele Bewohner lassen sich zuordnen.
+BEWOHNER_MIN_SICHERHEIT = 90
+MAX_BEWOHNER = 8

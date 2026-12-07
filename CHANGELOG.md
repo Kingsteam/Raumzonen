@@ -4,6 +4,16 @@ Alle wichtigen Änderungen an Raumzonen. Format nach
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.32.0] - 2026-12-07
+
+### Neu
+- Profilbilder statt Punkte im Panel und in der Dashboard-Karte. Einrichtung
+  unter den Optionen der Integration („Profilbilder: Person zuordnen“): Person
+  und ein Sensor, der ihren Raum meldet. Neu zugeordnet wird nur, wenn der
+  Sensor sicher ist (ab 90 %) und genau eine Figur im Raum ist; die Zuordnung
+  bleibt dann an der Figur, auch wenn eine zweite dazukommt. Nur Anzeige:
+  Zonen, Zählung und Entitäten ändern sich nicht.
+
 ## [0.31.0] - 2026-12-05
 
 ### Neu

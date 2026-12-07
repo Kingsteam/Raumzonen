@@ -10,6 +10,7 @@ import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.raumzonen.const import DOMAIN, NAME, STORAGE_KEY
+from custom_components.raumzonen.core.tracks import Target
 
 from .test_entity_source import sim_device
 
@@ -159,3 +160,39 @@ async def test_invalid_topic_and_no_zones(
     )
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "keine_konverter_zonen"
+
+
+async def test_profile_picture_assignment(
+    hass: HomeAssistant, entry: MockConfigEntry
+) -> None:
+    await _add_room(hass, entry, sim_device(hass))
+    hass.states.async_set(
+        "person.a", "home", {"friendly_name": "A", "entity_picture": "/a.png"}
+    )
+    hass.states.async_set("sensor.a_raum", "schlafzimmer", {"sicherheit": 95})
+    result = await _menu(hass, entry, "bild_zuordnen")
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"],
+        {"person": "person.a", "raum_sensor": "sensor.a_raum", "tier": False},
+    )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    await hass.async_block_till_done()
+
+    controller = entry.runtime_data.controllers["schlafzimmer"]
+    controller._frame([Target(1, 0, 150)])
+    assert controller.live()["figuren"][0]["bewohner"] == {
+        "name": "A",
+        "bild": "/a.png",
+        "tier": False,
+    }
+    # Sensor sicher woanders: wieder ein Punkt.
+    hass.states.async_set("sensor.a_raum", "bad", {"sicherheit": 95})
+    await hass.async_block_till_done()
+    assert controller.live()["figuren"][0]["bewohner"] is None
+
+    result = await _menu(hass, entry, "bild_entfernen")
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"], {"person": "person.a"}
+    )
+    await hass.async_block_till_done()
+    assert entry.runtime_data.store.model.bewohner == []
