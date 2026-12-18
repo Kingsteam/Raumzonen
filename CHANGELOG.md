@@ -4,6 +4,16 @@ Alle wichtigen Änderungen an Raumzonen. Format nach
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.33.0] - 2026-12-18
+
+### Behoben
+- Halte-Melder: Verschiebt der Radar einen Sitzenden hinter die Wand in eine
+  Störzone, zählt die Figur weiter, solange der Halte-Melder „da“ meldet. Sie
+  bleibt in den Zonen, in denen sie zuletzt war (zum Beispiel am Schreibtisch).
+  Das gilt nur für Spuren, die vorher außerhalb jeder Störzone als Person
+  gesehen wurden; ein Geisterpunkt, der erst in der Störzone entsteht, zählt
+  weiter nicht. Meldet der Halte-Melder „weg“, gilt wieder allein der Radar.
+
 ## [0.32.0] - 2026-12-07
 
 ### Neu

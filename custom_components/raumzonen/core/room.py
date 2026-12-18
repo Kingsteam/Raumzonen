@@ -222,6 +222,11 @@ class Room:
         # Ein Halte-Melder (zweiter Sensor im Raum) meldet „da“: gehaltene
         # Figuren bleiben, außer an Türen (``set_halten_extern``).
         self.halten_extern = False
+        # Spuren, die als Person außerhalb jeder Störzone gesehen wurden. Nur sie
+        # dürfen bei „da“ des Halte-Melders in einer Störzone weiterzählen (ein
+        # Sitzender, den der Radar nach hinten verschiebt), ein Geisterpunkt, der
+        # erst in der Störzone entsteht, nicht.
+        self._echt: set[int] = set()
 
     # -- Hilfen für den Tracker -------------------------------------------
 
@@ -252,19 +257,36 @@ class Room:
             return math.inf
         return self.tracker.settings.hold_s
 
-    def set_halten_extern(self, an: bool, now: float) -> None:
+    def _in_stoerzone(self, track: Track) -> bool:
+        return any(
+            z.shape.contains(track.x, track.y)
+            for z in self.zones.values()
+            if z.art == ART_STOERQUELLE
+        )
+
+    def _stoerzone_gehalten(self, track: Track) -> bool:
+        """Echte Spur in einer Störzone, solange der Halte-Melder „da“ meldet."""
+        return (
+            self.halten_extern
+            and track.track_id in self._echt
+            and self._in_stoerzone(track)
+        )
+
+    def set_halten_extern(self, an: bool, now: float) -> list[ZoneEvent]:
         """Halte-Melder „da“ (``True``) oder „nicht da“ (``False``).
 
         Beim Ausschalten beginnt die normale Haltezeit für alle gehaltenen
-        Spuren neu (der Melder war ja bis eben „da“).
+        Spuren neu (der Melder war ja bis eben „da“). Spuren in einer Störzone
+        zählen nur, solange er „da“ meldet; die Zonen werden gleich neu bewertet.
         """
         if an == self.halten_extern:
-            return
+            return []
         self.halten_extern = an
         if not an:
             for track in self.tracker.tracks.values():
                 if track.state == HELD:
                     track.held_since = now
+        return self._evaluate(now)
 
     # -- Ablauf -------------------------------------------------------------
 
@@ -440,10 +462,11 @@ class Room:
         if track.type == "person" and track.visible:
             track.person_s += dt
         sicher_person = track.person_s >= self.settings.person_bleibt_s
-        if (track.type in NOT_PERSON and not sicher_person) or any(
-            z.shape.contains(track.x, track.y)
-            for z in self.zones.values()
-            if z.art == ART_STOERQUELLE
+        in_stoerzone = self._in_stoerzone(track)
+        if track.type not in NOT_PERSON and track.visible and not in_stoerzone:
+            self._echt.add(track.track_id)
+        if (track.type in NOT_PERSON and not sicher_person) or (
+            in_stoerzone and not self._stoerzone_gehalten(track)
         ):
             track.tags.add(TAG_STOERUNG)
         else:
@@ -475,6 +498,10 @@ class Room:
         key = (zone.id, track.track_id)
         before = self._inside.get(key, False)
         if track.state == HELD:
+            return before
+        # Der Radar verschiebt Sitzende manchmal in eine Störzone (hinter die
+        # Wand); der Halte-Melder sagt „da“: die Figur bleibt, wo sie war.
+        if zone.art != ART_STOERQUELLE and self._stoerzone_gehalten(track):
             return before
         # Türen: immer die rohe Position (keine Verzögerung durch den Filter).
         if zone.art == ART_AUSGANG:
@@ -526,6 +553,7 @@ class Room:
                     )
         self.tracker.ended = []
         self._bekannt &= live
+        self._echt &= live
         for key in [k for k in self._inside if k[1] not in live]:
             del self._inside[key]
         for track_id in [k for k in self._left_sleeper if k not in live]:

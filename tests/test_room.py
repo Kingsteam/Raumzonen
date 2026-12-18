@@ -409,3 +409,83 @@ def test_halte_melder_haelt_nicht_an_der_tuer() -> None:
     run(r, [(1.0, [Target(1, 40, 30)]), (3.0, [])])
     r.advance(10.0)
     assert not r.tracker.tracks
+
+
+def _studio_raum() -> Room:
+    """Wie im Studio: Schreibtisch, Störzone hinter der Wand-Nähe, ganzer Raum."""
+    return Room(
+        [
+            Zone(
+                "tisch",
+                "Tisch",
+                Polygon(((50, 130), (290, 130), (290, 260), (50, 260))),
+                rule=ZoneRule(belegt_nach_s=0, frei_nach_s=2),
+            ),
+            Zone(
+                "stoer",
+                "Zone",
+                Polygon(((45, 265), (285, 265), (285, 335), (45, 335))),
+                art=ART_STOERQUELLE,
+                rule=ZoneRule(belegt_nach_s=0, frei_nach_s=2),
+            ),
+            Zone(
+                "anwesenheit",
+                "Anwesenheit",
+                Polygon(((35, -200), (295, -200), (295, 295), (35, 295))),
+                rule=ZoneRule(belegt_nach_s=0, frei_nach_s=5, rand_cm=20),
+            ),
+        ]
+    )
+
+
+def _setzen(r: Room) -> float:
+    """Hinein, zum Schreibtisch, dann rutscht die Figur in die Störzone."""
+    weg = [(150, 100), (150, 150), (150, 200), (143, 231), (128, 277), (140, 311)]
+    frames: list[tuple[float, list[Target] | None]] = [
+        (i * 0.3, [Target(1, x, y)]) for i, (x, y) in enumerate(weg)
+    ]
+    ende = frames[-1][0]
+    frames += [(ende + 0.3 * k, [Target(1, 143, 320 + k % 2)]) for k in range(1, 6)]
+    run(r, frames)
+    return ende + 1.5
+
+
+def test_stoerzone_zaehlt_nicht_ohne_halte_melder() -> None:
+    r = _studio_raum()
+    t = _setzen(r)
+    run(r, [(t + 20.0, [])])
+    assert r.figure_count == 0
+    assert not r.states["anwesenheit"].occupied
+
+
+def test_stoerzone_zaehlt_mit_halte_melder() -> None:
+    """Der Radar schiebt den Sitzenden hinter die Wand: der Melder hält ihn im Raum."""
+    r = _studio_raum()
+    r.set_halten_extern(True, 0.0)
+    t = _setzen(r)
+    run(r, [(t + 20.0, [Target(1, 143, 321)]), (t + 40.0, [Target(1, 143, 321)])])
+    assert r.figure_count == 1
+    assert r.states["tisch"].occupied
+    assert r.states["anwesenheit"].occupied
+
+
+def test_stoerzone_endet_wenn_halte_melder_aus() -> None:
+    r = _studio_raum()
+    r.set_halten_extern(True, 0.0)
+    t = _setzen(r)
+    run(r, [(t + 10.0, [Target(1, 143, 321)])])
+    assert r.states["anwesenheit"].occupied
+    r.set_halten_extern(False, t + 11.0)
+    run(r, [(t + 12.0, [Target(1, 143, 321)]), (t + 30.0, [Target(1, 143, 321)])])
+    assert r.figure_count == 0
+    assert not r.states["anwesenheit"].occupied
+    assert not r.states["tisch"].occupied
+
+
+def test_geisterpunkt_in_stoerzone_zaehlt_auch_mit_halte_melder_nicht() -> None:
+    """Nur wer vorher draußen als Person gesehen wurde, zählt in der Störzone."""
+    r = _studio_raum()
+    r.set_halten_extern(True, 0.0)
+    run(r, [(0.3 * i, [Target(7, 110, 333)]) for i in range(1, 30)])
+    assert r.figure_count == 0
+    assert not r.states["anwesenheit"].occupied

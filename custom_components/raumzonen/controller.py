@@ -241,7 +241,7 @@ class RoomController:
             return
         t = dt_util.utcnow().timestamp()
         events = self.room.advance(t)
-        self.room.set_halten_extern(an, t)
+        events += self.room.set_halten_extern(an, t)
         self._handle(events)
 
     def melder_entities(self) -> list[str]:
