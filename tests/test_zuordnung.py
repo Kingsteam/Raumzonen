@@ -59,3 +59,18 @@ def test_resident_only_once() -> None:
     z = Zuordnung(["wohnen"])
     z.update({1: False}, [_mensch("wohnen")])
     assert z.update({2: False}, [_mensch("wohnen")]) == {2: "a"}
+
+
+def test_last_figure_gets_last_resident_by_elimination() -> None:
+    z = Zuordnung(["wohnen"])
+    assert z.update({1: False}, [_mensch("wohnen"), _tier(None)]) == {1: "a"}
+    # Der Hund kommt dazu, der Radar hält ihn für einen Menschen.
+    out = z.update({1: False, 2: False}, [_mensch("wohnen"), _tier("wohnen")])
+    assert out == {1: "a", 2: "t"}
+
+
+def test_elimination_needs_exactly_one_left() -> None:
+    z = Zuordnung(["wohnen"])
+    z.update({1: False}, [_mensch("wohnen")])
+    out = z.update({1: False, 2: False, 3: False}, [_mensch("wohnen"), _tier("wohnen")])
+    assert out == {1: "a"}

@@ -4,6 +4,14 @@ Alle wichtigen Änderungen an Raumzonen. Format nach
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.34.0] - 2026-12-20
+
+### Behoben
+- Profilbilder: Ist eine Figur schon zugeordnet und bleibt im Raum genau eine
+  Figur und genau ein Bewohner übrig, bekommt sie dessen Bild, auch wenn der
+  Radar sie als Mensch statt als Tier einstuft (zum Beispiel ein Hund neben
+  seinem Menschen). Nur Anzeige, die Zählung bleibt gleich.
+
 ## [0.33.0] - 2026-12-18
 
 ### Behoben

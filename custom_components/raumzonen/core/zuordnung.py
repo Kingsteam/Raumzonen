@@ -8,6 +8,9 @@ Regeln:
 
 * **Neu zugeordnet wird nur, wenn genau eine Figur im Raum ist** und genau
   ein Bewohner passender Art (Mensch oder Tier) sicher in diesem Raum ist.
+* Sind alle anderen Figuren schon zugeordnet und bleibt genau eine Figur
+  übrig, bekommt sie den einzigen übrigen Bewohner im Raum, auch wenn die
+  Art nicht passt (der Radar hält einen Hund oft für einen Menschen).
 * Eine Zuordnung **bleibt an der Spur**, auch wenn eine zweite Figur
   dazukommt oder der Sensor die Art kurz anders meldet. So flackern die
   Bilder nicht.
@@ -58,6 +61,15 @@ class Zuordnung:
             passend = [b for b in hier if b.tier == tier]
             if len(passend) == 1:
                 self._je_spur[spur] = passend[0].key
+        elif self._je_spur:
+            # Ausschlussverfahren: Alle anderen sind schon zugeordnet, es
+            # bleiben genau eine Figur und genau ein Bewohner übrig. Die Art
+            # zählt dann nicht (ein Hund, den der Sensor als Mensch sieht).
+            vergeben = set(self._je_spur.values())
+            frei_spur = [s for s in figuren if s not in self._je_spur]
+            frei_bew = [b for b in hier if b.key not in vergeben]
+            if len(frei_spur) == 1 and len(frei_bew) == 1:
+                self._je_spur[frei_spur[0]] = frei_bew[0].key
         return dict(self._je_spur)
 
     def _hier(self, raum: str | None) -> bool:
