@@ -80,6 +80,9 @@ ECHO_WINDOW_S = 10.0
 # der Sensor die Ziele vertauscht. Der Schläfer bleibt dann im Bett.
 TAUSCH_S = 1.5
 TAUSCH_CM = 250.0
+# Zwei Personen-Spuren näher als das sind eine Person, die der Radar teilt
+# (sitzend am WC: 13 cm Abstand). Die jüngere zählt nicht.
+DOPPEL_CM = 25.0
 # So lange hält Raumzonen den Schläfer nach einem Tausch höchstens, wenn ihn
 # der Sensor nicht wiederfindet; geht das andere Ziel zur Tür, sofort frei.
 TAUSCH_HALTE_S = 60.0
@@ -227,6 +230,7 @@ class Room:
         # Sitzender, den der Radar nach hinten verschiebt), ein Geisterpunkt, der
         # erst in der Störzone entsteht, nicht.
         self._echt: set[int] = set()
+        self._doppel: set[int] = set()
 
     # -- Hilfen für den Tracker -------------------------------------------
 
@@ -458,6 +462,27 @@ class Room:
         del self._suppressed[target.id]
         return False
 
+    @staticmethod
+    def _doppelspuren(tracks: list[Track]) -> set[int]:
+        """Jüngere von zwei sichtbaren Personen-Spuren dicht nebeneinander."""
+        alle = sorted(
+            (
+                t
+                for t in tracks
+                if t.visible and t.state != HELD and t.type not in NOT_PERSON
+            ),
+            key=lambda t: (t.first_seen, t.track_id),
+        )
+        doppel: set[int] = set()
+        for i, jung in enumerate(alle):
+            for alt in alle[:i]:
+                if alt.track_id not in doppel and (
+                    math.hypot(alt.x - jung.x, alt.y - jung.y) < DOPPEL_CM
+                ):
+                    doppel.add(jung.track_id)
+                    break
+        return doppel
+
     def _update_tags(self, track: Track, dt: float, now: float) -> None:
         if track.type == "person" and track.visible:
             track.person_s += dt
@@ -465,8 +490,10 @@ class Room:
         in_stoerzone = self._in_stoerzone(track)
         if track.type not in NOT_PERSON and track.visible and not in_stoerzone:
             self._echt.add(track.track_id)
-        if (track.type in NOT_PERSON and not sicher_person) or (
-            in_stoerzone and not self._stoerzone_gehalten(track)
+        if (
+            (track.type in NOT_PERSON and not sicher_person)
+            or (in_stoerzone and not self._stoerzone_gehalten(track))
+            or track.track_id in self._doppel
         ):
             track.tags.add(TAG_STOERUNG)
         else:
@@ -558,6 +585,9 @@ class Room:
             del self._inside[key]
         for track_id in [k for k in self._left_sleeper if k not in live]:
             del self._left_sleeper[track_id]
+        self._doppel = self._doppelspuren(tracks) | {
+            t.track_id for t in tracks if t.state == HELD and t.track_id in self._doppel
+        }
         for track in tracks:
             self._update_tags(track, dt, now)
 

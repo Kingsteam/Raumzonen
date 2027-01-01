@@ -4,6 +4,14 @@ Alle wichtigen Änderungen an Raumzonen. Format nach
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.35.0] - 2027-01-01
+
+### Behoben
+- Doppelte Spuren: Teilt der Radar eine still sitzende Person in zwei Spuren
+  dicht nebeneinander (unter 25 cm, am WC gemessen: 13 cm), zählt nur die
+  ältere. Vorher meldete das Bad zwei Personen statt einer. Zwei Menschen
+  dicht beieinander bleiben ab 25 cm Abstand getrennt.
+
 ## [0.34.0] - 2026-12-20
 
 ### Behoben

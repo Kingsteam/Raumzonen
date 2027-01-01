@@ -489,3 +489,35 @@ def test_geisterpunkt_in_stoerzone_zaehlt_auch_mit_halte_melder_nicht() -> None:
     run(r, [(0.3 * i, [Target(7, 110, 333)]) for i in range(1, 30)])
     assert r.figure_count == 0
     assert not r.states["anwesenheit"].occupied
+
+
+def _wc_raum() -> Room:
+    wc = Polygon(((100, 150), (260, 150), (260, 260), (100, 260)))
+    return Room([Zone("wc", "WC", wc, rule=ZoneRule(belegt_nach_s=0))])
+
+
+def test_split_track_counts_once() -> None:
+    """Der Radar teilt eine Sitzende in zwei Spuren dicht nebeneinander."""
+    r = _wc_raum()
+    run(
+        r,
+        [(i * 0.3, [Target(0, 167, 202), Target(1, 180, 206)]) for i in range(10)],
+    )
+    assert r.states["wc"].count == 1
+    assert r.figure_count == 1
+
+
+def test_two_people_apart_count_twice() -> None:
+    r = _wc_raum()
+    run(
+        r,
+        [(i * 0.3, [Target(0, 120, 200), Target(1, 200, 200)]) for i in range(10)],
+    )
+    assert r.states["wc"].count == 2
+
+
+def test_older_track_stays_when_twin_vanishes() -> None:
+    r = _wc_raum()
+    run(r, [(i * 0.3, [Target(0, 167, 202), Target(1, 180, 206)]) for i in range(10)])
+    run(r, [(3 + i * 0.3, [Target(0, 167, 202)]) for i in range(10)])
+    assert r.states["wc"].count == 1
