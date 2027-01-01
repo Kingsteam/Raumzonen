@@ -7,3 +7,5 @@ pytest-homeassistant-custom-component==0.13.375
 ruff==0.17.3
 # Das Panel braucht die Integration "frontend" (gleiche Version wie in HA 2026.10.4).
 home-assistant-frontend==20260930.5
+# habluetooth 10.x bricht die Testumgebung (recover_adapter fehlt); 9.0.0 lief am 20.12. grün.
+habluetooth==9.0.0
